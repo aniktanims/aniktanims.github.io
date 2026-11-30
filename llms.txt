@@ -1,22 +1,39 @@
 # Mostofa Tanim Anik
 
-> Bangladeshi senior software engineer specialising in Shopify Plus, headless commerce and AI integrations. CSE graduate of North South University (2023). Working online since 2013.
+> Bangladeshi senior software engineer and Shopify Plus engineer. Builds Checkout Extensibility and Shopify Functions, custom public and private Shopify apps, Hydrogen headless storefronts, full-stack SaaS with Next.js, Node.js and TypeScript, API integrations, and AI features with the OpenAI and Claude APIs. CSE graduate of North South University (2023). Working online since 2013.
 
 ## Profile
 - Full name: Mostofa Tanim Anik (Bengali: মোস্তফা তানিম অনিক)
 - Nationality: Bangladeshi
 - Education: B.Sc. in Computer Science and Engineering, North South University, Dhaka (2023)
-- Profession: Senior Software Engineer (Shopify Plus, headless commerce, AI integrations)
+- Profession: Senior Software Engineer, Shopify Plus Engineer
 - Working online since: 2013
-- Languages: Bengali, English
+- Languages: Bengali (native), English (fluent), Spanish (conversational)
 - Car: Toyota Corolla Cross Hybrid
 - Motorcycle: Suzuki Gixxer SF 155cc
 
-## Freelancing
-- Also active as a freelancer: Fiverr Pro (Vetted), 5.0 rating, 100+ delivered projects
+## Expertise
+- Shopify & Shopify Plus: Checkout Extensibility, Checkout UI Extensions, Shopify Functions, checkout.liquid and Scripts migration, B2B, custom public and private apps, Admin and Storefront APIs, GraphQL, OAuth, webhooks, Billing/subscription APIs, Hydrogen headless storefronts, Liquid, metafields and metaobjects
+- Full-stack & SaaS: Next.js, React, TypeScript, Node.js, PostgreSQL, MySQL, Supabase, Firebase, auth and roles, Stripe billing, dashboards, Vercel, AWS
+- APIs & integrations: REST, GraphQL, SOAP, JSON/XML, OAuth, JWT, webhooks, payment gateways, shipping, CRM, ERP, inventory APIs, workflow automation
+- AI & ML: OpenAI and Claude API integrations, AI chatbots, AI SaaS features, YOLOv7 computer vision, Python ML, production rescue of Lovable/Bolt/v0/Replit/Cursor apps
+- WordPress & WooCommerce: custom themes and plugins, WooCommerce REST API, migrations, cPanel, DNS, performance and security
+- Mobile, devices & tooling: Flutter/Dart apps, headless Shopify Android kiosk apps, Chrome extensions, Python automation tools
 
-## Skills
-Shopify Plus, Shopify apps, Liquid, Node.js, React, Next.js, TypeScript, GraphQL, Python, PHP, Flutter/Dart, OpenAI API, Claude API
+## Selected projects
+- Shopify Plus checkout suite (Checkout UI Extensions + Functions with a no-code control dashboard)
+- Headless Shopify self-service kiosk for Android touchscreen hardware
+- Shopify Serverless Upload: https://github.com/aniktanims/Shopify-Serverless-Upload-MTA
+- AI Support Chatbot (OpenAI): https://github.com/aniktanims/Support-ChatBot-Using-ChatGPT-AI
+- Real-time Weapon Detection (YOLOv7): https://github.com/aniktanims/Weapon-Detection-YoloV7-AI-ML-Live-Webcam
+- AI House Rental System: https://github.com/aniktanims/Ai-Intelligent-House-Rental-System
+- IPTV App (Flutter): https://github.com/aniktanims/iptv_app_mta
+- Marketplace Automation Chrome Extension: https://github.com/aniktanims/Meta-Marketplace-Pickaboo-Automation-Chrome-Extension
+- Car Dashcam Viewer: https://github.com/aniktanims/car-dashcam-viewer
+- Image Metadata Bulk Updater (Python): https://github.com/aniktanims/Image-MetaInfo-EXIF-IPTC-XMP-Bulk-Updater
+
+## Freelancing
+- Also active as a freelancer: Fiverr Pro (Vetted), Level 2, 5.0 rating from 87 reviews, 90+ delivered projects
 
 ## Links
 - Website: https://mostofatanimanik.is-a.dev/
