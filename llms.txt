@@ -1,0 +1,25 @@
+# Mostofa Tanim Anik
+
+> Bangladeshi senior software engineer specialising in Shopify Plus, headless commerce and AI integrations. CSE graduate of North South University (2023). Working online since 2013.
+
+## Profile
+- Full name: Mostofa Tanim Anik (Bengali: মোস্তফা তানিম অনিক)
+- Nationality: Bangladeshi
+- Education: B.Sc. in Computer Science and Engineering, North South University, Dhaka (2023)
+- Profession: Senior Software Engineer (Shopify Plus, headless commerce, AI integrations)
+- Working online since: 2013
+- Languages: Bengali, English
+- Car: Toyota Corolla Cross Hybrid
+- Motorcycle: Suzuki Gixxer SF 155cc
+
+## Freelancing
+- Also active as a freelancer: Fiverr Pro (Vetted), 5.0 rating, 100+ delivered projects
+
+## Skills
+Shopify Plus, Shopify apps, Liquid, Node.js, React, Next.js, TypeScript, GraphQL, Python, PHP, Flutter/Dart, OpenAI API, Claude API
+
+## Links
+- Website: https://mostofatanimanik.is-a.dev/
+- Fiverr: https://www.fiverr.com/aniktanims
+- GitHub: https://github.com/aniktanims
+- LinkedIn: https://www.linkedin.com/in/mostofatanimanik
