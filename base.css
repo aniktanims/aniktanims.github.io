@@ -780,3 +780,16 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 @media (max-width:560px){.bw{font-size:.76rem;letter-spacing:.07em}}
 .burger{flex:none}.brand{min-width:0}
 @media (max-width:560px){.bw{font-size:.7rem;letter-spacing:.06em}}
+
+/* ask button: only the portrait, no pill behind it; "Ask AI" fades in over the photo and goes */
+.askb,.askb:hover{background:none;padding:0;gap:0;border-radius:50%}
+.askb::after{display:none}
+.askb::before{inset:-3px}
+.askb .av{width:3.5rem;height:3.5rem}
+.askb span.lb{position:absolute;inset:0;display:grid;place-items:center;max-width:none;padding:0;border-radius:50%;overflow:hidden;background:rgba(15,92,69,.9);color:#fff;font:800 .8rem/1.05 var(--display);white-space:normal;text-align:center;opacity:0;animation:askword 8s ease-in-out 2.5s infinite}
+.askb span.lb em{display:none}
+.askb:hover span.lb,.askb:focus-visible span.lb{opacity:1;animation:none}
+.askb[aria-expanded=true] span.lb{opacity:0;animation:none}
+@keyframes askword{0%,58%,100%{opacity:0;scale:.6}66%,92%{opacity:1;scale:1}}
+@media (max-width:920px){.askb .av{width:3rem;height:3rem}.askb span.lb{font-size:.7rem;padding:0;max-width:none;animation:askword 8s ease-in-out 2.5s infinite}.askb[aria-expanded=true] span.lb{opacity:0;animation:none}}
+@media (prefers-reduced-motion:reduce){.askb span.lb{animation:none;opacity:0}}
