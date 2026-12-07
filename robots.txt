@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aniktanims.github.io/sitemap.xml
+Sitemap: https://mostofatanimanik.is-a.dev/sitemap.xml

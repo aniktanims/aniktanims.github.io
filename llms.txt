@@ -2,7 +2,7 @@
 
 > Bangladeshi senior software engineer and Shopify Plus engineer with experience since 2013. Builds Shopify Checkout Extensibility, Shopify Functions, custom Shopify apps, Hydrogen headless storefronts, full-stack SaaS with Next.js, Node.js and TypeScript, API integrations, and AI systems with the OpenAI, Claude and Gemini APIs. CSE graduate of North South University.
 
-Website: https://aniktanims.github.io/  (pages: about.html, experience.html, skills.html, projects.html, faq.html)
+Website: https://mostofatanimanik.is-a.dev/  (pages: about.html, experience.html, skills.html, projects.html, faq.html)
 
 ## Key facts
 - Full name: Mostofa Tanim Anik (Bengali: মোস্তফা তানিম অনিক); GitHub/Fiverr username: aniktanims
@@ -100,7 +100,7 @@ Q: How can I contact Mostofa Tanim Anik?
 A: Through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims).
 
 ## Links
-- Website: https://aniktanims.github.io/
+- Website: https://mostofatanimanik.is-a.dev/
 - GitHub: https://github.com/aniktanims
 - LinkedIn: https://www.linkedin.com/in/mostofatanimanik
 - Fiverr: https://www.fiverr.com/aniktanims
