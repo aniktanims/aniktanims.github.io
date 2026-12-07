@@ -644,15 +644,16 @@
     var spark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2l1.9 5.6a3 3 0 0 0 1.9 1.9L19.4 11.4l-5.6 1.9a3 3 0 0 0-1.9 1.9L10 20.8l-1.9-5.6a3 3 0 0 0-1.9-1.9L.6 11.4l5.6-1.9a3 3 0 0 0 1.9-1.9z"/><path class="s2" d="M19 1l.8 2.2L22 4l-2.2.8L19 7l-.8-2.2L16 4l2.2-.8zM20 16l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>';
     btn.innerHTML = '<span class="av"><img src="https://github.com/aniktanims.png?size=120" alt="" width="40" height="40">' + spark + '<b>AI</b></span><span class="lb">Ask AI<em> about me</em></span>'; btn.setAttribute('aria-label', 'Ask AI about me');
     var box = d.createElement('section'); box.className = 'ask'; box.hidden = true; box.setAttribute('aria-label', 'Ask a question about Mostofa Tanim Anik');
-    box.innerHTML = '<header><span class="ask-av"><img src="https://github.com/aniktanims.png?size=96" alt="">' + spark + '</span><div><b>Anik&rsquo;s AI assistant</b><small>' + (w.MTA_ASK ? 'AI answers, grounded in this site' : 'Instant answers from this site') + '</small></div><button type="button" aria-label="Close">&times;</button></header>' +
-      '<div class="ask-log" aria-live="polite"><p class="it">Hi, I am an AI assistant trained on this portfolio. Ask me anything about his work, skills, projects or experience.</p></div>' +
+    box.innerHTML = '<header><span class="ask-av"><img src="https://github.com/aniktanims.png?size=96" alt=""><i></i></span><div><b>Ask about Anik</b><small>' + (w.MTA_ASK ? 'AI assistant &middot; answers from this site' : 'Instant answers from this site') + '</small></div><button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
+      '<div class="ask-log" aria-live="polite"><div class="ask-hi"><img src="https://github.com/aniktanims.png?size=160" alt="" width="64" height="64"><b>Hi, I&rsquo;m Anik&rsquo;s AI assistant</b><span>Ask me anything about his work, skills, projects or experience.</span></div></div>' +
       '<div class="ask-sug"><button type="button">Does he work with AI?</button><button type="button">Shopify Plus experience?</button><button type="button">What do clients say?</button><button type="button">Biggest projects?</button><button type="button">How do I hire him?</button></div>' +
-      '<form><input type="text" maxlength="300" placeholder="Type a question" aria-label="Your question"><button type="submit">Ask</button></form>';
+      '<form><input type="text" maxlength="300" placeholder="Ask anything about his work" aria-label="Your question" enterkeyhint="send" autocomplete="off"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form><p class="ask-foot">AI answers can be wrong. For anything important, message him directly.</p>';
     d.body.appendChild(btn); d.body.appendChild(box);
     var log = $('.ask-log', box), input = $('input', box), data = null, stop = /^(the|a|an|is|are|was|does|do|did|he|his|him|what|which|who|how|of|in|on|to|for|and|with|about|me|tell|has|have|any|you|your|can|i)$/;
     function toks(t) { return t.toLowerCase().replace(/[^a-z0-9+#. ]/g, ' ').split(/\s+/).filter(function (x) { return x.length > 1 && !stop.test(x); }); }
     function add(cls, html) { var p = d.createElement('p'); p.className = cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; }
     function esc(t) { var s = d.createElement('span'); s.textContent = t; return s.innerHTML; }
+    function rich(t) { return esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])|((?:www\.)?(?:linkedin\.com|github\.com|fiverr\.com)\/[\w\-\/]+|mostofatanimanik\.is-a\.dev[\w\-\/.]*[\w\/])/g, function (m, u, bare) { return '<a href="' + (u || 'https://' + bare) + '" target="_blank" rel="noopener">' + m.replace(/^https?:\/\/(www\.)?/, '') + '</a>'; }).replace(/\+1 346 306 2541/g, '<a href="https://wa.me/13463062541" target="_blank" rel="noopener">$&</a>'); }
     function local(q) {
       var qt = toks(q), best = null, bs = 0;
       data.forEach(function (it) {
@@ -663,9 +664,9 @@
       return bs > .55 ? best.a : 'I could not find that on this site. Try asking about his skills, a project, a company he worked with, or message him on LinkedIn.';
     }
     function ask(q) {
-      q = q.trim(); if (!q) return; add('me', esc(q)); input.value = ''; T('ask_question', { question_length: q.length, words: q.split(/\s+/).length });
+      q = q.trim(); if (!q) return; box.classList.add('talk'); add('me', esc(q)); input.value = ''; T('ask_question', { question_length: q.length, words: q.split(/\s+/).length });
       var wait = add('it', '<span class="dots"><i></i><i></i><i></i></span>');
-      var done = function (a) { setTimeout(function () { wait.textContent = a; log.scrollTop = log.scrollHeight; }, 450); };
+      var done = function (a) { setTimeout(function () { wait.innerHTML = rich(a); log.scrollTop = log.scrollHeight; }, 450); };
       var viaLocal = function () { (data ? Promise.resolve() : fetch('/ask.json').then(function (r) { return r.json(); }).then(function (j) { data = j; })).then(function () { done(local(q)); T('ask_answer', { source: 'site' }); }).catch(function () { done('Something went wrong loading the answers. The FAQ page has the common ones.'); }); };
       if (w.MTA_ASK) fetch(w.MTA_ASK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.a) { done(j.a); T('ask_answer', { source: 'ai' }); } else viaLocal(); }).catch(viaLocal);
       else viaLocal();
@@ -673,6 +674,7 @@
     function toggle(open) { T(open ? 'ask_open' : 'ask_close', {}); box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) setTimeout(function () { input.focus(); }, 200); }
     btn.addEventListener('click', function () { toggle(box.hidden); });
     $('header button', box).addEventListener('click', function () { toggle(false); btn.focus(); });
+    d.addEventListener('pointerdown', function (e) { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) toggle(false); });
     box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
     $('form', box).addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
     $$('.ask-sug button', box).forEach(function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
