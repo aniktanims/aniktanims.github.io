@@ -1,4 +1,4 @@
-import json, os, html
+import json, os, html, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 SITE = "https://mostofatanimanik.is-a.dev"
@@ -40,13 +40,181 @@ PERSON = {
 }
 
 import hashlib
-CSSV = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8] for n in ('home.css','style.css')}
+CSSV = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8] for n in ('base.css','home.css','style.css','site.js')}
 
-def page(fname, title, desc, body, extra_ld=None, home=False):
-    nav = "".join(f'<a href="{f}"{" class=\"on\"" if f == fname else ""}>{t}</a>' for f, t in PAGES)
-    nav += '<a href="llms.txt">llms.txt</a>'
+# Runs before first paint: marks JS as available and decides whether the opening curtain plays (first page of a visit only).
+HEAD_JS = "<script>(function(){var r=document.documentElement,c='js';try{if(!sessionStorage.getItem('mta-in')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))c+=' intro'}catch(e){}r.className=c;setTimeout(function(){r.classList.add('on')},3500)})()</script>"
+CURTAIN = f'<div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-in"><b id="yr">2013</b><span>{NAME}, building for the web since 2013</span><i></i></div></div>'
+CONTACT = '''<div class="wrap" id="contact">
+  <section data-reveal="clip" class="contact">
+    <div>
+      <h2>Have a hard problem in your store or product?</h2>
+      <p>Send me the link and what's broken or missing.</p>
+    </div>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/mostofatanimanik" rel="me"><span><img class="ti" src="/images/tech/si-linkedin.svg" alt="" width="22" height="22">LinkedIn</span> <small>Message me</small></a>
+      <a href="https://github.com/aniktanims" rel="me"><span><img class="ti" src="/images/tech/github.svg" alt="" width="22" height="22">GitHub</span> <small>aniktanims</small></a>
+      <a href="https://www.fiverr.com/aniktanims" rel="me"><span><img class="ti" src="/images/tech/si-fiverr.svg" alt="" width="22" height="22">Fiverr</span> <small>Pro profile</small></a>
+      <a href="/Mostofa-Tanim-Anik-Resume.pdf" download><span><img class="ti" src="/images/ui/file.svg" alt="" width="22" height="22">R&eacute;sum&eacute;</span> <small>Download PDF</small></a>
+    </div>
+  </section>
+</div>'''
+
+# ---------------- logos ----------------
+# Technology and platform marks live in /images/tech (Devicon and Simple Icons). A name with no mark gets no icon.
+def ico(f, size=18, alt=""):
+    folder = "ui" if f.startswith("ui-") else "tech"
+    return f'<img class="ti" src="/images/{folder}/{f[3:] if folder == "ui" else f}.svg" alt="{alt}" width="{size}" height="{size}" loading="lazy">'
+ICONS = [(r"admin graphql|storefront api|files api|billing &|shopify|checkout|hydrogen|oxygen|liquid|dawn|online store|metafield|theme app|app home|b2b", "si-shopify"),
+ (r"next\.js", "nextjs"), (r"react", "react"), (r"typescript", "typescript"), (r"javascript", "javascript"), (r"\bvite\b", "vitejs"),
+ (r"tailwind", "tailwindcss"), (r"shadcn", "si-shadcnui"), (r"framer", "si-framer"), (r"jquery", "jquery"), (r"scss", "sass"), (r"css", "css3"), (r"html", "html5"),
+ (r"figma", "figma"), (r"node\.js", "nodejs"), (r"express", "express"), (r"remix", "si-remix"), (r"fastapi", "fastapi"), (r"python", "python"),
+ (r"woocommerce", "woocommerce"), (r"wordpress", "wordpress"), (r"cpanel", "si-cpanel"), (r"\bphp\b", "php"), (r"graphql", "graphql"), (r"websocket", "socketio"),
+ (r"turborepo", "si-turborepo"), (r"vercel", "vercel"), (r"postgres", "postgresql"), (r"mysql", "mysql"), (r"mongodb", "mongodb"), (r"sqlite", "sqlite"),
+ (r"supabase", "supabase"), (r"firebase", "firebase"), (r"drizzle", "si-drizzle"), (r"prisma", "prisma"), (r"stripe", "si-stripe"), (r"twilio", "twilio"),
+ (r"resend", "si-resend"), (r"postman", "postman"), (r"openai", "si-openai"), (r"claude", "si-claude"), (r"gemini", "si-googlegemini"), (r"opencv", "opencv"),
+ (r"pytorch", "pytorch"), (r"tensorflow", "tensorflow"), (r"flutter", "flutter"), (r"\bdart\b", "dart"), (r"android|\bapk\b", "android"), (r"chrome", "chrome"),
+ (r"docker", "docker"), (r"\baws\b", "si-aws"), (r"netlify", "netlify"), (r"github actions", "githubactions"), (r"^git$", "git"), (r"cursor", "si-cursor"),
+ (r"^c$", "c"), (r"c\+\+", "cplusplus"), (r"c#", "csharp"), (r"^java$", "java"), (r"^sql$", "ui-db"),
+ # more brands
+ (r"tanstack", "si-tanstack"), (r"excel|xlsx", "si-microsoftexcel"), (r"model context protocol|\bmcp\b", "si-modelcontextprotocol"), (r"duolingo", "si-duolingo"),
+ (r"browser automation", "chrome"), (r"fiverr", "si-fiverr"), (r"whatsapp", "si-whatsapp"), (r"bengali|bangla", "ui-bd"), (r"^english", "ui-en"), (r"^spanish", "ui-es"),
+ # ideas without a brand get a drawn icon, so no skill is left bare
+ (r"oauth|jwt|hmac", "ui-lock"), (r"security", "ui-shield"), (r"payment|billing|discount", "ui-card"), (r"speed|performance|vitals", "ui-gauge"),
+ (r"agent|multi-agent|tool use|prompt|retrieval|\brag\b|llm|generative|rlhf|curation|training data", "ui-spark"), (r"chatbot", "ui-bot"),
+ (r"vision|yolo", "ui-eye"), (r"speech|voice", "ui-mic"), (r"linguistic|bilingual|i18n|dns|domain", "ui-globe"), (r"responsive|mobile", "ui-phone"),
+ (r"canvas|builder|personalisation|theme|design", "ui-brush"), (r"photo|upload|exif|image", "ui-image"), (r"plugin|apps\b|extension", "ui-puzzle"),
+ (r"desktop|local-first", "ui-monitor"), (r"video|remotion", "ui-video"), (r"seo|search", "ui-search"), (r"shipping|inventory|feed", "ui-box"),
+ (r"evaluation|\bqa\b|certificate|ef set|vetted", "ui-cert"), (r"webhook|sync|automation|background|migration|cloning|workflow", "ui-flow"),
+ (r"api|soap|rest|integration|gateway", "ui-plug"), (r".", "ui-code")]
+def icon_for(name):
+    t = re.sub(r"<[^>]+>", "", name).replace("&amp;", "&").strip()
+    for pat, f in ICONS:
+        if re.search(pat, t, re.I): return f
+def chip(name):
+    f = icon_for(name)
+    return f'<span>{ico(f) if f else ""}{name.strip()}</span>'
+ORGS = [("Microsoft", "tech/microsoft.svg"), ("Fiverr", "tech/si-fiverr.svg"), ("Upwork", "tech/si-upwork.svg"), ("Shopify", "tech/si-shopify.svg"),
+        ("North South", "orgs/nsu.svg"), ("Invisible", "orgs/invisible.png"), ("Outlier", "orgs/outlier.svg"), ("DSPLACE", "orgs/dsplace.png")]
+def org(name):
+    """Logo tile for a company: the real mark where we have one, otherwise a monogram."""
+    for k, f in ORGS:
+        if k in name: return f'<i class="lg"><img class="ti" src="/images/{f}" alt="" width="22" height="22" loading="lazy"></i>'
+    words = [x for x in re.sub(r"[^A-Za-z ]", "", name).split() if x not in ("Inc", "team")]
+    ini = (words[0][:2] if len(words) == 1 else words[0][0] + words[1][0]).upper()
+    return f'<i class="lg mono" aria-hidden="true">{ini}</i>'
+QR_VIZ = '<em><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h1v2H9zM11 1h2v1h-2zM8 3h2v1H8zM11 3h1v3h-1zM9 5h1v2H9zM0 8h2v1H0zM3 8h1v2H3zM5 9h3v1H5zM9 8h2v2H9zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h1v2h-1zM19 8h2v1h-2zM1 10h2v1H1zM6 11h2v1H6zM10 11h3v1h-3zM15 10h1v2h-1zM18 11h3v1h-3zM0 12h1v1H0zM3 12h2v1H3zM8 13h2v1H8zM12 13h2v1h-2zM16 13h2v1h-2zM9 15h1v2H9zM11 15h3v1h-3zM15 15h2v2h-2zM19 14h2v2h-2zM8 18h3v1H8zM12 17h1v3h-1zM14 18h2v1h-2zM17 18h1v3h-1zM19 19h2v2h-2zM9 20h2v1H9zM14 20h2v1h-2z"/></svg><i></i></em><u><b></b></u>'
+ORB_AI = [("Claude", "si-claude"), ("OpenAI", "si-openai"), ("Gemini", "si-googlegemini"), ("Model Context Protocol", "si-modelcontextprotocol"), ("PyTorch", "pytorch"), ("OpenCV", "opencv"), ("Cursor", "si-cursor")]
+ORB_SHOP = [("Shopify Plus", "si-shopify"), ("GraphQL", "graphql"), ("Remix", "si-remix"), ("Stripe", "si-stripe"), ("Twilio", "twilio"), ("WooCommerce", "woocommerce"), ("WordPress", "wordpress"), ("PHP", "php"), ("Flutter", "flutter")]
+ORB_FULL = [("TypeScript", "typescript"), ("JavaScript", "javascript"), ("React", "react"), ("Next.js", "nextjs"), ("Node.js", "nodejs"), ("Python", "python"), ("FastAPI", "fastapi"), ("PostgreSQL", "postgresql"), ("MongoDB", "mongodb"), ("Prisma", "prisma"), ("Docker", "docker"), ("AWS", "si-aws"), ("Vercel", "vercel"), ("Tailwind CSS", "tailwindcss"), ("Git", "git")]
+PLAY = [("JavaScript", "javascript"), ("TypeScript", "typescript"), ("React", "react"), ("Next.js", "nextjs"), ("Node.js", "nodejs"), ("Python", "python"),
+ ("Shopify", "si-shopify"), ("PostgreSQL", "postgresql"), ("Docker", "docker"), ("OpenAI", "si-openai"), ("Claude", "si-claude"), ("Gemini", "si-googlegemini"),
+ ("GraphQL", "graphql"), ("Tailwind CSS", "tailwindcss"), ("AWS", "si-aws"), ("Vercel", "vercel"), ("PHP", "php"), ("FastAPI", "fastapi"), ("MySQL", "mysql"),
+ ("MongoDB", "mongodb"), ("Flutter", "flutter"), ("WordPress", "wordpress"), ("Prisma", "prisma"), ("PyTorch", "pytorch"), ("Stripe", "si-stripe"), ("Git", "git")]
+def home_html(src):
+    """Fill the logo tokens in the hand-written home layout."""
+    def ring(k, label, items):
+        lis = "".join(f'<li style="--i:{i}" data-n="{n}">{ico(f, 34)}<span class="sr">{n}</span></li>' for i, (n, f) in enumerate(items))
+        return f'<ul class="ring r{k}" style="--n:{len(items)}" aria-label="{label}">{lis}</ul>'
+    orbit = (f'<div class="core"><img src="{IMG}?size=240" alt="" width="120" height="120" loading="lazy"><b>MTA</b></div>'
+             + ring(1, "AI", ORB_AI) + ring(2, "Shopify and commerce", ORB_SHOP) + ring(3, "Full-stack", ORB_FULL)
+             + '<ul class="orbit-key"><li data-r="1"><i></i>AI agents &amp; models</li><li data-r="2"><i></i>Shopify &amp; commerce</li><li data-r="3"><i></i>Full-stack &amp; cloud</li></ul>'
+             + '<p class="orbit-read" id="orbit-read" aria-live="polite"><b>Mostofa Tanim Anik</b><span>at the centre of every build</span></p>')
+    src = src.replace("{{play}}", orbit)
+    src = src.replace("{{cs}}", CS).replace("{{qr}}", QR_VIZ).replace("{{floatdata}}", html.escape(json.dumps(FLOAT), quote=True))
+    src = src.replace("{{float}}", "".join(f'<span class="fl f{i + 1}" aria-hidden="true">{ico(f, 30)}<em>{n}</em></span>' for i, (n, f) in enumerate(FLOAT[:6])))
+    src = re.sub(r"\{\{i:([\w-]+)\}\}", lambda m: ico(m.group(1), 22), src)
+    src = re.sub(r'(<div class="stack">)(.*?)(</div>)', lambda m: m.group(1) + "".join(chip(x) for x in re.findall(r"<span>(.*?)</span>", m.group(2))) + m.group(3), src)
+    src = re.sub(r'<span class="org">(.*?)</span>', lambda m: f'<span class="org">{org(m.group(1))}{m.group(1)}</span>', src)
+    track = re.search(r'<div class="strip-track">(.*?)</div>', src, re.S)
+    new = re.sub(r"<span([^>]*)>(.*?)</span>", lambda m: f"<span{m.group(1)}>{org(m.group(2))}{m.group(2)}</span>", track.group(1))
+    return src.replace(track.group(1), new)
+
+# Animated brand mark: a small tile that keeps changing what it is doing (coding, shipping to the cloud, building, ...).
+MARK = ('<span class="mark" id="mark" aria-hidden="true">'
+ '<svg class="on" viewBox="0 0 24 24"><path class="l" d="M9 7l-5 5 5 5"/><path class="r" d="M15 7l5 5-5 5"/></svg>'
+ '<svg viewBox="0 0 24 24"><path d="M4 7l5 5-5 5"/><path class="c" d="M12 17h8"/></svg>'
+ '<svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5z"/><path class="a" d="M12 16v-5m-2.5 2.5L12 11l2.5 2.5"/></svg>'
+ '<svg viewBox="0 0 24 24"><g class="g"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>'
+ '<svg class="bars" viewBox="0 0 24 24"><rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="5" width="4" height="15" rx="1"/><rect x="16" y="8" width="4" height="12" rx="1"/></svg>'
+ '<svg class="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg>'
+ '<svg viewBox="0 0 24 24"><g class="fly"><path d="M14 4c3 0 6 3 6 6l-7 7-6-6z"/><path d="M7 11l-3 1 2 2M13 17l-1 3-2-2"/><circle cx="14.5" cy="9.5" r="1.2"/></g></svg>'
+ '<svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zM9 20h6M12 16v4"/><path class="c" d="M7 10h6"/></svg>'
+ '<svg class="dot" viewBox="0 0 24 24"><circle cx="11" cy="12" r="6"/></svg>'
+ '</span>')
+# Checkout Studio demo, straight from the app's README: the merchant flips widgets on in the dashboard, they appear in the buyer's checkout.
+CS_W = [("timer", "Reservation timer", 'Order reserved for <em data-cs-time>9:40</em>'),
+        ("protect", "Shipping protection", 'Shipping protection <em>$2.98</em>'),
+        ("upsell", "Upsell offers", 'Complete your order <em>SAVE 34%</em>'),
+        ("ship", "Free-shipping bar", 'Free shipping progress<u></u>'),
+        ("reviews", "Reviews &amp; trust badges", 'Customer reviews <em>★★★★★</em>')]
+CS = ('<div class="cs" data-cs role="group" aria-label="Checkout Studio demo: switch widgets on in the dashboard and they appear in the checkout" data-cursor="Play">'
+ '<div class="cs-dash"><p class="cs-t">Merchant dashboard</p>'
+ + "".join(f'<label><span>{n}</span><input type="checkbox" data-w="{k}"><i aria-hidden="true"></i></label>' for k, n, _ in CS_W)
+ + '<small>No code. Changes go live at once.</small></div>'
+ '<div class="cs-link" aria-hidden="true">live</div>'
+ '<div class="cs-co" aria-live="off"><p class="cs-t">Buyer\'s checkout</p>'
+ + f'<div class="cs-w on" data-w="timer">{CS_W[0][2]}</div><div class="cs-sk"></div><div class="cs-sk"></div>'
+ + "".join(f'<div class="cs-w on" data-w="{k}">{h}</div>' for k, _, h in CS_W[1:4])
+ + f'<div class="cs-pay">Pay now</div><div class="cs-w on" data-w="reviews">{CS_W[4][2]}</div></div></div>')
+# Every technology he uses passes through the floating tiles around the portrait.
+FLOAT = [("Claude", "si-claude"), ("Shopify", "si-shopify"), ("Next.js", "nextjs"), ("Python", "python"), ("TypeScript", "typescript"), ("OpenAI", "si-openai"),
+ ("React", "react"), ("Node.js", "nodejs"), ("PostgreSQL", "postgresql"), ("Gemini", "si-googlegemini"), ("JavaScript", "javascript"), ("Docker", "docker"),
+ ("AWS", "si-aws"), ("GraphQL", "graphql"), ("Tailwind CSS", "tailwindcss"), ("FastAPI", "fastapi"), ("PHP", "php"), ("WordPress", "wordpress"),
+ ("WooCommerce", "woocommerce"), ("Flutter", "flutter"), ("Dart", "dart"), ("MySQL", "mysql"), ("MongoDB", "mongodb"), ("SQLite", "sqlite"),
+ ("Supabase", "supabase"), ("Firebase", "firebase"), ("Prisma", "prisma"), ("Drizzle", "si-drizzle"), ("Stripe", "si-stripe"), ("Twilio", "twilio"),
+ ("Resend", "si-resend"), ("Vercel", "vercel"), ("Netlify", "netlify"), ("Remix", "si-remix"), ("Express", "express"), ("Vite", "vitejs"),
+ ("PyTorch", "pytorch"), ("TensorFlow", "tensorflow"), ("OpenCV", "opencv"), ("C#", "csharp"), ("C++", "cplusplus"), ("C", "c"), ("Java", "java"),
+ ("HTML5", "html5"), ("CSS3", "css3"), ("Sass", "sass"), ("jQuery", "jquery"), ("Figma", "figma"), ("Framer Motion", "si-framer"), ("shadcn/ui", "si-shadcnui"),
+ ("Git", "git"), ("GitHub Actions", "githubactions"), ("Android", "android"), ("Chrome extensions", "chrome"), ("Postman", "postman"), ("Turborepo", "si-turborepo"),
+ ("WebSockets", "socketio"), ("Cursor", "si-cursor")]
+
+def shell(fname, body):
+    """Header, page body, contact block and footer shared by every page."""
+    nav = "".join(f'<a href="{"./" if f == "index.html" else f}"{" aria-current=\"page\"" if f == fname else ""}>{t}</a>' for f, t in PAGES)
+    foot = "".join(f'<a href="{"./" if f == "index.html" else f}">{t}</a>' for f, t in PAGES) + '<a href="llms.txt">llms.txt</a>'
+    return f'''{CURTAIN}
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="./">{MARK}{NAME}</a>
+  <nav class="nav" id="nav" aria-label="Site">{nav}</nav>
+  <a class="btn small" href="#contact">Contact</a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+<main id="main">
+{body}
+</main>
+{CONTACT}
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name" data-chars aria-hidden="true">{NAME}</p>
+    <div class="foot-row"><span>© {NAME}, personal portfolio and knowledge base</span><nav aria-label="Footer">{foot}</nav></div>
+  </div>
+</footer>
+<script src="/site.js?v={CSSV["site.js"]}" defer></script>'''
+
+def phero(word, rest, lede, stat, label, extra=""):
+    """Inner page hero: big animated word, the full heading for search engines, a lede and one true number."""
+    crumb = f'<p class="crumb"><a href="./">Home</a> / {word}</p>'
+    return f'<header class="phero wrap"><div>{crumb}<h1><span data-chars>{word}</span> <small>{rest}</small></h1><p class="lede">{lede}</p>{extra}</div><div class="pstat"><b>{stat}</b><span>{label}</span></div></header>'
+
+def secs(markup):
+    """Turn plain <section><h2>..</h2>..</section> blocks into the two-column layout."""
+    def one(m):
+        bn = "bn" in (m.group(1) or "")
+        return sec(m.group(2), m.group(3).strip(), attrs='lang="bn"' if bn else "", cls="bn" if bn else "")
+    return re.sub(r"<section([^>]*)>\s*<h2>(.*?)</h2>(.*?)</section>", one, markup, flags=re.S)
+
+def sec(title, inner, attrs="", cls="", count=""):
+    cnt = f'<span class="cnt">{count}</span>' if count else ""
+    sid = ' id="recommendations"' if title == "Recommendations" else ""
+    return f'<section class="sec{" " + cls if cls else ""}"{sid}{" " + attrs if attrs else ""}><div class="side"><h2 data-words>{title}</h2>{cnt}</div><div class="sec-body" data-reveal>{inner}</div></section>'
+
+FULL = []  # (label, file, body) of every indexed page, for llms-full.txt
+def page(fname, title, desc, body, extra_ld=None, home=False, noindex=False):
+    if not noindex: FULL.append((dict(PAGES)[fname], fname, body))
     url = SITE + "/" + ("" if fname == "index.html" else fname)
-    label = dict(PAGES)[fname]
+    label = dict(PAGES).get(fname, title)
     website = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": NAME, "description": PERSON["description"], "inLanguage": ["en", "bn"], "publisher": {"@id": SITE + "/#person"}, "about": {"@id": SITE + "/#person"}}
     webpage = {"@type": "ProfilePage" if fname in ("index.html", "about.html") else ("FAQPage" if fname == "faq.html" else "WebPage"), "@id": url + "#webpage", "url": url, "name": title, "description": desc, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#person"}, "mainEntity": {"@id": SITE + "/#person"}, "inLanguage": "en", "dateModified": "2026-12-08", "breadcrumb": {"@id": url + "#breadcrumb"}, "primaryImageOfPage": {"@type": "ImageObject", "url": IMG}}
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
@@ -68,14 +236,13 @@ def page(fname, title, desc, body, extra_ld=None, home=False):
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="author" content="{NAME}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="googlebot" content="index, follow">
+<meta name="robots" content="{"noindex" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
 <meta name="keywords" content="Mostofa Tanim Anik, Tanim Anik, aniktanims, Senior Software Engineer, Shopify Plus Developer, Shopify Expert Bangladesh, Shopify Checkout Extensibility, Shopify Functions, Next.js Developer, Full-Stack Developer Bangladesh, AI Integration Engineer">
-<meta name="theme-color" content="#0f6b4f">
+<meta name="theme-color" content="#0F5C45">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{url}">
 <link rel="alternate" hreflang="x-default" href="{url}">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="{IMG}">
 <link rel="me" href="https://github.com/aniktanims">
 <link rel="me" href="https://www.linkedin.com/in/mostofatanimanik">
@@ -97,13 +264,15 @@ def page(fname, title, desc, body, extra_ld=None, home=False):
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{IMG}">
 {FONTS}
-<link rel="stylesheet" href="{"home.css" if home else "style.css"}?v={CSSV["home.css" if home else "style.css"]}">
+{HEAD_JS}
+<link rel="stylesheet" href="/base.css?v={CSSV["base.css"]}">
+<link rel="stylesheet" href="/{"home.css" if home else "style.css"}?v={CSSV["home.css" if home else "style.css"]}">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
 </head>
-<body>
-{body if home else f'<main class="wrap"><nav>{nav}</nav>{body}<footer>© {NAME}, personal portfolio and knowledge base. <a href="faq.html">FAQ</a> <a href="llms.txt">llms.txt</a></footer></main>'}
+<body data-page="{"home" if home else fname[:-5]}">
+{shell(fname, body)}
 </body>
 </html>
 '''
@@ -166,45 +335,112 @@ index_body = HERO + '''
 <p><a href="https://github.com/aniktanims" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/mostofatanimanik" rel="me">LinkedIn</a> · <a href="https://www.fiverr.com/aniktanims" rel="me">Fiverr</a></p>
 </section>
 '''
-page("index.html", f"{NAME} — Senior Software Engineer & Shopify Plus Engineer",
-     "Mostofa Tanim Anik is a Bangladeshi senior software engineer and Shopify Plus engineer building on the web since 2013: Checkout Extensibility, Shopify Functions, custom apps, Next.js SaaS, API integrations and AI systems.",
-     open(os.path.join(HERE, "home_body.html"), encoding="utf-8").read(), home=True)
+def V(kind, cap, inner): return f'<div class="viz {kind}" data-cap="{cap}" aria-hidden="true">{inner}</div>'
+def v_flow(cap, a, b, c):
+    first = '<span class="ph">' if "ph" in a else "<span>"
+    return V("flow", cap, f"{first}{a}</span><b></b><span>{b}</span><b></b><span>{c}</span>")
+def v_tbl(cap, a, b, c): return V("tbl", cap, f"<div><span>{a}</span><span>{b}</span><span>{c}</span></div><i></i><i></i><i></i><i></i>")
+def v_chat(cap, q, a, icon): return V("chat", cap, f'<p class="q">{q}</p><p class="typing"><i></i><i></i><i></i></p><p class="a">{ico(icon, 22)}{a}</p>')
+VIZ = {
+ "Checkout Studio": CS,
+ "Gifting studio platform with AI curator": v_chat("AI gift curator on Shopify Oxygen", "A gift for a new mum?", "Curated box: candle, tea, a handwritten card", "si-googlegemini"),
+ "Dsplace Engine+ marketing app": v_flow("Campaign starts a flow, the email goes out", "Campaign", "Flow", f'{ico("si-resend", 16)}Email sent'),
+ "Product personalisation app": V("engrave", "Shopper types, the product updates", '<p><span>Your name here</span></p><b></b><p class="prod"><span>Your name here</span></p>'),
+ "Puzzle and sticker design studios": V("editor", "Design editor: photo, text, stickers", '<u></u><i class="b"></i><i class="c">Aa</i>'),
+ "Pickup SMS notification system": V("sms", "Order tagged, customer gets a text", f'<span class="tag">tag: ready for pickup</span><p>{ico("twilio", 22)}Your order is ready for pickup.<small>Delivered</small></p>'),
+ "Shopify Serverless Upload": v_flow("Customer photo lands on the order", '<i class="ph"><i></i></i>Photo', f'{ico("si-shopify", 16)}Files API', "Order"),
+ "Headless Shopify self-service kiosk": V("qr", "Kiosk shows a QR, checkout opens on the phone", QR_VIZ),
+ "Web3 gaming apparel storefront": V("stars", "Dark apparel storefront, starfield theme", "<i></i><i></i><b><u></u></b>"),
+ "Custom Shopify themes": V("car", "Custom themes, incl. a 3D product carousel", "<div><i></i><i></i><i></i><i></i><i></i></div>"),
+ "College management system": V("dash", "Four portals, one database", '<div class="tabs"><span>Public site</span><span>Office</span><span>Teachers</span><span>Students</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'),
+ "Dealer catalogue SaaS and data collector": V("cat", "Search the catalogue, export to Excel", '<div class="bar"><span>Search models</span><b>Export Excel</b></div><div class="th"><span>Model</span><span>Item</span><span>Details</span></div><i></i><i></i><i></i><u>XLSX</u>'),
+ "Vehicle re-registration form app": V("stp", "Multi-step form that ends in payment", f'<div><i></i><i></i><i></i><i></i></div><p><span>Step 1</span><span>Step 2</span><span>Step 3</span><span>Payment</span></p><b>{ico("woocommerce", 16)}Pay through WooCommerce</b>'),
+ "AI video studio": V("vid", "Videos planned and rendered by agents", "<i></i><div><span></span><span></span><span></span><b></b></div>"),
+ "MetaINFO Updater": V("meta", "Bulk-writes metadata into photos", "<i></i><div><span>EXIF</span><span>IPTC</span><span>XMP</span></div>"),
+ "Organic food company website": V("shop", "Bangla-first shop, checkout on WhatsApp", '<div class="top"><span class="lang"><b>বাংলা</b><b>EN</b></span><span class="cart">Cart<b>3</b></span></div><div class="g"><i></i><i></i><i></i><i></i></div><u>Order on WhatsApp</u>'),
+ "ABYSS aquarium storefront": V("fish", "The whole shop is the tank", "<i></i><i></i><i></i><b></b><b></b><b></b>"),
+ "Management system monorepo": V("term", "One command starts every app", '<p class="t1">$ docker compose up</p><p class="t2">apps<b>ready</b></p><p class="t3">backend<b>ready</b></p>'),
+ "Word-by-word Bangla Quran reader": V("words", "Read word by word, with Bangla meanings", "<i></i>" * 8),
+ "Cricket club management system": V("club", "Players registered, then assigned to clubs", "<div>Players</div><div>Club A</div><div>Club B</div><i></i><i></i><i></i><i></i>"),
+ "Real-time weapon detection": V("cam", "Weapons boxed in live video", "<b></b><i></i><span>YOLOv7 · live</span>"),
+ "AI customer-support chatbot": v_chat("Support chatbot on the OpenAI API", "Where is my order?", "Let me check that for you", "si-openai"),
+ "AI house rental system": V("find", "Search rental homes by area", "<b><span>Bashundhara</span></b><div><i><em>To-let</em></i><i><em>To-let</em></i><i><em>To-let</em></i></div>"),
+ "Marketplace automation Chrome extension": V("autofill", "Catalogue data fills the Marketplace listing", '<div class="src"><i></i>Catalogue</div><b class="arr"></b><div class="form"><p><span>Title</span><i></i></p><p><span>Price</span><i></i></p><p><span>Photos</span><i></i></p><u>Post</u></div>'),
+ "IPTV app": V("tv", "Channel list and player", "<div><i></i><i></i><i></i><i></i></div><b></b>"),
+ "Car dashcam viewer": V("road", "Footage with synced GPS, speed, G-force", '<i></i><svg viewBox="0 0 120 44" preserveAspectRatio="none"><polyline points="0,30 14,26 26,32 40,14 54,20 68,8 82,18 96,12 108,24 120,10"/></svg><span>speed</span><u><b></b></u>'),
+ "IRON FOX x MTA theme": V("thm", "Theme sections assemble the storefront", "<ul><li>Header</li><li>Hero</li><li>Products</li><li>Footer</li></ul><div><i></i><b></b><p><i></i><i></i><i></i></p><u></u></div>"),
+ "Call record analyser": v_flow("Upload a call record, get the dashboard", "Record file", "Parsed in browser", "Dashboard"),
+ "Foundation website with publishing": v_flow("Editor logs in, writes, publishes", "Login", "Write article", "Published"),
+ "Dice outcome prediction": v_flow("Past rolls in, next roll predicted", "Roll history", "Random forest", "Prediction"),
+ "Local media library app": V("tv", "Browse the library, play in the built-in player", "<div><i></i><i></i><i></i><i></i></div><b></b>"),
+}
+
+def lgi(f): return f'<i class="lg">{ico(f, 22)}</i>'
+def fact(logo, big, small, k=0): return f'<li style="--k:{k}">{logo}<b>{big}</b><span>{small}</span></li>'
+def fig(viz, *facts): return f'<div class="fig">{viz}<ul class="facts">{"".join(facts)}</ul></div>'
+JOURNEY = [("2013", "Upwork", "First client work online"), ("2017", "Fiverr", "Joins Fiverr, later Pro (Vetted)"), ("2019", "North South University", "Starts CSE at NSU"),
+ ("2019", "DSPLACE Inc", "Becomes CTO of DSPLACE"), ("2023", "North South University", "Graduates, B.Sc. in CSE"), ("2024", "Microsoft", "Copilot team internship"),
+ ("2025", "Invisible Technologies", "AI engineering specialist")]
+journey = '<div class="wrap"><ol class="jr" data-reveal aria-label="Career at a glance">' + "".join(f'<li style="--i:{i}">{org(o)}<b>{y}</b><span>{t}</span></li>' for i, (y, o, t) in enumerate(JOURNEY)) + '</ol></div>'
+REC_URL = "https://www.linkedin.com/in/mostofatanimanik/details/recommendations/"
+RECS = [("IRON FOX", "Founder of IRON FOX", "managed him directly · December 2025",
+  ["Mostofa is one of the strongest engineers I have worked with. He has a natural ability to take complex, unstructured ideas and turn them into clear, scalable technical solutions.",
+   "What stands out most is his calm, strategic approach. He breaks down complexity quickly, communicates clearly and always follows through.",
+   "He always delivers over and above expectations."]),
+ ("DSPLACE", "Co-Founder &amp; CEO of DSPLACE", "managed him directly · August 2025",
+  ["Mostofa is, without a doubt, my favorite programmer in the world.",
+   "I can ask Mostofa for absolutely anything — from high-level architecture decisions to the smallest detail in code — and I know I’ll get thoughtful, efficient, and effective solutions every single time.",
+   "If you’re looking for someone in the software world who delivers excellence, keeps his word, and treats people with respect, Mostofa is that person."])]
+recs_html = '<div class="recs">' + "".join(f'<blockquote class="rec" data-reveal>{"".join(f"<p>{q}</p>" for q in qs)}<footer>{org(o)}<span>{who}<small>{how}</small></span></footer></blockquote>' for o, who, how, qs in RECS) + f'</div><p class="rec-src">Both recommendations are public on his <a href="{REC_URL}" rel="me">LinkedIn profile</a>.</p>'
+RESUME_PDF = "Mostofa-Tanim-Anik-Resume.pdf"
+RESUME_BTN = f'<p class="hl"><a class="btn primary" href="/{RESUME_PDF}" download>{ico("ui-file", 20)}Download r&eacute;sum&eacute; (PDF)</a><a class="btn ghost" href="/resume.html">Read it online</a></p>'
 
 # ---------------- ABOUT ----------------
-about_body = f'''<h1>Biography of {NAME}</h1>
-<p class="role">Senior Software Engineer from Bangladesh</p>
-
+about_body = f'''
 <section>
 <h2>Early years online (2013 onwards)</h2>
 <p>Mostofa Tanim Anik started working online in 2013, years before his university studies, taking web development projects from international clients on Upwork. Over the following decade he built and fixed websites, online stores and web applications for clients around the world, eventually reaching Top Rated status on Upwork, where he worked until 2024.</p>
 <p>In 2017 he joined Fiverr, where he later became a Fiverr Pro (Vetted) developer and Level 2 seller with a perfect 5.0 rating, focusing on Shopify, Shopify Plus, WordPress, WooCommerce, API integration and full-stack development.</p>
+{fig(v_flow("Client brief in, working site out", "Client brief", "Build &amp; test", "Delivered"), fact(org("Upwork"), '<span data-count="1000" data-suffix="+">1000+</span>', "projects on Upwork, Top Rated, 2013 to 2024"), fact(org("Fiverr"), "5.0", "rating from 87 reviews, Pro (Vetted)", 1))}
 </section>
 
 <section>
 <h2>Education</h2>
 <p>He studied Computer Science and Engineering at North South University in Dhaka, one of Bangladesh's leading private universities, from 2019 to 2023, graduating with a B.Sc. in CSE with 80 percent marks. His senior design project was a real-time weapon detection system built on the YOLOv7 object detection model, processing live webcam video to identify weapons. Course projects included an online pizza shop (CSE327) and database systems work (CSE311).</p>
+{fig(VIZ["Real-time weapon detection"], fact(org("North South"), "80%", "B.Sc. in CSE, 2019 to 2023"), fact(lgi("si-yolo"), "YOLOv7", "senior design project, live webcam", 1), fact(lgi("php"), "CSE327", "online pizza shop course project", 2))}
 </section>
 
 <section>
 <h2>Leadership at DSPLACE</h2>
 <p>From December 2019 to September 2024 he served as Chief Technology Officer of DSPLACE Inc, a fashion e-commerce company running on Shopify. He led its storefront and theme engineering, performance work, catalogue automation (including a colour swatch and tag automator) and Dsplace Engine+, a private Shopify marketing app built with Remix, Prisma and Resend for dashboards, campaigns, flows and email templates.</p>
+{fig(VIZ["Dsplace Engine+ marketing app"], fact(org("DSPLACE"), "CTO", "December 2019 to September 2024"), fact(org("Shopify"), "Shopify", "storefront, theme and private app", 1), fact(lgi("si-remix"), "Engine+", "Remix, Prisma, Resend", 2))}
 </section>
 
 <section>
 <h2>AI engineering</h2>
 <p>Alongside product engineering, he has worked in AI training and evaluation. He reports a 2024 to 2025 junior software engineering internship with the Microsoft Copilot team (MSFT264), worked as an AI Content Evaluator for Meta and SRT projects at Outlier AI, and as a Bengali native speaker on voice data and linguistic validation for speech recognition at Babel Audio. Since October 2025 he has worked as a Master Software Engineering Specialist (AI) at Invisible Technologies.</p>
 <p>In his own products he builds AI features with the OpenAI, Claude and Gemini APIs, including customer-support chatbots, an AI gift curator running on Shopify Oxygen, and an automated video production studio using Remotion and Claude agent skills.</p>
+{fig(VIZ["AI customer-support chatbot"], fact(org("Invisible"), "Since 2025", "Master Software Engineering Specialist (AI)"), fact(org("Microsoft"), "2024 to 2025", "Copilot team internship", 1), fact(org("Outlier"), "Outlier AI", "Bengali AI content evaluation", 2), fact(org("Babel Audio"), "Babel Audio", "voice data for speech recognition", 3))}
+<div class="tags">{"".join(chip(x) for x in ["Claude API", "OpenAI API", "Gemini API", "AI agents", "Model Context Protocol (MCP)", "Computer vision", "Remotion video automation"])}</div>
 </section>
 
 <section>
 <h2>Engineering today</h2>
 <p>Today his work centres on Shopify Plus engineering and full-stack products. He builds Checkout UI Extensions and Shopify Functions, custom public and private Shopify apps, Hydrogen headless storefronts, serverless integrations on Vercel, and SaaS platforms with Next.js, PostgreSQL and Drizzle or Prisma. Recent systems include a reusable multi-store checkout app, a full college management system with four role-separated portals, a dealer catalogue SaaS with a Python data collector, a gifting platform with an AI curator, and a headless Shopify kiosk app for Android touchscreen hardware.</p>
 <p>He works mostly in United States time zones and also covers United Kingdom hours.</p>
+{fig(VIZ["College management system"], fact(org("Shopify"), "Shopify Plus", "checkout extensions, Functions, apps"), fact(lgi("nextjs"), "Next.js", "SaaS with PostgreSQL", 1), fact(lgi("si-claude"), "AI features", "OpenAI, Claude and Gemini", 2))}
+<div class="tags">{"".join(chip(x) for x in ["Checkout UI Extensions", "Shopify Functions", "Hydrogen", "Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Prisma", "Vercel"])}</div>
 </section>
 
 <section>
 <h2>Beyond work</h2>
 <p>He runs a YouTube channel producing 2D animation and is building an automated AI video pipeline for it. He also creates Bengali-language educational content. He drives a Toyota Corolla Cross Hybrid and rides a Suzuki Gixxer SF 155cc motorcycle.</p>
+{fig(VIZ["AI video studio"], fact(lgi("si-youtube"), "YouTube", "2D animation channel"), fact(lgi("si-toyota"), "Corolla Cross", "Hybrid", 1), fact(lgi("si-suzuki"), "Gixxer SF", "155cc motorcycle", 2))}
+</section>
+
+<section>
+<h2>Recommendations</h2>
+{recs_html}
 </section>
 
 <section class="bn" lang="bn">
@@ -214,46 +450,56 @@ about_body = f'''<h1>Biography of {NAME}</h1>
 '''
 page("about.html", f"Biography — {NAME}",
      "Biography of Mostofa Tanim Anik: working online since 2013, NSU CSE graduate, former CTO of DSPLACE Inc, AI engineering specialist at Invisible Technologies, Shopify Plus and full-stack engineer.",
-     about_body)
+     phero("Biography", f"of {NAME}, senior software engineer from Bangladesh",
+           "From first client work online in 2013, through a computer science degree and five years as a CTO, to AI engineering today.",
+           "2013", "working online since", RESUME_BTN) + journey + '<div class="wrap numbered">' + secs(about_body) + '</div>')
 
 # ---------------- EXPERIENCE ----------------
 EXP = [
  ("Master Software Engineering Specialist (AI)", "Invisible Technologies", "October 2025 – present",
-  "Software engineering work on AI model training and evaluation projects."),
+  "AI automation pipelines, backend integration and evaluation workflows, with a focus on process scalability. Joined in September 2025 as a Multilingual Software Engineering Specialist (AI) before moving into this role."),
  ("Fiverr Pro (Vetted) Full-Stack &amp; Shopify Developer", "Fiverr", "January 2017 – present",
   "Level 2 Pro seller with a 5.0 rating from 87 reviews. Services span Shopify Plus checkout customisation, custom Shopify apps, Shopify theme engineering, WordPress and WooCommerce engineering and migration, REST and SOAP API integration, MVP and SaaS builds with Next.js and Node.js, rescuing AI-generated apps (Lovable, Bolt, v0, Replit), and monthly maintenance retainers."),
  ("Junior Software Engineer Intern", "Microsoft Copilot team (MSFT264)", "2024 – 2025",
-  "Internship with the Microsoft Copilot team."),
+  "Backend systems with Node.js, Express and PostgreSQL; contributed to API services and internal tooling for AI integration."),
  ("AI Content Evaluator (SRT, Meta)", "Outlier AI", "2024 – 2025",
-  "Evaluated Bengali AI output across Bengali, Indian Bengali and romanised Bengali, with linguistic quality assurance."),
+  "Ranked, rewrote and validated AI responses for quality, fluency and accuracy; evaluated Bengali content across Bengali, Indian Bengali and romanised Bengali, with linguistic QA."),
  ("Bengali Native Speaker", "Babel Audio", "2024 – 2025",
   "Voice data recording, transcription and linguistic validation for automatic speech recognition models."),
  ("Chief Technology Officer", "DSPLACE Inc", "December 2019 – September 2024",
-  "Led technology for a Shopify fashion e-commerce company: theme engineering, performance optimisation, catalogue and colour-swatch automation, and the private Dsplace Engine+ marketing app (Remix, Prisma, Resend)."),
+  "Led technology for a Shopify fashion e-commerce company: theme engineering, performance optimisation, catalogue and colour-swatch automation, and the private Dsplace Engine+ marketing app (Remix, Prisma, Resend). Also served as Information and Technology Director from November 2021 to December 2023."),
+ ("UI Engineer", "freelancer.com", "January 2017 – October 2021",
+  "Part-time front-end and interface work for clients on freelancer.com."),
  ("Top Rated Full-Stack Developer", "Upwork", "July 2013 – August 2024",
   "Eleven years of client work in web development, e-commerce and full-stack engineering, with more than 1,000 projects completed and Top Rated status."),
 ]
-exp_items = "".join(f'<div class="item"><b>{t}</b><span class="meta">{o} · {d}</span><p>{x}</p></div>' for t, o, d, x in EXP)
-exp_body = f'''<h1>Experience</h1>
-<p class="role">Career history of {NAME}</p>
-<section><h2>Roles</h2>{exp_items}</section>
-<section>
+EXP_T = {"Invisible Technologies": ["AI automation pipelines", "Backend integration", "LLM output evaluation"], "Fiverr": ["Shopify Plus", "Checkout UI Extensions", "WordPress", "WooCommerce", "Next.js", "Node.js", "REST API integration"],
+ "Microsoft Copilot team (MSFT264)": ["Node.js", "Express", "PostgreSQL", "REST API design"], "Outlier AI": ["LLM output evaluation", "Bengali linguistic QA"], "Babel Audio": ["Speech recognition data", "Bengali linguistic validation"],
+ "DSPLACE Inc": ["Shopify", "Liquid", "GraphQL", "React", "Node.js", "MongoDB", "AWS", "Remix", "Prisma"], "freelancer.com": ["HTML5", "CSS3 / SCSS", "JavaScript", "Responsive &amp; mobile-first UI"], "Upwork": ["React", "Node.js", "MongoDB", "Express", "WordPress", "REST API design", "Docker", "AWS"]}
+exp_items = "".join(f'<li data-reveal="left"><time>{d}</time><div><h3>{t}</h3><span class="org">{org(o)}{o}</span><p>{x}</p><div class="tags sm">{"".join(chip(c) for c in EXP_T[o])}</div></div></li>' for t, o, d, x in EXP)
+exp_body = phero("Experience", f"Career history of {NAME}",
+    "Every role with dates and what he did there. Scroll and the line follows you through the years.",
+    "14", "years of experience", '<p class="hl">' + "".join(org(o) for _, o, _, _ in EXP) + org("North South") + '</p>') + f'''<div class="wrap">
+<section class="sec"><div class="side"><h2 data-words>Roles</h2><span class="cnt">{len(EXP)} roles</span></div><ol class="tl">{exp_items}</ol></section>
+''' + secs('''<section>
 <h2>Education</h2>
-<div class="item"><b>B.Sc. in Computer Science and Engineering</b><span class="meta">North South University, Dhaka · 2019 – 2023 · 80%</span><p>Senior design project: real-time weapon detection with YOLOv7 on live webcam video.</p></div>
+<p><b>B.Sc. in Computer Science and Engineering</b><br>NSULOGONorth South University, Dhaka · 2019 – 2023 · 80%</p><p>Senior design project: real-time weapon detection with YOLOv7 on live webcam video.</p>EDUVIZ
 </section>
 <section>
 <h2>Certifications &amp; language tests</h2>
 <ul class="list">
-<li>EF SET English certificate, C1 Advanced (September 2025)</li>
-<li>Duolingo English Test, score 130 (January 2026)</li>
-<li>Fiverr Pro (Vetted) status</li>
+<li>ICO1EF SET English certificate, C1 Advanced (September 2025)</li>
+<li>ICO2Duolingo English Test, score 130 (January 2026)</li>
+<li>ICO4Artificial Intelligence Foundations: Machine Learning, LinkedIn Learning (September 2025)</li>
+<li>ICO4JavaScript Essential Training, LinkedIn Learning (March 2021)</li>
+<li>ICO3Fiverr Pro (Vetted) status</li>
 </ul>
 </section>
 <section>
 <h2>Clients &amp; markets</h2>
 <p>He has delivered work for clients in the United States, the United Kingdom, Norway, the United Arab Emirates and Bangladesh, across fashion, beauty, gifting, automotive, jewellery, gaming, food, real estate, education and retail. He works mostly in US time zones and also covers UK hours.</p>
 </section>
-'''
+''').replace('NSULOGO', org('North South')).replace('ICO1', ico('ui-cert', 22)).replace('ICO2', ico('si-duolingo', 22)).replace('ICO3', ico('si-fiverr', 22)).replace('ICO4', ico('si-linkedin', 22)).replace('EDUVIZ', '<div class="fig one">' + VIZ['Real-time weapon detection'] + '</div>') + '</div>'
 page("experience.html", f"Experience — {NAME}",
      "Career history of Mostofa Tanim Anik: Invisible Technologies, Fiverr Pro, Microsoft Copilot team internship, Outlier AI, Babel Audio, CTO of DSPLACE Inc, Upwork Top Rated since 2013, NSU CSE.",
      exp_body)
@@ -261,35 +507,53 @@ page("experience.html", f"Experience — {NAME}",
 # ---------------- SKILLS ----------------
 SK = [
  ("Shopify &amp; Shopify Plus", ["Checkout Extensibility", "Checkout UI Extensions", "Shopify Functions", "Discount, validation, payment &amp; delivery customisation", "checkout.liquid → Extensibility migration", "Shopify Scripts → Functions migration", "B2B on Shopify Plus", "Public &amp; private apps", "Shopify Remix app template", "Admin GraphQL API", "Storefront API &amp; Cart API", "Files API", "Billing &amp; subscription APIs", "Webhooks &amp; HMAC verification", "OAuth", "Theme app extensions", "App Home admin pages", "Hydrogen", "Oxygen", "Shopify CLI", "Liquid", "Online Store 2.0 sections &amp; blocks", "Dawn customisation", "Metafields &amp; metaobjects", "Custom product builders &amp; personalisation", "Customer photo upload", "Shopify POS &amp; kiosk flows", "Speed &amp; Core Web Vitals", "Shopify SEO"]),
- ("Front-end", ["React 19", "Next.js 15/16 (App Router, Server Components, Server Actions)", "TypeScript", "JavaScript (ES2023)", "Vite", "Tailwind CSS", "shadcn/ui", "Framer Motion", "TanStack Table", "HTML Canvas", "Fabric-style canvas editors", "Responsive &amp; mobile-first UI", "Bilingual / i18n interfaces", "Figma to code", "jQuery", "HTML5", "CSS3 / SCSS"]),
+ ("AI agents &amp; LLM engineering", ["Claude (API, Claude Code, agent skills)", "AI agents &amp; multi-agent workflows", "Tool use &amp; function calling", "Model Context Protocol (MCP)", "Prompt &amp; context engineering", "Retrieval-augmented generation (RAG)", "Agentic coding with Claude Code &amp; Cursor", "OpenAI &amp; Gemini model integration", "LLM output evaluation", "Generative AI for image, video &amp; voice"]),
+ ("Front-end", ["React 19", "Next.js 15/16 (App Router, Server Components, Server Actions)", "TypeScript", "JavaScript (ES2023)", "Vite", "Tailwind CSS", "shadcn/ui", "Framer Motion", "TanStack Table", "HTML Canvas", "Fabric-style canvas editors", "Responsive &amp; mobile-first UI", "Bilingual / i18n interfaces", "Figma to code", "Redux", "Zustand", "TanStack Query &amp; Router", "React Hook Form", "Zod", "Bootstrap", "Radix UI", "Konva", "jQuery", "HTML5", "CSS3 / SCSS"]),
  ("Back-end", ["Node.js", "Express", "Remix", "Python", "FastAPI", "PHP", "Serverless functions (Vercel)", "REST API design", "GraphQL", "SOAP", "WebSockets", "Background jobs", "Turborepo monorepos"]),
  ("Databases &amp; ORMs", ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Supabase", "Firebase", "Drizzle ORM", "Prisma", "SQL"]),
  ("APIs &amp; integrations", ["Stripe", "Payment gateways", "Twilio SMS", "Resend email", "WooCommerce REST API", "Shipping, CRM &amp; ERP APIs", "Inventory &amp; supplier feeds", "OAuth &amp; JWT", "Webhooks", "Postman", "Data synchronisation", "Workflow automation"]),
- ("AI &amp; machine learning", ["OpenAI API", "Claude API &amp; Claude agent skills", "Gemini API", "AI chatbots", "AI product curation", "LLM features in SaaS", "Computer vision", "YOLOv7", "OpenCV", "PyTorch", "TensorFlow", "AI training data &amp; evaluation", "RLHF-style evaluation", "Bengali linguistic QA", "Speech recognition data", "Remotion video automation"]),
- ("WordPress &amp; WooCommerce", ["Custom themes", "Custom plugins", "WooCommerce customisation", "Checkout &amp; payment fixes", "Site migration &amp; cloning", "cPanel", "PHP configuration", "Security hardening", "Performance optimisation"]),
+ ("AI &amp; machine learning", ["OpenAI API", "Claude API &amp; Claude agent skills", "Gemini API", "AI chatbots", "AI product curation", "LLM features in SaaS", "Computer vision", "YOLOv7", "OpenCV", "PyTorch", "TensorFlow", "AI training data &amp; evaluation", "RLHF-style evaluation", "Bengali linguistic QA", "Speech recognition data", "Remotion video automation", "NumPy", "Pandas", "scikit-learn"]),
+ ("WordPress &amp; WooCommerce", ["Custom themes", "Custom plugins", "WooCommerce customisation", "Checkout &amp; payment fixes", "Site migration &amp; cloning", "cPanel", "PHP configuration", "Security hardening", "Performance optimisation", "Webflow", "Wix"]),
  ("Mobile, desktop &amp; devices", ["Flutter", "Dart", "Android kiosk apps (APK, single-app kiosk mode)", "Chrome extensions (Manifest V3)", "Browser automation", "Local-first desktop tools"]),
- ("DevOps &amp; tooling", ["Docker", "Docker Compose", "AWS", "Vercel", "Netlify", "GitHub Actions CI", "Git", "DNS &amp; domains", "ExifTool automation", "ExcelJS / XLSX generation", "Cursor &amp; Claude Code workflows"]),
+ ("DevOps &amp; tooling", ["Docker", "Docker Compose", "AWS", "AWS EC2 &amp; S3", "Heroku", "Vercel", "Netlify", "GitHub Actions CI", "Git", "DNS &amp; domains", "ExifTool automation", "ExcelJS / XLSX generation", "Cursor &amp; Claude Code workflows"]),
+ ("Testing &amp; quality", ["Jest", "Vitest", "Postman", "Chrome DevTools", "ESLint", "Prettier", "Structured logging", "Better Auth &amp; role-based access control"]),
+ ("Design &amp; collaboration", ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe XD", "Jira", "Notion", "Agile delivery"]),
+ ("Computer science &amp; embedded", ["Data structures &amp; algorithms", "Operating systems &amp; concurrency", "Database normalisation", "Arduino &amp; microcontrollers", "C / Assembly for embedded", "Prolog &amp; Lisp (coursework)"]),
  ("Languages (programming)", ["TypeScript", "JavaScript", "Python", "PHP", "Dart", "SQL", "C", "C++", "C#", "Java", "Liquid"]),
 ]
-sk_html = "".join(f'<h3>{t}</h3><div class="tags">' + "".join(f"<span>{s}</span>" for s in items) + "</div>" for t, items in SK)
-skills_body = f'''<h1>Skills</h1>
-<p class="role">Technical skill set of {NAME}</p>
-<section><h2>Overview</h2>
-<p>His skills span the full product stack: Shopify Plus platform engineering, modern front-end and back-end development, databases, third-party integrations, AI and machine learning, WordPress, mobile and device software, and deployment.</p>
-</section>
-<section><h2>By area</h2>{sk_html}</section>
-<section><h2>Spoken languages</h2>
-<ul class="list"><li>Bengali — native</li><li>English — fluent (C1)</li><li>Spanish — conversational</li></ul>
-</section>
-'''
+sk_html = "".join(sec(t, '<div class="tags">' + "".join(chip(x) for x in items) + "</div>", attrs="data-skillcat", count=f"{len(items)} skills") for t, items in SK)
+SK_N = sum(len(items) for _, items in SK)
+skills_body = phero("Skills", f"Technical skill set of {NAME}",
+    "His skills span the full product stack: Shopify Plus platform engineering, modern front-end and back-end development, databases, third-party integrations, AI and machine learning, WordPress, mobile and device software, and deployment.",
+    len(SK), "skill areas",
+    f'<div class="tool"><label class="sr" for="q-skills">Search skills</label><input id="q-skills" type="search" placeholder="Type a skill: Functions, Next.js, YOLO" autocomplete="off"><span class="cnt" id="skill-count" aria-live="polite">{SK_N} skills listed</span></div>') + f'''<div class="wrap">
+{sk_html}
+<p class="empty" id="skill-empty" hidden>Nothing by that name here. Try another word.</p>
+''' + secs('''<section><h2>Spoken languages</h2>
+<ul class="list"><li>LBNBengali, native</li><li>LENEnglish, fluent (C1)</li><li>LESSpanish, conversational</li></ul>
+</section>''').replace('LBN', ico('ui-bd', 22)).replace('LEN', ico('ui-en', 22)).replace('LES', ico('ui-es', 22)) + '</div>'
 page("skills.html", f"Skills — {NAME}",
      "Full skill set of Mostofa Tanim Anik: Shopify Plus, Checkout Extensibility, Functions, Hydrogen, Next.js, React, TypeScript, Node.js, Python, FastAPI, PostgreSQL, OpenAI, Claude, Gemini, YOLOv7, WordPress, Flutter, Docker, AWS.",
      skills_body)
 
 # ---------------- PROJECTS ----------------
 def proj(title, kind, text, stack, link=None):
-    t = f'<a href="{link}">{title}</a>' if link else title
-    return f'<div class="item"><b>{t}</b><span class="meta">{kind}</span><p>{text}</p><p class="stack">Stack: {stack}</p></div>'
+    return {"title": title, "kind": kind, "text": text, "stack": stack, "link": link}
+
+# One small looping motion graphic per project. Illustrations of what the project does, not screenshots.
+def card(pr, cat, feat=""):
+    chips = "".join(chip(x) for x in pr["stack"].split(","))
+    repo = f'<a class="repo" href="{pr["link"]}">View on GitHub</a>' if pr["link"] else ""
+    wide = " wide" if pr["title"] == "Checkout Studio" else ""
+    text = f'<div class="pj-t"><p class="kind">{pr["kind"]}</p><h3>{pr["title"]}</h3><p>{pr["text"]}</p><div class="stack" aria-label="Stack">{chips}</div>{repo}</div>'
+    vz = VIZ[pr["title"]]
+    return f'<article class="pj{feat}{wide}" data-cat="{cat}"{" data-oss" if pr["link"] else ""} data-reveal>{text + vz if wide else vz + text}</article>'
+
+def group(title, items, cat, feat):
+    cards = "".join(card(pr, cat, feat if i == 0 else "") for i, pr in enumerate(items))
+    return f'<section class="sec" data-group="{cat}"><div class="side"><h2 data-words>{title}</h2><span class="cnt">{len(items)} projects</span></div><div class="pgrid">{cards}</div></section>'
+
+def plain(x): return re.sub(r"<[^>]+>", "", x).replace("&amp;", "&")
 
 SHOP = [
  proj("Checkout Studio", "Shopify Plus app · client work",
@@ -351,6 +615,12 @@ SAAS = [
  proj("Word-by-word Bangla Quran reader", "Own project",
   "Next.js app for reading the Quran with word-level Bangla meanings.",
   "Next.js, TypeScript"),
+ proj("Call record analyser", "Web app",
+  "Browser-only dashboard that turns a call detail record export into timelines, heatmaps, contact and location breakdowns. Files are parsed locally and never uploaded.",
+  "Next.js, TypeScript, Tailwind CSS, XLSX"),
+ proj("Foundation website with publishing", "Web · client work",
+  "Next.js rebuild of a foundation's WordPress site, with a login for publishing articles, a photo gallery and a contact inbox.",
+  "Next.js, TypeScript, PostgreSQL, Tailwind CSS"),
  proj("Cricket club management system", "Web app",
   "Club registration, player management and club assignment system.",
   "PHP, MySQL"),
@@ -368,6 +638,12 @@ AI = [
  proj("Marketplace automation Chrome extension", "Open source",
   "Chrome extension that pulls product data from a catalogue and fills Facebook Marketplace listings semi-automatically.",
   "JavaScript, Chrome Extensions", "https://github.com/aniktanims/Meta-Marketplace-Pickaboo-Automation-Chrome-Extension"),
+ proj("Dice outcome prediction", "Open source",
+  "Machine-learning experiment that predicts the next roll of a three-dice game from past rolls, with a Gradio interface.",
+  "Python, scikit-learn, Gradio", "https://github.com/aniktanims/Dice_Prediction"),
+ proj("Local media library app", "Open source",
+  "Desktop and iPhone app for browsing and playing a local network media library, with ratings, subtitles and audio-track switching.",
+  "JavaScript, Electron, Express", "https://github.com/aniktanims/dipa-cable-network-ftp"),
  proj("IPTV app", "Open source",
   "Cross-platform streaming app.",
   "Flutter, Dart", "https://github.com/aniktanims/iptv_app_mta"),
@@ -378,21 +654,34 @@ AI = [
   "Custom Shopify Liquid theme build.",
   "Liquid", "https://github.com/aniktanims/IRON-FOX-x-MTA"),
 ]
-projects_body = f'''<h1>Projects</h1>
-<p class="role">Selected work by {NAME}</p>
-<p class="note">Most of his production work lives in private client repositories, so client names are withheld. Open-source projects link to GitHub.</p>
-<section><h2>Shopify &amp; commerce engineering</h2>{"".join(SHOP)}</section>
-<section><h2>SaaS, web apps &amp; data</h2>{"".join(SAAS)}</section>
-<section><h2>AI, automation &amp; open source</h2>{"".join(AI)}</section>
-'''
-import re as _re
-_items=[]
-for _i,_b in enumerate(SHOP+SAAS+AI):
-    _m=_re.search(r"<b>(.*?)</b><span class=\"meta\">(.*?)</span><p>(.*?)</p><p class=\"stack\">Stack: (.*?)</p>", _b)
-    _t=_re.sub(r"<[^>]+>","",_m.group(1)).replace("&amp;","&"); _l=_re.search(r'href="([^"]+)"', _m.group(1))
-    _it={"@type":"SoftwareSourceCode" if _l else "CreativeWork","name":_t,"description":_re.sub(r"<[^>]+>","",_m.group(3)).replace("&amp;","&"),"keywords":_m.group(4).replace("&amp;","&"),"creator":{"@id":SITE+"/#person"}}
-    if _l: _it["codeRepository"]=_l.group(1); _it["url"]=_l.group(1)
-    _items.append({"@type":"ListItem","position":_i+1,"item":_it})
+ALLP = SHOP + SAAS + AI
+# Websites and stores he has built, by type. Client names stay private.
+SITES = [("Fashion store and marketing app, DSPLACE", "Shopify theme + private app"), ("Gifting studio store, Dubai", "Shopify theme + app, Hydrogen"),
+ ("Web3 gaming apparel store", "Shopify, custom dark theme"), ("Lifestyle store with a 3D product carousel, UK", "Shopify theme"),
+ ("Gifting store, UK", "Shopify theme"), ("Online retail store, UK", "Shopify theme"), ("Automotive parts store", "Shopify theme"),
+ ("Mechanic subscription service", "Shopify theme, subscription flow"), ("Puzzle retailer with design studio", "Shopify + Next.js canvas editor"),
+ ("Sticker maker with design studio", "Shopify + canvas editor"), ("Beauty retailer pop-up kiosk", "Headless Shopify, Android"),
+ ("Degree college website and management system", "Next.js, PostgreSQL"), ("Organic food company website (proposal)", "Next.js, bilingual"),
+ ("Automotive dealer catalogue dashboard", "Next.js, Supabase"), ("Vehicle re-registration service", "Next.js + WooCommerce"),
+ ("Foundation website", "TypeScript"), ("Aquarium storefront (concept)", "HTML canvas"), ("Word-by-word Bangla Quran reader", "Next.js"),
+ ("Cricket club management site", "PHP, MySQL"), ("House rental search site", "PHP, MySQL"), ("Online pizza shop, NSU course project", "PHP"),
+ ("This portfolio", "Python generator, HTML, CSS, JavaScript")]
+sites_html = '<ul class="sites">' + "".join(f"<li data-reveal><b>{n}</b><span>{chip(t)[6:-7]}</span></li>" for n, t in SITES) + "</ul>"
+projects_body = phero("Projects", f"Selected work by {NAME}",
+    "Most of his production work lives in private client repositories, so client names are withheld. Open-source projects link to GitHub.",
+    len(ALLP), "projects",
+    f'<div class="tool"><div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="shopify" aria-pressed="false">Shopify &amp; commerce</button><button type="button" data-f="saas" aria-pressed="false">SaaS &amp; web apps</button><button type="button" data-f="ai" aria-pressed="false">AI &amp; automation</button><button type="button" data-f="oss" aria-pressed="false">Open source</button></div><label class="sr" for="q-proj">Search projects</label><input id="q-proj" type="search" placeholder="Search: checkout, Next.js, kiosk" autocomplete="off"><span class="cnt" id="proj-count" aria-live="polite">{len(ALLP)} projects</span></div>') + f'''<div class="wrap">
+{group("Shopify &amp; commerce engineering", SHOP, "shopify", " feat")}
+{group("SaaS, web apps &amp; data", SAAS, "saas", " feat alt")}
+{group("AI, automation &amp; open source", AI, "ai", "")}
+<p class="empty" id="proj-empty" hidden>No project matches that. Try another word.</p>
+<section class="sec" id="sites"><div class="side"><h2 data-words>Websites &amp; stores built</h2><span class="cnt">{len(SITES)} listed, client names private</span></div>{sites_html}</section>
+</div>'''
+_items = []
+for _i, _p in enumerate(ALLP):
+    _it = {"@type": "SoftwareSourceCode" if _p["link"] else "CreativeWork", "name": plain(_p["title"]), "description": plain(_p["text"]), "keywords": plain(_p["stack"]), "creator": {"@id": SITE + "/#person"}}
+    if _p["link"]: _it["codeRepository"] = _p["link"]; _it["url"] = _p["link"]
+    _items.append({"@type": "ListItem", "position": _i + 1, "item": _it})
 PROJ_LD={"@type":"ItemList","@id":SITE+"/projects.html#projects","name":"Projects by "+NAME,"numberOfItems":len(_items),"itemListElement":_items}
 page("projects.html", f"Projects — {NAME}",
      "Projects by Mostofa Tanim Anik: Checkout Studio, AI gift curator on Shopify Oxygen, college management system, dealer catalogue SaaS, Shopify kiosk, YOLOv7 weapon detection, design studios and more.",
@@ -408,7 +697,7 @@ FAQ = [
  ("What companies has he worked with?", "Invisible Technologies, DSPLACE Inc (as CTO from 2019 to 2024), the Microsoft Copilot team (internship, 2024 to 2025), Outlier AI and Babel Audio, plus international clients through Upwork, Fiverr and direct engagements."),
  ("Is Mostofa Tanim Anik a Shopify expert?", "Yes. He is a Shopify Plus engineer covering Checkout Extensibility, Shopify Functions, custom public and private apps, the Admin and Storefront APIs, Hydrogen and Oxygen, Liquid themes, metafields and metaobjects, and Scripts-to-Functions migration."),
  ("What programming languages does he use?", "Mainly TypeScript, JavaScript, Python, PHP, Dart, SQL and Liquid, with experience in C, C++, C# and Java."),
- ("Does he work with AI?", "Yes. He builds features with the OpenAI, Claude and Gemini APIs, has built a YOLOv7 computer vision system, and works on AI training and evaluation projects."),
+ ("Does he work with AI?", "Yes, AI is one of his main strengths. He builds AI agents and multi-agent workflows with Claude (the API, Claude Code, agent skills and MCP), integrates OpenAI and Gemini models into products, and has shipped support chatbots, an AI gift curator, an agent-driven video studio and a YOLOv7 computer vision system."),
  ("Is he on Fiverr and Upwork?", "He is a Fiverr Pro (Vetted) Level 2 seller with a 5.0 rating, and was a Top Rated developer on Upwork from 2013 to 2024."),
  ("What languages does he speak?", "Bengali (native), English (fluent, C1) and Spanish (conversational)."),
  ("What car does Mostofa Tanim Anik drive?", "He drives a Toyota Corolla Cross Hybrid."),
@@ -420,7 +709,11 @@ faq_html = "".join(f"<details open><summary>{q}</summary><p>{a}</p></details>" f
 faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 page("faq.html", f"FAQ — {NAME}",
      "Frequently asked questions about Mostofa Tanim Anik: who he is, his work, education, companies, Shopify and AI expertise, languages, car and motorcycle.",
-     f"<h1>Frequently asked questions</h1><p class=\"role\">About {NAME}</p><section><h2>Questions</h2>{faq_html}</section>", faq_ld)
+     phero("FAQ", f"Frequently asked questions about {NAME}",
+           "Quick, factual answers. Type a question and the matching answers open by themselves.",
+           len(FAQ), "answers",
+           f'<div class="tool"><label class="sr" for="q-faq">Ask a question</label><input id="q-faq" type="search" placeholder="Ask: where did he study?" autocomplete="off"><span class="cnt" id="faq-count" aria-live="polite">{len(FAQ)} questions</span></div>')
+     + f'<div class="wrap"><section class="sec"><div class="side"><h2 data-words>Questions</h2></div><div class="faq">{faq_html}<p class="empty" id="faq-empty" hidden>No answer matches that yet. Try fewer words.</p></div></section></div>', faq_ld)
 
 # ---------------- llms.txt ----------------
 import re
@@ -443,10 +736,8 @@ L = [f"# {NAME}", "", "> " + PERSON["description"], "",
 L += [f"- {strip(t)}, {o} ({d}): {strip(x)}" for t, o, d, x in EXP]
 L += ["", "## Skills"] + [f"- {strip(t)}: " + ", ".join(strip(s) for s in items) for t, items in SK]
 L += ["", "## Projects"]
-for block in SHOP + SAAS + AI:
-    m = re.search(r"<b>(.*?)</b><span class=\"meta\">(.*?)</span><p>(.*?)</p><p class=\"stack\">(.*?)</p>", block)
-    title = strip(m.group(1)); link = re.search(r'href="([^"]+)"', m.group(1))
-    L.append(f"- {title} ({strip(m.group(2))}): {strip(m.group(3))} {strip(m.group(4))}." + (f" {link.group(1)}" if link else ""))
+for pr in ALLP:
+    L.append(f"- {strip(pr['title'])} ({strip(pr['kind'])}): {strip(pr['text'])} Stack: {strip(pr['stack'])}." + (f" {pr['link']}" if pr['link'] else ""))
 L += ["", "## FAQ"] + [f"Q: {q}\nA: {a}" for q, a in FAQ]
 L += ["", "## Links", "- Website: " + SITE + "/", "- GitHub: https://github.com/aniktanims",
       "- LinkedIn: https://www.linkedin.com/in/mostofatanimanik", "- Fiverr: https://www.fiverr.com/aniktanims", ""]
@@ -457,4 +748,122 @@ for f, _ in PAGES:
     sm += f'  <url><loc>{SITE}/{"" if f=="index.html" else f}</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>{"1.0" if f=="index.html" else "0.8"}</priority></url>\n'
 sm += f'  <url><loc>{SITE}/llms.txt</loc></url>\n</urlset>\n'
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+
+# ---------------- 404 (GitHub Pages serves this for missing URLs) ----------------
+page("404.html", f"Page not found — {NAME}", "This page does not exist.",
+     '<div class="wrap lost"><h1 data-chars>404</h1><p>This page shipped without tests and did not survive. While you are here, the bugs that ate it are still loose.</p><div class="actions"><a class="btn primary" href="/">Back to the overview</a><button class="btn ghost" type="button" data-bugs>Squash the bugs</button></div></div>',
+     noindex=True)
+
+# ---------------- llms-full.txt: plain text of every page, always in step with the HTML ----------------
+def to_text(markup):
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", markup, flags=re.S)
+    t = re.sub(r'<div class="cs".*?</div></div>|<div class="viz.*?</div>(?=<div class="pj-t">|\n)|<span class="fl.*?\n|<i class="lg[^>]*>.*?</i>', "", t, flags=re.S)
+    t = re.sub(r"<button[^>]*>.*?</button>|<input[^>]*>|<label[^>]*>.*?</label>", "", t, flags=re.S)
+    t = re.sub(r"<h[12][^>]*>", "\n## ", t); t = re.sub(r"<h3[^>]*>", "\n### ", t)
+    t = re.sub(r"<(li|dt|summary)[^>]*>", "\n- ", t); t = re.sub(r"<dd[^>]*>", ": ", t)
+    t = re.sub(r"</(p|div|section|article|h1|h2|h3|li|dd|ul|ol|dl|details|summary|header|time)>|<br>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    lines = [re.sub(r"[ \t]+", " ", x).strip() for x in t.split("\n")]
+    return "\n".join(x for x in lines if x and x != "-")
+F = [f"# {NAME} — full profile (all pages)", "", "Source: " + SITE + "/", ""]
+for label, fname, body in FULL:
+    F += ["", f"# {label} ({fname})", to_text(body)]
+open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(F) + "\n")
 print("ok")
+
+
+# ---------------- HOME (last: it previews the other pages) ----------------
+def pk(n, label, href, vis, title, go, extra=""):
+    return f'<a class="pk" href="{href}"{extra}><span class="pk-n">{n:02d} · {label}</span><div class="pk-v" aria-hidden="true">{vis}</div><b>{title}</b><span class="pk-go">{go}</span></a>'
+_seen = []
+for _, _o, _ in JOURNEY:
+    if _o not in _seen: _seen.append(_o)
+MORE = [("Dealer catalogue SaaS and data collector", "Dealer catalogue SaaS", "Next.js 16 dashboard, Chrome extension and a Python collector that exports Excel reports."),
+ ("Puzzle and sticker design studios", "Puzzle and sticker design studios", "In-browser canvas editors that add finished designs to the Shopify cart."),
+ ("Dsplace Engine+ marketing app", "Dsplace Engine+", "Private Shopify marketing app with campaigns and flows, built as CTO of DSPLACE."),
+ ("AI video studio", "AI video studio", "Remotion pipeline driven by Claude agent skills."),
+ ("MetaINFO Updater", "MetaINFO Updater", "Bulk EXIF, IPTC and XMP editor on FastAPI and React."),
+ ("Shopify Serverless Upload", "Shopify Serverless Upload", "Customer photo uploads straight to the Shopify Files API."),
+ ("AI customer-support chatbot", "AI support chatbot", "OpenAI-powered support assistant in TypeScript."),
+ ("ABYSS aquarium storefront", "ABYSS aquarium store", "A whole shop drawn on HTML canvas, no images or 3D library.")]
+_pm0 = {x["title"]: x for x in ALLP}
+MORE_HTML = '<div class="mw">' + "".join(f'''<article data-reveal style="--d:{i % 4 * .07:.2f}s">{VIZ[k]}<h3>{t}</h3><p>{x}</p><div class="stack">{"".join(chip(c) for c in _pm0[k]["stack"].split(",")[:3])}</div>{f'<a href="{_pm0[k]["link"]}">View on GitHub</a>' if _pm0[k]["link"] else ""}</article>''' for i, (k, t, x) in enumerate(MORE)) + '</div>'
+PEEK = '<div class="peek" id="peekrail" data-reveal tabindex="0" role="group" aria-label="Preview of every page">' + "".join([
+ pk(1, "Biography", "about.html", '<div class="pk-chain">' + "".join(org(o) for o in _seen) + '</div><p class="pk-s">2013 · 2017 · 2019 · 2023 · 2024 · 2025</p>', "From first client in 2013 to AI engineering", "Read the story"),
+ pk(2, "Experience", "experience.html", "".join(f'<p class="pk-r">{org(o)}<span>{t}<small>{d}</small></span></p>' for t, o, d, _ in EXP[:3]), f"{len(EXP)} roles, with dates", "See every role"),
+ pk(3, "Skills", "skills.html", '<div class="pk-chips">' + "".join(chip(x) for x in ["Shopify Plus", "Claude API", "Next.js", "TypeScript", "Python", "PostgreSQL", "React", "Node.js", "OpenAI API", "Docker", "GraphQL"]) + '</div>', f"{SK_N} skills in {len(SK)} areas", "Search the skills"),
+ pk(4, "Projects", "projects.html", VIZ["Headless Shopify self-service kiosk"], f"{len(ALLP)} projects, each with a live sketch", "Browse the projects"),
+ pk(5, "Websites", "projects.html#sites", "".join(f'<p class="pk-q">{n}</p>' for n, _ in SITES[:4]), f"{len(SITES)} websites and stores built", "See the list"),
+ pk(6, "Recommendations", "about.html#recommendations", f'<p class="pk-quote">&ldquo;{RECS[0][3][0].split(". ")[0]}.&rdquo;</p><p class="pk-r">{org(RECS[0][0])}<span>{RECS[0][1]}</span></p>', "What the people he worked for say", "Read both"),
+ pk(7, "FAQ", "faq.html", "".join(f'<p class="pk-q">{q}</p>' for q, _ in FAQ[6:9]), f"{len(FAQ)} quick answers", "Ask a question"),
+ pk(8, "R&eacute;sum&eacute;", "/" + RESUME_PDF, f'<div class="pk-doc">{ico("ui-file", 40)}<i></i><i></i><i></i><i></i></div>', "One PDF with everything", "Download it", " download"),
+]) + '</div>'
+page("index.html", f"{NAME} — Senior Software Engineer & Shopify Plus Engineer",
+     "Mostofa Tanim Anik is a Bangladeshi senior software engineer and Shopify Plus engineer building on the web since 2013: Checkout Extensibility, Shopify Functions, custom apps, Next.js SaaS, API integrations and AI systems.",
+     home_html(open(os.path.join(HERE, "home_body.html"), encoding="utf-8").read()).replace("{{peek}}", PEEK).replace("{{more}}", MORE_HTML).replace("{{nproj}}", str(len(ALLP))).replace("{{recs}}", recs_html), home=True)
+FULL.insert(0, FULL.pop())
+
+# ---------------- RESUME ----------------
+import subprocess
+R_PROJ = ["Checkout Studio", "College management system", "Dealer catalogue SaaS and data collector", "Pickup SMS notification system", "Gifting studio platform with AI curator",
+          "MetaINFO Updater", "Real-time weapon detection", "AI customer-support chatbot"]
+_pm = {x["title"]: x for x in ALLP}
+def rlogo(name):
+    for k, f in ORGS:
+        if k in name: return f'<img class="lo" src="/images/{f}" alt="" width="16" height="16">'
+    return '<img class="lo" src="/images/ui/code.svg" alt="" width="16" height="16">'
+def ricon(f): return f'<img class="lo" src="/images/{"ui/" + f[3:] if f.startswith("ui-") else "tech/" + f}.svg" alt="" width="16" height="16">'
+r_exp = "".join(f'<div class="it"><div class="hd"><b>{t}</b><span>{d}</span></div><i>{rlogo(o)}{o}</i><p>{x}</p></div>' for t, o, d, x in EXP)
+r_proj = "".join(f'<div class="it"><div class="hd"><b>{t}</b><span>{_pm[t]["kind"]}</span></div><p>{_pm[t]["text"]}</p><p class="st">{_pm[t]["stack"]}{(" · " + _pm[t]["link"].replace("https://", "")) if _pm[t]["link"] else ""}</p></div>' for t in R_PROJ)
+r_sk = "".join(f'<p>{ricon(icon_for(items[0]) or "ui-code")}<b>{t}:</b> {", ".join(items)}.</p>' for t, items in SK)
+resume = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R&eacute;sum&eacute; — {NAME}</title><meta name="robots" content="noindex,follow"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@page{{size:A4;margin:13mm 14mm}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{font:10.4pt/1.42 "Segoe UI",Helvetica,Arial,sans-serif;color:#10201B;background:#EEF1EC}}
+.bar{{position:sticky;top:0;display:flex;gap:10px;justify-content:center;padding:12px;background:#10201B}}
+.bar a{{color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #fff}}
+.bar a.p{{background:#0F5C45;box-shadow:none}}
+.sheet{{max-width:210mm;margin:22px auto;background:#fff;padding:14mm;border-radius:10px}}
+h1{{font-size:23pt;letter-spacing:-.02em;line-height:1.05}}
+.role{{color:#0F5C45;font-weight:700;margin-top:3px}}
+.ln{{margin-top:6px;font-size:9.4pt;color:#33443D}} .ln a{{color:#0F5C45;text-decoration:none}}
+h2{{margin:15px 0 7px;padding-bottom:3px;font-size:10.4pt;letter-spacing:.04em;color:#0F5C45;border-bottom:1.5px solid #0F5C45}}
+.it{{margin-bottom:7px;break-inside:avoid}} .hd{{display:flex;justify-content:space-between;gap:12px}} .hd span{{white-space:nowrap;color:#33443D;font-size:9.4pt}}
+.it i{{color:#D8402B;font-style:normal;font-weight:600;font-size:9.6pt}} .st{{color:#33443D;font-size:9.2pt}}
+.sk p{{margin-bottom:3px;font-size:9.4pt}}
+.lo{{width:13px;height:13px;object-fit:contain;vertical-align:-2px;margin-right:5px}}
+.me{{float:right;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #0F5C45;margin-left:14px}}
+h2::before{{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#D8402B;margin-right:7px;vertical-align:1px}}
+@media screen{{.sheet{{animation:rin .7s cubic-bezier(.2,.8,.2,1) both}}.it{{transition:translate .25s}}.it:hover{{translate:6px 0}}}}
+@keyframes rin{{from{{opacity:0;translate:0 24px}}}}
+@media print{{body{{background:#fff}}.bar{{display:none}}.sheet{{margin:0;padding:0;max-width:none;border-radius:0}}}}
+@media(max-width:600px){{.sheet{{margin:0;padding:20px;border-radius:0}}.hd{{flex-direction:column;gap:0}}}}
+</style></head><body>
+<div class="bar"><a class="p" href="/{RESUME_PDF}" download>Download PDF</a><a href="/">Back to the site</a></div>
+<main class="sheet">
+<img class="me" src="{IMG}?size=240" alt="" width="84" height="84">
+<h1>{NAME}</h1>
+<p class="role">Senior Software Engineer · Shopify Plus Engineer · AI engineering</p>
+<p class="ln">Bangladesh, working US and UK hours · <a href="{SITE}/">{SITE.replace("https://", "")}</a> · <a href="https://www.linkedin.com/in/mostofatanimanik">linkedin.com/in/mostofatanimanik</a> · <a href="https://github.com/aniktanims">github.com/aniktanims</a> · <a href="https://www.fiverr.com/aniktanims">fiverr.com/aniktanims</a></p>
+<p class="ln">Languages: Bengali (native), English (fluent, C1 Advanced), Spanish (conversational)</p>
+<h2>Experience</h2>{r_exp}
+<h2>Education</h2>
+<div class="it"><div class="hd"><b>B.Sc. in Computer Science and Engineering</b><span>2019 – 2023</span></div><i>{rlogo("North South")}North South University, Dhaka</i><p>Marks: 80%. Senior design project: real-time weapon detection with YOLOv7 on live webcam video.</p></div>
+<h2>Certifications</h2>
+<div class="it"><p>EF SET English Certificate, C1 Advanced (September 2025) · Duolingo English Test, score 130 (January 2026) · Artificial Intelligence Foundations: Machine Learning, LinkedIn Learning (September 2025) · JavaScript Essential Training, LinkedIn Learning (March 2021) · Fiverr Pro (Vetted)</p></div>
+<h2>Selected projects</h2>{r_proj}
+<h2>Skills</h2><div class="sk">{r_sk}</div>
+</main></body></html>
+"""
+open(os.path.join(OUT, "resume.html"), "w", encoding="utf-8").write(resume)
+# The PDF is printed from resume.html by a local Chrome or Edge. Without one the old PDF stays as it is.
+for _b in (r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"):
+    if os.path.exists(_b):
+        try:
+            subprocess.run([_b, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", "--print-to-pdf=" + os.path.join(OUT, RESUME_PDF), "file:///" + os.path.join(OUT, "resume.html").replace("\\", "/")], timeout=90, capture_output=True)
+            print("resume pdf ok")
+        except Exception as e: print("resume pdf skipped:", e)
+        break

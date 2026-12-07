@@ -18,24 +18,29 @@ Website: https://mostofatanimanik.is-a.dev/  (pages: about.html, experience.html
 - Runs a YouTube channel producing 2D animation; creates Bengali educational content
 
 ## Experience
-- Master Software Engineering Specialist (AI), Invisible Technologies (October 2025 – present): Software engineering work on AI model training and evaluation projects.
+- Master Software Engineering Specialist (AI), Invisible Technologies (October 2025 – present): AI automation pipelines, backend integration and evaluation workflows, with a focus on process scalability. Joined in September 2025 as a Multilingual Software Engineering Specialist (AI) before moving into this role.
 - Fiverr Pro (Vetted) Full-Stack & Shopify Developer, Fiverr (January 2017 – present): Level 2 Pro seller with a 5.0 rating from 87 reviews. Services span Shopify Plus checkout customisation, custom Shopify apps, Shopify theme engineering, WordPress and WooCommerce engineering and migration, REST and SOAP API integration, MVP and SaaS builds with Next.js and Node.js, rescuing AI-generated apps (Lovable, Bolt, v0, Replit), and monthly maintenance retainers.
-- Junior Software Engineer Intern, Microsoft Copilot team (MSFT264) (2024 – 2025): Internship with the Microsoft Copilot team.
-- AI Content Evaluator (SRT, Meta), Outlier AI (2024 – 2025): Evaluated Bengali AI output across Bengali, Indian Bengali and romanised Bengali, with linguistic quality assurance.
+- Junior Software Engineer Intern, Microsoft Copilot team (MSFT264) (2024 – 2025): Backend systems with Node.js, Express and PostgreSQL; contributed to API services and internal tooling for AI integration.
+- AI Content Evaluator (SRT, Meta), Outlier AI (2024 – 2025): Ranked, rewrote and validated AI responses for quality, fluency and accuracy; evaluated Bengali content across Bengali, Indian Bengali and romanised Bengali, with linguistic QA.
 - Bengali Native Speaker, Babel Audio (2024 – 2025): Voice data recording, transcription and linguistic validation for automatic speech recognition models.
-- Chief Technology Officer, DSPLACE Inc (December 2019 – September 2024): Led technology for a Shopify fashion e-commerce company: theme engineering, performance optimisation, catalogue and colour-swatch automation, and the private Dsplace Engine+ marketing app (Remix, Prisma, Resend).
+- Chief Technology Officer, DSPLACE Inc (December 2019 – September 2024): Led technology for a Shopify fashion e-commerce company: theme engineering, performance optimisation, catalogue and colour-swatch automation, and the private Dsplace Engine+ marketing app (Remix, Prisma, Resend). Also served as Information and Technology Director from November 2021 to December 2023.
+- UI Engineer, freelancer.com (January 2017 – October 2021): Part-time front-end and interface work for clients on freelancer.com.
 - Top Rated Full-Stack Developer, Upwork (July 2013 – August 2024): Eleven years of client work in web development, e-commerce and full-stack engineering, with more than 1,000 projects completed and Top Rated status.
 
 ## Skills
 - Shopify & Shopify Plus: Checkout Extensibility, Checkout UI Extensions, Shopify Functions, Discount, validation, payment & delivery customisation, checkout.liquid → Extensibility migration, Shopify Scripts → Functions migration, B2B on Shopify Plus, Public & private apps, Shopify Remix app template, Admin GraphQL API, Storefront API & Cart API, Files API, Billing & subscription APIs, Webhooks & HMAC verification, OAuth, Theme app extensions, App Home admin pages, Hydrogen, Oxygen, Shopify CLI, Liquid, Online Store 2.0 sections & blocks, Dawn customisation, Metafields & metaobjects, Custom product builders & personalisation, Customer photo upload, Shopify POS & kiosk flows, Speed & Core Web Vitals, Shopify SEO
-- Front-end: React 19, Next.js 15/16 (App Router, Server Components, Server Actions), TypeScript, JavaScript (ES2023), Vite, Tailwind CSS, shadcn/ui, Framer Motion, TanStack Table, HTML Canvas, Fabric-style canvas editors, Responsive & mobile-first UI, Bilingual / i18n interfaces, Figma to code, jQuery, HTML5, CSS3 / SCSS
+- AI agents & LLM engineering: Claude (API, Claude Code, agent skills), AI agents & multi-agent workflows, Tool use & function calling, Model Context Protocol (MCP), Prompt & context engineering, Retrieval-augmented generation (RAG), Agentic coding with Claude Code & Cursor, OpenAI & Gemini model integration, LLM output evaluation, Generative AI for image, video & voice
+- Front-end: React 19, Next.js 15/16 (App Router, Server Components, Server Actions), TypeScript, JavaScript (ES2023), Vite, Tailwind CSS, shadcn/ui, Framer Motion, TanStack Table, HTML Canvas, Fabric-style canvas editors, Responsive & mobile-first UI, Bilingual / i18n interfaces, Figma to code, Redux, Zustand, TanStack Query & Router, React Hook Form, Zod, Bootstrap, Radix UI, Konva, jQuery, HTML5, CSS3 / SCSS
 - Back-end: Node.js, Express, Remix, Python, FastAPI, PHP, Serverless functions (Vercel), REST API design, GraphQL, SOAP, WebSockets, Background jobs, Turborepo monorepos
 - Databases & ORMs: PostgreSQL, MySQL, MongoDB, SQLite, Supabase, Firebase, Drizzle ORM, Prisma, SQL
 - APIs & integrations: Stripe, Payment gateways, Twilio SMS, Resend email, WooCommerce REST API, Shipping, CRM & ERP APIs, Inventory & supplier feeds, OAuth & JWT, Webhooks, Postman, Data synchronisation, Workflow automation
-- AI & machine learning: OpenAI API, Claude API & Claude agent skills, Gemini API, AI chatbots, AI product curation, LLM features in SaaS, Computer vision, YOLOv7, OpenCV, PyTorch, TensorFlow, AI training data & evaluation, RLHF-style evaluation, Bengali linguistic QA, Speech recognition data, Remotion video automation
-- WordPress & WooCommerce: Custom themes, Custom plugins, WooCommerce customisation, Checkout & payment fixes, Site migration & cloning, cPanel, PHP configuration, Security hardening, Performance optimisation
+- AI & machine learning: OpenAI API, Claude API & Claude agent skills, Gemini API, AI chatbots, AI product curation, LLM features in SaaS, Computer vision, YOLOv7, OpenCV, PyTorch, TensorFlow, AI training data & evaluation, RLHF-style evaluation, Bengali linguistic QA, Speech recognition data, Remotion video automation, NumPy, Pandas, scikit-learn
+- WordPress & WooCommerce: Custom themes, Custom plugins, WooCommerce customisation, Checkout & payment fixes, Site migration & cloning, cPanel, PHP configuration, Security hardening, Performance optimisation, Webflow, Wix
 - Mobile, desktop & devices: Flutter, Dart, Android kiosk apps (APK, single-app kiosk mode), Chrome extensions (Manifest V3), Browser automation, Local-first desktop tools
-- DevOps & tooling: Docker, Docker Compose, AWS, Vercel, Netlify, GitHub Actions CI, Git, DNS & domains, ExifTool automation, ExcelJS / XLSX generation, Cursor & Claude Code workflows
+- DevOps & tooling: Docker, Docker Compose, AWS, AWS EC2 & S3, Heroku, Vercel, Netlify, GitHub Actions CI, Git, DNS & domains, ExifTool automation, ExcelJS / XLSX generation, Cursor & Claude Code workflows
+- Testing & quality: Jest, Vitest, Postman, Chrome DevTools, ESLint, Prettier, Structured logging, Better Auth & role-based access control
+- Design & collaboration: Figma, Adobe Photoshop, Adobe Illustrator, Adobe XD, Jira, Notion, Agile delivery
+- Computer science & embedded: Data structures & algorithms, Operating systems & concurrency, Database normalisation, Arduino & microcontrollers, C / Assembly for embedded, Prolog & Lisp (coursework)
 - Languages (programming): TypeScript, JavaScript, Python, PHP, Dart, SQL, C, C++, C#, Java, Liquid
 
 ## Projects
@@ -58,11 +63,15 @@ Website: https://mostofatanimanik.is-a.dev/  (pages: about.html, experience.html
 - ABYSS aquarium storefront (Concept): An aquarium shop where the whole store is the tank: scrolling moves down through rooms of the shop, all drawn on HTML canvas with no images or 3D library. 147 individually graded fish across 28 real species, and a configurator that prices custom tanks from glass area and water height. Stack: HTML Canvas, vanilla JavaScript.
 - Management system monorepo (Client work): Turborepo workspace with separate apps and a backend, run with Docker Compose. Stack: Turborepo, Node.js, Docker Compose.
 - Word-by-word Bangla Quran reader (Own project): Next.js app for reading the Quran with word-level Bangla meanings. Stack: Next.js, TypeScript.
+- Call record analyser (Web app): Browser-only dashboard that turns a call detail record export into timelines, heatmaps, contact and location breakdowns. Files are parsed locally and never uploaded. Stack: Next.js, TypeScript, Tailwind CSS, XLSX.
+- Foundation website with publishing (Web · client work): Next.js rebuild of a foundation's WordPress site, with a login for publishing articles, a photo gallery and a contact inbox. Stack: Next.js, TypeScript, PostgreSQL, Tailwind CSS.
 - Cricket club management system (Web app): Club registration, player management and club assignment system. Stack: PHP, MySQL.
 - Real-time weapon detection (NSU senior design project · open source): Real-time system that detects weapons in live webcam video using the YOLOv7 object detection model and highlights them on screen. Stack: Python, YOLOv7, PyTorch, OpenCV. https://github.com/aniktanims/Weapon-Detection-YoloV7-AI-ML-Live-Webcam
 - AI customer-support chatbot (Open source): Customer-support chatbot powered by the OpenAI API for professional support conversations. Stack: TypeScript, OpenAI API. https://github.com/aniktanims/Support-ChatBot-Using-ChatGPT-AI
 - AI house rental system (Open source): AI-driven web application for searching and listing rental properties. Stack: PHP, MySQL. https://github.com/aniktanims/Ai-Intelligent-House-Rental-System
 - Marketplace automation Chrome extension (Open source): Chrome extension that pulls product data from a catalogue and fills Facebook Marketplace listings semi-automatically. Stack: JavaScript, Chrome Extensions. https://github.com/aniktanims/Meta-Marketplace-Pickaboo-Automation-Chrome-Extension
+- Dice outcome prediction (Open source): Machine-learning experiment that predicts the next roll of a three-dice game from past rolls, with a Gradio interface. Stack: Python, scikit-learn, Gradio. https://github.com/aniktanims/Dice_Prediction
+- Local media library app (Open source): Desktop and iPhone app for browsing and playing a local network media library, with ratings, subtitles and audio-track switching. Stack: JavaScript, Electron, Express. https://github.com/aniktanims/dipa-cable-network-ftp
 - IPTV app (Open source): Cross-platform streaming app. Stack: Flutter, Dart. https://github.com/aniktanims/iptv_app_mta
 - Car dashcam viewer (Open source): Web app that plays dashcam footage alongside synchronised telemetry. Stack: JavaScript. https://github.com/aniktanims/car-dashcam-viewer
 - IRON FOX x MTA theme (Open source): Custom Shopify Liquid theme build. Stack: Liquid. https://github.com/aniktanims/IRON-FOX-x-MTA
@@ -85,7 +94,7 @@ A: Yes. He is a Shopify Plus engineer covering Checkout Extensibility, Shopify F
 Q: What programming languages does he use?
 A: Mainly TypeScript, JavaScript, Python, PHP, Dart, SQL and Liquid, with experience in C, C++, C# and Java.
 Q: Does he work with AI?
-A: Yes. He builds features with the OpenAI, Claude and Gemini APIs, has built a YOLOv7 computer vision system, and works on AI training and evaluation projects.
+A: Yes, AI is one of his main strengths. He builds AI agents and multi-agent workflows with Claude (the API, Claude Code, agent skills and MCP), integrates OpenAI and Gemini models into products, and has shipped support chatbots, an AI gift curator, an agent-driven video studio and a YOLOv7 computer vision system.
 Q: Is he on Fiverr and Upwork?
 A: He is a Fiverr Pro (Vetted) Level 2 seller with a 5.0 rating, and was a Top Rated developer on Upwork from 2013 to 2024.
 Q: What languages does he speak?
