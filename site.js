@@ -686,6 +686,25 @@
   })();
 })();
 
+/* ---------- "Are you a recruiter?": asked once, under the header. Yes opens the one-glance page, No closes it, silence lets it fade. ---------- */
+(function () {
+  'use strict';
+  var d = document, page = d.body.getAttribute('data-page'), K = 'mta-rq';
+  if (page === 'recruiter' || page === '404' || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
+  try { if (localStorage.getItem(K)) return; } catch (e) { return; }
+  var el = d.createElement('div'); el.className = 'rq'; el.setAttribute('role', 'status');
+  el.innerHTML = '<span>Are you a recruiter?</span><small>one-glance summary</small><button type="button">Yes</button><button type="button">No</button>';
+  var tm, T = function (n, p) { if (window.mtaTrack) window.mtaTrack(n, p); };
+  function close(why) { clearTimeout(tm); el.classList.remove('in'); setTimeout(function () { el.remove(); }, 600); if (why !== 'timeout') try { localStorage.setItem(K, why); } catch (e) {} T('recruiter_prompt', { answer: why }); }
+  setTimeout(function () {
+    d.body.appendChild(el); void el.offsetWidth; el.classList.add('in'); T('recruiter_prompt', { answer: 'shown' });
+    tm = setTimeout(function () { close('timeout'); }, 10000);
+  }, d.documentElement.classList.contains('intro') ? 5200 : 1800);
+  var b = el.querySelectorAll('button');
+  b[0].addEventListener('click', function () { close('yes'); setTimeout(function () { location.href = '/recruiter.html'; }, 150); });
+  b[1].addEventListener('click', function () { close('no'); });
+})();
+
 /* ---------- analytics events ----------
    Every interaction is pushed to window.dataLayer and, when they are loaded, sent to Google Analytics 4 and Microsoft Clarity.
    No typed text, names or contact details are ever sent: only what was used and how far the visitor got. */
