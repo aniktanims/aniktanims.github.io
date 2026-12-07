@@ -696,3 +696,23 @@ body::after{width:34vw;height:34vw;right:-10vw;top:46vh;background:rgba(216,64,4
 .reading .hud:not([aria-expanded=true]),.reading .askb[aria-expanded=false]{translate:0 5rem;opacity:0;pointer-events:none}
 }
 @media (max-width:920px){.hud span{display:inline !important}}
+
+/* ask button: his portrait, pulsing the same way as the centre of the skill orbit */
+.askb{padding:.3rem 1.1rem .3rem .3rem;gap:.65rem}
+.askb .av{position:relative;width:2.5rem;height:2.5rem;flex:none;display:block}
+.askb .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;display:block;animation:askcore 2.6s ease-out infinite}
+.askb .av svg{position:absolute;right:-.3rem;top:-.35rem;width:1.05rem;height:1.05rem;filter:drop-shadow(0 0 2px var(--ink))}
+.askb .av b{position:absolute;left:50%;bottom:-.3rem;translate:-50% 0;background:var(--red);color:#fff;font:800 .5rem var(--display);letter-spacing:.08em;padding:1px .3rem;border-radius:999px}
+.askb span.lb{display:inline-block;white-space:nowrap}
+@keyframes askcore{0%{box-shadow:0 0 0 0 rgba(216,64,43,.6)}70%,100%{box-shadow:0 0 0 .8rem rgba(216,64,43,0)}}
+@media (max-width:920px){
+.askb{padding:.25rem;gap:0}
+.askb .av{width:2.6rem;height:2.6rem}
+.askb span.lb{max-width:0;overflow:hidden;font-size:.82rem;animation:asklabel 9s ease-in-out 2s infinite}
+.askb span.lb em{display:none}
+.askb[aria-expanded=true] span.lb{animation:none}
+}
+.askb span.lb em{font-style:normal}
+@keyframes asklabel{0%,48%,100%{max-width:0;padding:0}56%,90%{max-width:5rem;padding:0 .8rem 0 .55rem}}
+@media (prefers-reduced-motion:reduce){.askb .av img{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:920px){.askb span.lb{animation:none;max-width:5rem;padding:0 .8rem 0 .55rem}}

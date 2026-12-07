@@ -10,11 +10,13 @@ Website: https://mostofatanimanik.is-a.dev/  (pages: about.html, experience.html
 - Profession: Senior Software Engineer, Shopify Plus Engineer
 - Current role: Master Software Engineering Specialist (AI), Invisible Technologies (Oct 2025 – present)
 - Education: B.Sc. in Computer Science and Engineering, North South University, Dhaka (2019 – 2023, 80%)
-- Building software since: 2013
+- Building software since: 2013 (14 years of experience)
+- Skills listed on the site: 179, in 14 areas
+- Also known as: Mostofa Tanim, Tanim Anik, Anik Tanim, MTA
 - Languages: Bengali (native), English (fluent, C1; EF SET C1, Duolingo 130), Spanish (conversational)
 - Works mostly in US time zones, also covers UK hours
-- Car: Toyota Corolla Cross Hybrid
-- Motorcycle: Suzuki Gixxer SF 155cc
+- Car: Toyota Corolla Cross Hybrid (he drives)
+- Motorcycle: Suzuki Gixxer SF 155cc (he rides)
 - Runs a YouTube channel producing 2D animation; creates Bengali educational content
 
 ## Experience
@@ -99,17 +101,22 @@ Q: Is he on Fiverr and Upwork?
 A: He is a Fiverr Pro (Vetted) Level 2 seller with a 5.0 rating, and was a Top Rated developer on Upwork from 2013 to 2024.
 Q: What languages does he speak?
 A: Bengali (native), English (fluent, C1) and Spanish (conversational).
+Q: Does he have a YouTube channel?
+A: Yes, he runs a YouTube channel that produces 2D animation.
+Q: How can I contact Mostofa Tanim Anik?
+A: Message him on WhatsApp (+1 346 306 2541), or through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims).
+Q: How many skills does he list?
+A: His Skills page lists 179 skills across 14 areas, from Shopify Plus and AI agents to databases and DevOps.
 Q: What car does Mostofa Tanim Anik drive?
 A: He drives a Toyota Corolla Cross Hybrid.
 Q: What motorcycle does he ride?
 A: He rides a Suzuki Gixxer SF 155cc.
-Q: Does he have a YouTube channel?
-A: Yes, he runs a YouTube channel that produces 2D animation.
-Q: How can I contact Mostofa Tanim Anik?
-A: Through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims).
+Q: Can he drive a car and ride a motorcycle?
+A: Yes. He drives a car (a Toyota Corolla Cross Hybrid) and rides a motorcycle (a Suzuki Gixxer SF 155cc).
 
 ## Links
 - Website: https://mostofatanimanik.is-a.dev/
 - GitHub: https://github.com/aniktanims
 - LinkedIn: https://www.linkedin.com/in/mostofatanimanik
 - Fiverr: https://www.fiverr.com/aniktanims
+- WhatsApp: +1 346 306 2541 (https://wa.me/13463062541)

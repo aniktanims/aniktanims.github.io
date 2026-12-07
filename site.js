@@ -1,6 +1,7 @@
 /* Motion, interaction and the "order" game layer for every page. All content is in the HTML; this only animates it. */
 (function () {
   'use strict';
+  function T(n, p) { if (window.mtaTrack) window.mtaTrack(n, p); }
   var d = document, w = window, root = d.documentElement;
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = w.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -247,7 +248,7 @@
   function collect(id) {
     if (got.indexOf(id) > -1) return;
     var it = ITEMS.filter(function (x) { return x[0] === id; })[0]; if (!it) return;
-    got.push(id); save(); renderHud();
+    got.push(id); save(); renderHud(); T('game_collect', { item: id, collected: got.length, total: ITEMS.length }); if (got.length === ITEMS.length) T('game_complete', {});
     hud.classList.remove('bump'); void hud.offsetWidth; hud.classList.add('bump');
     if (fresh) { fresh = false; toast('Your order has started. Explore the site to fill it: 1/' + ITEMS.length); }
     else toast('+ ' + it[1] + ' added to your order  ' + got.length + '/' + ITEMS.length);
@@ -636,7 +637,7 @@
     if (d.body.getAttribute('data-page') === '404') return;
     var btn = d.createElement('button'); btn.type = 'button'; btn.className = 'askb'; btn.setAttribute('aria-expanded', 'false');
     var spark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2l1.9 5.6a3 3 0 0 0 1.9 1.9L19.4 11.4l-5.6 1.9a3 3 0 0 0-1.9 1.9L10 20.8l-1.9-5.6a3 3 0 0 0-1.9-1.9L.6 11.4l5.6-1.9a3 3 0 0 0 1.9-1.9z"/><path class="s2" d="M19 1l.8 2.2L22 4l-2.2.8L19 7l-.8-2.2L16 4l2.2-.8zM20 16l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>';
-    btn.innerHTML = spark + '<span>Ask AI about me</span>';
+    btn.innerHTML = '<span class="av"><img src="https://github.com/aniktanims.png?size=120" alt="" width="40" height="40">' + spark + '<b>AI</b></span><span class="lb">Ask AI<em> about me</em></span>'; btn.setAttribute('aria-label', 'Ask AI about me');
     var box = d.createElement('section'); box.className = 'ask'; box.hidden = true; box.setAttribute('aria-label', 'Ask a question about Mostofa Tanim Anik');
     box.innerHTML = '<header><span class="ask-av"><img src="https://github.com/aniktanims.png?size=96" alt="">' + spark + '</span><div><b>Anik&rsquo;s AI assistant</b><small>' + (w.MTA_ASK ? 'AI answers, grounded in this site' : 'Instant answers from this site') + '</small></div><button type="button" aria-label="Close">&times;</button></header>' +
       '<div class="ask-log" aria-live="polite"><p class="it">Hi, I am an AI assistant trained on this portfolio. Ask me anything about his work, skills, projects or experience.</p></div>' +
@@ -657,14 +658,14 @@
       return bs > .55 ? best.a : 'I could not find that on this site. Try asking about his skills, a project, a company he worked with, or message him on LinkedIn.';
     }
     function ask(q) {
-      q = q.trim(); if (!q) return; add('me', esc(q)); input.value = '';
+      q = q.trim(); if (!q) return; add('me', esc(q)); input.value = ''; T('ask_question', { question_length: q.length, words: q.split(/\s+/).length });
       var wait = add('it', '<span class="dots"><i></i><i></i><i></i></span>');
       var done = function (a) { setTimeout(function () { wait.textContent = a; log.scrollTop = log.scrollHeight; }, 450); };
-      var viaLocal = function () { (data ? Promise.resolve() : fetch('/ask.json').then(function (r) { return r.json(); }).then(function (j) { data = j; })).then(function () { done(local(q)); }).catch(function () { done('Something went wrong loading the answers. The FAQ page has the common ones.'); }); };
-      if (w.MTA_ASK) fetch(w.MTA_ASK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.a) done(j.a); else viaLocal(); }).catch(viaLocal);
+      var viaLocal = function () { (data ? Promise.resolve() : fetch('/ask.json').then(function (r) { return r.json(); }).then(function (j) { data = j; })).then(function () { done(local(q)); T('ask_answer', { source: 'site' }); }).catch(function () { done('Something went wrong loading the answers. The FAQ page has the common ones.'); }); };
+      if (w.MTA_ASK) fetch(w.MTA_ASK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.a) { done(j.a); T('ask_answer', { source: 'ai' }); } else viaLocal(); }).catch(viaLocal);
       else viaLocal();
     }
-    function toggle(open) { box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) setTimeout(function () { input.focus(); }, 200); }
+    function toggle(open) { T(open ? 'ask_open' : 'ask_close', {}); box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) setTimeout(function () { input.focus(); }, 200); }
     btn.addEventListener('click', function () { toggle(box.hidden); });
     $('header button', box).addEventListener('click', function () { toggle(false); btn.focus(); });
     box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
@@ -683,4 +684,110 @@
       if (acc > 60 && y > 300) root.classList.add('reading'); else if (acc < -30 || y < 300) root.classList.remove('reading');
     }, { passive: true });
   })();
+})();
+
+/* ---------- analytics events ----------
+   Every interaction is pushed to window.dataLayer and, when they are loaded, sent to Google Analytics 4 and Microsoft Clarity.
+   No typed text, names or contact details are ever sent: only what was used and how far the visitor got. */
+(function () {
+  'use strict';
+  var w = window, d = document, page = (d.body && d.body.getAttribute('data-page')) || '', t0 = Date.now(), seen = {};
+  w.dataLayer = w.dataLayer || [];
+  function track(name, p) {
+    p = p || {}; p.page = page;
+    try {
+      w.dataLayer.push(Object.assign({ event: name }, p));
+      if (typeof w.gtag === 'function') w.gtag('event', name, p);
+      if (typeof w.clarity === 'function') w.clarity('event', name);
+    } catch (e) {}
+  }
+  function once(key, name, p) { if (seen[key]) return; seen[key] = 1; track(name, p); }
+  w.mtaTrack = track;
+  function txt(el) { return (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  function area(el) { var s = el.closest('header.top,footer,.contact,.hero,.ask,.hud,[id]'); return s ? (s.id || s.className.split(' ')[0]) : 'page'; }
+
+  track('page_ready', { referrer_host: d.referrer ? d.referrer.split('/')[2] || '' : 'direct', viewport: w.innerWidth < 600 ? 'phone' : w.innerWidth < 1100 ? 'tablet' : w.innerWidth < 1900 ? 'desktop' : 'large', lang: (navigator.language || '').slice(0, 5), returning: (function () { try { var r = localStorage.getItem('mta-seen'); localStorage.setItem('mta-seen', '1'); return r ? 'yes' : 'no'; } catch (e) { return 'unknown'; } })() });
+  if (page === '404') track('not_found', { path: location.pathname.slice(0, 80) });
+
+  /* clicks: links, buttons, cards */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest('a,button,summary,.pj-t > p'); if (!a) return;
+    var href = a.getAttribute && a.getAttribute('href') || '', where = area(a);
+    if (a.tagName === 'A') {
+      if (/wa\.me|whatsapp/.test(href)) track('contact_click', { channel: 'whatsapp', area: where });
+      else if (/linkedin\.com/.test(href)) track('contact_click', { channel: /recommendations/.test(href) ? 'linkedin_recommendations' : 'linkedin', area: where });
+      else if (/fiverr\.com/.test(href)) track('contact_click', { channel: 'fiverr', area: where });
+      else if (/github\.com\/aniktanims\/?$/.test(href)) track('contact_click', { channel: 'github', area: where });
+      else if (/github\.com/.test(href)) track('repo_click', { repo: href.split('/').slice(3, 5).join('/').slice(0, 80), area: where });
+      else if (/\.pdf($|\?)/.test(href)) track('resume_download', { area: where });
+      else if (/llms(-full)?\.txt/.test(href)) track('llms_click', { file: href });
+      else if (a.classList.contains('rsw')) track('recruiter_toggle', { to: a.getAttribute('aria-checked') === 'true' ? 'off' : 'on' });
+      else if (a.classList.contains('pk')) track('peek_click', { card: txt(a.querySelector('.pk-n') || a) });
+      else if (a.classList.contains('skn')) track('skills_count_click', {});
+      else if (a.classList.contains('mw')) track('project_click', { project: txt(a.querySelector('b,h3') || a) });
+      else if (/^https?:/.test(href) && href.indexOf(location.host) < 0) track('outbound_click', { host: href.split('/')[2], area: where });
+      else if (href.charAt(0) === '#') track('anchor_click', { target: href.slice(1), label: txt(a), area: where });
+      else if (a.closest('.nav')) track('nav_click', { label: txt(a) });
+      else if (a.closest('footer')) track('footer_click', { label: txt(a) });
+      else if (a.classList.contains('btn')) track('cta_click', { label: txt(a), area: where });
+      else track('link_click', { label: txt(a), to: href.slice(0, 60), area: where });
+    } else if (a.tagName === 'SUMMARY') track('faq_toggle', { question: txt(a) });
+    else if (a.tagName === 'P') track('project_text_expand', {});
+    else if (a.id === 'burger') track('menu_toggle', {});
+    else if (a.closest('.filters')) track('project_filter', { filter: txt(a) });
+    else if (a.closest('.ask-sug')) track('ask_suggestion', { suggestion: txt(a) });
+    else if (a.closest('.cs')) track('demo_toggle', { demo: 'checkout_studio' });
+    else if (a.hasAttribute('data-bugs')) track('bug_game_start', {});
+    else if (a.classList.contains('hud') || a.closest('.hud')) track('explore_open', {});
+    else if (!a.classList.contains('askb') && !a.closest('.ask')) track('button_click', { label: txt(a), area: where });
+  }, true);
+  d.addEventListener('change', function (e) { var i = e.target; if (i.matches && i.matches('.cs input')) track('demo_toggle', { demo: 'checkout_studio', widget: i.getAttribute('data-w'), on: i.checked }); });
+
+  /* searches: only that a search happened, how long the query was and how many results it left */
+  ['q-skills', 'q-proj', 'q-faq'].forEach(function (id) {
+    var el = d.getElementById(id), tm; if (!el) return;
+    el.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { if (el.value.trim().length > 1) track('site_search', { box: id.slice(2), query_length: el.value.trim().length }); }, 1200); });
+  });
+
+  /* scroll depth */
+  var marks = [25, 50, 75, 90, 100], maxd = 0;
+  w.addEventListener('scroll', function () {
+    var h = d.documentElement.scrollHeight - w.innerHeight; if (h < 200) return;
+    var pc = Math.round(w.scrollY / h * 100); if (pc > maxd) maxd = pc;
+    marks.forEach(function (m) { if (pc >= m) once('sd' + m, 'scroll_depth', { percent: m }); });
+  }, { passive: true });
+
+  /* sections and projects seen */
+  if ('IntersectionObserver' in w) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return; var el = en.target; io.unobserve(el);
+        if (el.classList.contains('pj') || el.classList.contains('mw') || el.classList.contains('case')) track('project_view', { project: txt(el.querySelector('h3,b') || el) });
+        else if (el.classList.contains('rec')) track('recommendation_view', {});
+        else track('section_view', { section: el.id || txt(el.querySelector('h2') || el) });
+      });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(d.querySelectorAll('main section[id], main section.sec, .contact, .pj, .mw, .case, .rec, .orbit, .numbers'), function (el) { io.observe(el); });
+  }
+
+  /* orbit and peek rail */
+  var orb = d.getElementById('orbit'); if (orb) orb.addEventListener('pointerdown', function () { once('orb', 'orbit_spin', {}); });
+  var rail = d.getElementById('peekrail'); if (rail) { rail.addEventListener('pointerdown', function () { once('rail', 'peek_drag', {}); }); }
+  var rc = d.getElementById('receipt'); if (rc) rc.addEventListener('pointerdown', function () { once('rc', 'receipt_drag', {}); });
+
+  /* engaged time, text copies, printing, tab visibility */
+  [10, 30, 60, 120, 300, 600].forEach(function (s) { setTimeout(function () { if (!d.hidden) track('engaged_time', { seconds: s }); }, s * 1000); });
+  d.addEventListener('copy', function () { track('text_copy', { length: String(w.getSelection ? w.getSelection() : '').length }); });
+  w.addEventListener('beforeprint', function () { track('page_print', {}); });
+  w.addEventListener('pagehide', function () { track('page_leave', { seconds: Math.round((Date.now() - t0) / 1000), max_scroll: maxd }); });
+  w.addEventListener('error', function (e) { once('err' + e.lineno, 'js_error', { message: String(e.message).slice(0, 100), line: e.lineno || 0 }); });
+
+  /* web vitals */
+  try {
+    var lcp = 0, cls = 0, inp = 0;
+    new PerformanceObserver(function (l) { l.getEntries().forEach(function (x) { lcp = x.startTime; }); }).observe({ type: 'largest-contentful-paint', buffered: true });
+    new PerformanceObserver(function (l) { l.getEntries().forEach(function (x) { if (!x.hadRecentInput) cls += x.value; }); }).observe({ type: 'layout-shift', buffered: true });
+    try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (x) { if (x.duration > inp) inp = x.duration; }); }).observe({ type: 'event', buffered: true, durationThreshold: 40 }); } catch (e) {}
+    d.addEventListener('visibilitychange', function () { if (d.hidden) once('vit', 'web_vitals', { lcp_ms: Math.round(lcp), cls: Math.round(cls * 1000) / 1000, inp_ms: Math.round(inp) }); });
+  } catch (e) {}
 })();
