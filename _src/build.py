@@ -955,10 +955,11 @@ body{{font:10.4pt/1.42 "Segoe UI",Helvetica,Arial,sans-serif;color:#10201B;backg
 h1{{font-size:23pt;letter-spacing:-.02em;line-height:1.05}}
 .role{{color:#0F5C45;font-weight:700;margin-top:3px}}
 .ln{{margin-top:6px;font-size:9.4pt;color:#33443D}} .ln a{{color:#0F5C45;text-decoration:none}}
-h2{{margin:15px 0 7px;padding-bottom:3px;font-size:10.4pt;letter-spacing:.04em;color:#0F5C45;border-bottom:1.5px solid #0F5C45}}
+h2{{margin:15px 0 7px;padding-bottom:3px;font-size:10.4pt;letter-spacing:.04em;color:#0F5C45;border-bottom:1.5px solid #0F5C45;break-after:avoid;page-break-after:avoid}}
+.sk p{{break-inside:avoid}} p{{orphans:3;widows:3}}
 .it{{margin-bottom:7px;break-inside:avoid}} .hd{{display:flex;justify-content:space-between;gap:12px}} .hd span{{white-space:nowrap;color:#33443D;font-size:9.4pt}}
 .it i{{color:#D8402B;font-style:normal;font-weight:600;font-size:9.6pt}} .st{{color:#33443D;font-size:9.2pt}}
-.sk p{{margin-bottom:3px;font-size:9.4pt}}
+.sk p{{margin-bottom:8px;font-size:10pt;line-height:1.46}}
 .lo{{width:13px;height:13px;object-fit:contain;vertical-align:-2px;margin-right:5px}}
 .me{{float:right;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #0F5C45;margin-left:14px}}
 h2::before{{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#D8402B;margin-right:7px;vertical-align:1px}}
