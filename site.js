@@ -617,4 +617,57 @@
     }
     if (!reduce) new IntersectionObserver(function (es) { var on = es[0].isIntersecting; if (on && !live) { live = true; last = 0; requestAnimationFrame(tick); } else if (!on) live = false; }).observe(orbit);
   }
+
+  /* ---------- hero role: types itself, then the next one ---------- */
+  var typer = $('#typer');
+  if (typer && !reduce) {
+    var roles = typer.getAttribute('data-roles').split('|'), ri = 0, ci = roles[0].length, del = true;
+    setTimeout(function type() {
+      var word = roles[ri]; ci += del ? -1 : 1; typer.textContent = word.slice(0, ci);
+      var wait = del ? 34 : 62;
+      if (!del && ci === word.length) { del = true; wait = 1900; }
+      else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; wait = 260; }
+      setTimeout(type, d.hidden ? 1000 : wait);
+    }, 4200);
+  }
+
+  /* ---------- ask box: answers questions about him (from ask.json, or from the Gemini endpoint when one is set) ---------- */
+  (function () {
+    if (d.body.getAttribute('data-page') === '404') return;
+    var btn = d.createElement('button'); btn.type = 'button'; btn.className = 'askb'; btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<i></i><span>Ask about me</span>';
+    var box = d.createElement('section'); box.className = 'ask'; box.hidden = true; box.setAttribute('aria-label', 'Ask a question about Mostofa Tanim Anik');
+    box.innerHTML = '<header><img src="https://github.com/aniktanims.png?size=96" alt=""><div><b>Ask about Anik</b><small>' + (w.MTA_ASK ? 'Answered by AI from this site' : 'Instant answers from this site') + '</small></div><button type="button" aria-label="Close">&times;</button></header>' +
+      '<div class="ask-log" aria-live="polite"><p class="it">Hi! Ask me anything about his work, skills, projects or experience.</p></div>' +
+      '<div class="ask-sug"><button type="button">Does he work with AI?</button><button type="button">Shopify Plus experience?</button><button type="button">What do clients say?</button><button type="button">Biggest projects?</button><button type="button">How do I hire him?</button></div>' +
+      '<form><input type="text" maxlength="300" placeholder="Type a question" aria-label="Your question"><button type="submit">Ask</button></form>';
+    d.body.appendChild(btn); d.body.appendChild(box);
+    var log = $('.ask-log', box), input = $('input', box), data = null, stop = /^(the|a|an|is|are|was|does|do|did|he|his|him|what|which|who|how|of|in|on|to|for|and|with|about|me|tell|has|have|any|you|your|can|i)$/;
+    function toks(t) { return t.toLowerCase().replace(/[^a-z0-9+#. ]/g, ' ').split(/\s+/).filter(function (x) { return x.length > 1 && !stop.test(x); }); }
+    function add(cls, html) { var p = d.createElement('p'); p.className = cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; }
+    function esc(t) { var s = d.createElement('span'); s.textContent = t; return s.innerHTML; }
+    function local(q) {
+      var qt = toks(q), best = null, bs = 0;
+      data.forEach(function (it) {
+        if (!it.t) it.t = toks(it.q + ' ' + it.a), it.h = toks(it.q);
+        var sc = 0; qt.forEach(function (x) { if (it.h.indexOf(x) > -1) sc += 3; else if (it.t.indexOf(x) > -1) sc += 1; else if (it.t.some(function (y) { return y.indexOf(x) === 0 || x.indexOf(y) === 0 && y.length > 3; })) sc += .5; });
+        sc = sc / Math.sqrt(it.h.length + 4); if (sc > bs) { bs = sc; best = it; }
+      });
+      return bs > .55 ? best.a : 'I could not find that on this site. Try asking about his skills, a project, a company he worked with, or message him on LinkedIn.';
+    }
+    function ask(q) {
+      q = q.trim(); if (!q) return; add('me', esc(q)); input.value = '';
+      var wait = add('it', '<span class="dots"><i></i><i></i><i></i></span>');
+      var done = function (a) { setTimeout(function () { wait.textContent = a; log.scrollTop = log.scrollHeight; }, 450); };
+      var viaLocal = function () { (data ? Promise.resolve() : fetch('/ask.json').then(function (r) { return r.json(); }).then(function (j) { data = j; })).then(function () { done(local(q)); }).catch(function () { done('Something went wrong loading the answers. The FAQ page has the common ones.'); }); };
+      if (w.MTA_ASK) fetch(w.MTA_ASK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.a) done(j.a); else viaLocal(); }).catch(viaLocal);
+      else viaLocal();
+    }
+    function toggle(open) { box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) setTimeout(function () { input.focus(); }, 200); }
+    btn.addEventListener('click', function () { toggle(box.hidden); });
+    $('header button', box).addEventListener('click', function () { toggle(false); btn.focus(); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
+    $('form', box).addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+    $$('.ask-sug button', box).forEach(function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
+  })();
 })();

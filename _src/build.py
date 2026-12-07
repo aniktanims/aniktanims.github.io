@@ -60,6 +60,9 @@ CONTACT = '''<div class="wrap" id="contact">
   </section>
 </div>'''
 
+# Ask box: leave empty to answer from ask.json in the browser; set to the deployed _api URL to answer with Gemini.
+ASK_URL = ""
+
 # ---------------- logos ----------------
 # Technology and platform marks live in /images/tech (Devicon and Simple Icons). A name with no mark gets no icon.
 def ico(f, size=18, alt=""):
@@ -191,6 +194,7 @@ def shell(fname, body):
     <div class="foot-row"><span>© {NAME}, personal portfolio and knowledge base</span><nav aria-label="Footer">{foot}</nav></div>
   </div>
 </footer>
+<script>window.MTA_ASK="{ASK_URL}"</script>
 <script src="/site.js?v={CSSV["site.js"]}" defer></script>'''
 
 def phero(word, rest, lede, stat, label, extra=""):
@@ -867,3 +871,16 @@ for _b in (r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Progra
             print("resume pdf ok")
         except Exception as e: print("resume pdf skipped:", e)
         break
+
+# ---------------- ASK BOX DATA ----------------
+_ask = [{"q": q, "a": plain(a_)} for q, a_ in FAQ]
+_ask += [{"q": f"What did he do at {plain(o)}? {plain(t)}", "a": f"{plain(t)} at {plain(o)}, {d}. {plain(x)}"} for t, o, d, x in EXP]
+_ask += [{"q": f"What are his {plain(t)} skills? " + " ".join(plain(i) for i in items), "a": f"{plain(t)}: " + ", ".join(plain(i) for i in items[:14]) + ("." if len(items) <= 14 else ", and more on the Skills page.")} for t, items in SK]
+_ask += [{"q": f"Tell me about the project {plain(x['title'])} {plain(x['stack'])} {plain(x['kind'])}", "a": f"{plain(x['title'])} ({plain(x['kind'])}): {plain(x['text'])} Stack: {plain(x['stack'])}."} for x in ALLP]
+_ask += [{"q": "How many projects and websites has he built? portfolio list", "a": f"The Projects page shows {len(ALLP)} projects and a list of {len(SITES)} websites and stores. On Upwork he delivered more than 1,000 projects and on Fiverr more than 100."},
+ {"q": "Resume CV download", "a": "You can download his résumé as a PDF from the Résumé button on the home page, or read it at /resume.html."},
+ {"q": "What do clients say about him? recommendations reviews feedback testimonial", "a": "Two people who managed him directly recommend him on LinkedIn. The founder of IRON FOX calls him one of the strongest engineers she has worked with; the co-founder and CEO of DSPLACE calls him his favorite programmer in the world."},
+ {"q": "How many years of experience does he have? since when", "a": "He has been building for the web since 2013, which makes 14 years of experience counting 2013 through 2026."},
+ {"q": "Can I hire him? available for work freelance", "a": "Yes. Send him a message on LinkedIn or through his Fiverr Pro profile, with the link and what is broken or missing."}]
+_ask += [{"q": f"Does he know {plain(i)}? experience", "a": f"Yes. {plain(i)} is part of his {plain(t)} skill set. The Skills page lists everything he works with."} for t, items in SK for i in items]
+open(os.path.join(OUT, "ask.json"), "w", encoding="utf-8").write(json.dumps(_ask, ensure_ascii=False))

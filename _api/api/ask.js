@@ -1,0 +1,30 @@
+// Vercel serverless function: answers visitor questions about Mostofa Tanim Anik with Gemini.
+// The key never reaches the browser. Set GEMINI_API_KEY (and optionally GEMINI_MODEL) in the Vercel project settings.
+const SITE = 'https://mostofatanimanik.is-a.dev';
+let profile = null;
+
+module.exports = async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', SITE);
+  res.setHeader('Access-Control-Allow-Headers', 'content-type');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  const q = String((req.body && req.body.q) || '').slice(0, 400).trim();
+  if (!q) return res.status(400).json({ error: 'empty question' });
+  try {
+    if (!profile) profile = await (await fetch(SITE + '/llms-full.txt')).text();
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: 'You answer questions from visitors to the portfolio of Mostofa Tanim Anik. Use only the profile below. If the answer is not in it, say you do not know and point to the contact links. Never give prices, phone numbers or an address. Reply in the language of the question, in at most 90 words.\n\nPROFILE:\n' + profile }] },
+        contents: [{ role: 'user', parts: [{ text: q }] }],
+        generationConfig: { temperature: 0.3, maxOutputTokens: 300 }
+      })
+    });
+    const j = await r.json();
+    const a = j.candidates && j.candidates[0] && j.candidates[0].content.parts.map(p => p.text).join('');
+    if (!a) return res.status(502).json({ error: 'no answer' });
+    res.status(200).json({ a });
+  } catch (e) { res.status(500).json({ error: 'failed' }); }
+};
