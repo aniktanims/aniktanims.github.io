@@ -455,3 +455,16 @@ section.block{padding:2.6rem 0}
 }
 
 @media (max-width:560px){.hero .intro h1,.hero h1{font-size:min(9.4vw,2.7rem);white-space:nowrap;line-height:1.05;margin-bottom:.9rem;overflow:visible}}
+
+/* the facts under the orbit: who is at the centre */
+.orbit-me{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:0;margin-top:.9rem;background:#fff;border:1.5px solid var(--line);border-radius:1.25rem;overflow:hidden}
+.orbit-me div{padding:1rem 1.2rem;border-left:1.5px solid var(--line)}
+.orbit-me div:first-child{border-left:0}
+.orbit-me .t{background:var(--green);color:#fff}
+.orbit-me dt{font:800 1.6rem/1.05 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.orbit-me .t dt{font-size:1.25rem;white-space:normal}
+.orbit-me dt small{font-size:.9rem;color:var(--muted)}
+.orbit-me dd{margin-top:.3rem;font:500 .76rem/1.35 var(--mono);color:var(--muted)}
+.orbit-me .t dd{color:#D7E7DF}
+.orbit-me div:nth-child(2) dt{color:var(--red)}
+@media (max-width:920px){.orbit-me{grid-template-columns:1fr 1fr}.orbit-me .t{grid-column:1/-1}.orbit-me div{border-left:0;border-top:1.5px solid var(--line);padding:.8rem 1rem}.orbit-me div:nth-child(odd):not(.t){border-left:1.5px solid var(--line)}.orbit-me dt{font-size:1.35rem}}

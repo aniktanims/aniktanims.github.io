@@ -10,6 +10,8 @@ Website: https://mostofatanimanik.is-a.dev/  (pages: about.html, experience.html
 - Profession: Senior Software Engineer, Shopify Plus Engineer
 - Current role: Master Software Engineering Specialist (AI), Invisible Technologies (Oct 2025 – present)
 - Education: B.Sc. in Computer Science and Engineering, North South University, Dhaka (2019 – 2023, 80%)
+- University courses: Artificial Intelligence (CSE440), Machine Learning (CSE445), Software Engineering (CSE327), Database Systems (CSE311), Operating Systems Design (CSE323), Programming Language II (Java) (CSE215), Programming Language I (CSE115)
+- Not every project is public: many more builds sit in private repositories and client codebases
 - Building software since: 2013 (14 years of experience)
 - Skills listed on the site: 196, in 15 areas
 - Also known as: Mostofa Tanim, Tanim Anik, Anik Tanim, MTA

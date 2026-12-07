@@ -246,6 +246,13 @@ def sec(title, inner, attrs="", cls="", count=""):
     sid = ' id="recommendations"' if title == "Recommendations" else ""
     return f'<section class="sec{" " + cls if cls else ""}"{sid}{" " + attrs if attrs else ""}><div class="side"><h2 data-words>{title}</h2>{cnt}</div><div class="sec-body" data-reveal>{inner}</div></section>'
 
+# Coursework: the first list is what he records on LinkedIn (with NSU course codes); the second is the core of the NSU B.Sc. CSE programme.
+COURSES = [("Artificial Intelligence", "CSE440", "ui-spark"), ("Machine Learning", "CSE445", "ui-bot"), ("Software Engineering", "CSE327", "ui-flow"), ("Database Systems", "CSE311", "ui-db"),
+ ("Operating Systems Design", "CSE323", "ui-monitor"), ("Programming Language II (Java)", "CSE215", "java"), ("Programming Language I", "CSE115", "c")]
+CORE = [("Data structures &amp; algorithms", "ui-code"), ("Design &amp; analysis of algorithms", "ui-chart"), ("Discrete mathematics", "ui-puzzle"), ("Digital logic design", "ui-plug"),
+ ("Computer organisation &amp; architecture", "ui-box"), ("Microprocessors &amp; embedded systems", "ui-gauge"), ("Computer networks", "ui-globe"), ("Senior capstone design", "ui-cert")]
+COURSES_HTML = ('<ul class="courses">' + "".join(f'<li style="--k:{i}">{ico(ic, 26)}<b>{n}</b><small>{c}</small></li>' for i, (n, c, ic) in enumerate(COURSES)) + '</ul>'
+ + '<p class="courses-h">Core of the programme</p><div class="tags">' + "".join(f'<span>{ico(ic, 18)}{n}</span>' for n, ic in CORE) + '</div>')
 FULL = []  # (label, file, body) of every indexed page, for llms-full.txt
 def page(fname, title, desc, body, extra_ld=None, home=False, noindex=False):
     if not noindex: FULL.append((dict(PAGES)[fname], fname, body))
@@ -540,6 +547,10 @@ exp_body = phero("Experience", f"Career history of {NAME}",
 <p><b>B.Sc. in Computer Science and Engineering</b><br>NSULOGONorth South University, Dhaka · 2019 – 2023 · 80%</p><p>Senior design project: real-time weapon detection with YOLOv7 on live webcam video.</p>EDUVIZ
 </section>
 <section>
+<h2>What he studied at NSU</h2>
+<p>Courses he lists from his degree, followed by the core subjects of the NSU computer science and engineering programme.</p>COURSES
+</section>
+<section>
 <h2>Certifications &amp; language tests</h2>
 <ul class="list">
 <li>ICO1EF SET English certificate, C1 Advanced (September 2025)</li>
@@ -553,7 +564,7 @@ exp_body = phero("Experience", f"Career history of {NAME}",
 <h2>Clients &amp; markets</h2>
 <p>He has delivered work for clients in the United States, the United Kingdom, Norway, the United Arab Emirates and Bangladesh, across fashion, beauty, gifting, automotive, jewellery, gaming, food, real estate, education and retail. He works mostly in US time zones and also covers UK hours.</p>
 </section>
-''').replace('NSULOGO', org('North South')).replace('ICO1', ico('ui-cert', 22)).replace('ICO2', ico('si-duolingo', 22)).replace('ICO3', ico('si-fiverr', 22)).replace('ICO4', ico('si-linkedin', 22)).replace('EDUVIZ', '<div class="fig one">' + VIZ['Real-time weapon detection'] + '</div>') + '</div>'
+''').replace('NSULOGO', org('North South')).replace('COURSES', COURSES_HTML).replace('ICO1', ico('ui-cert', 22)).replace('ICO2', ico('si-duolingo', 22)).replace('ICO3', ico('si-fiverr', 22)).replace('ICO4', ico('si-linkedin', 22)).replace('EDUVIZ', '<div class="fig one">' + VIZ['Real-time weapon detection'] + '</div>') + '</div>'
 page("experience.html", f"{NAME} — Experience: @@YRS@@ Years, 8 Roles, Certifications",
      "Career of Mostofa Tanim Anik: Invisible Technologies, Microsoft Copilot team, Fiverr Pro, CTO of DSPLACE Inc and Upwork Top Rated since 2013.",
      exp_body)
@@ -757,6 +768,7 @@ projects_body = phero("Projects", f"Selected work by {NAME}",
 {group("SaaS, web apps &amp; data", SAAS, "saas", " feat alt")}
 {group("AI, automation &amp; open source", AI, "ai", "")}
 <p class="empty" id="proj-empty" hidden>No project matches that. Try another word.</p>
+<p class="priv" data-reveal>{ico("ui-lock", 22)}<span><b>There is more than this.</b> Many other builds live in private repositories and client codebases, so they are not listed here. Ask, and he can walk you through them.</span></p>
 <section class="sec" id="sites"><div class="side"><h2 data-words>Websites &amp; stores built</h2><span class="cnt">{len(SITES)} listed, client names private</span></div>{sites_html}</section>
 </div>'''
 _items = []
@@ -816,6 +828,8 @@ L = [f"# {NAME}", "", "> " + PERSON["description"], "",
      "- Profession: Senior Software Engineer, Shopify Plus Engineer",
      "- Current role: Master Software Engineering Specialist (AI), Invisible Technologies (Oct 2025 – present)",
      "- Education: B.Sc. in Computer Science and Engineering, North South University, Dhaka (2019 – 2023, 80%)",
+     "- University courses: " + ", ".join(f"{n.replace(chr(38)+'amp;', chr(38))} ({c})" for n, c, _ in COURSES),
+     "- Not every project is public: many more builds sit in private repositories and client codebases",
      "- Building software since: 2013 (@@YRS@@ years of experience)",
      f"- Skills listed on the site: {SK_N}, in {len(SK)} areas",
      "- Also known as: Mostofa Tanim, Tanim Anik, Anik Tanim, MTA",

@@ -85,6 +85,17 @@ B.Sc. in Computer Science and Engineering
 North South University, Dhaka · 2019 – 2023 · 80%
 Senior design project: real-time weapon detection with YOLOv7 on live webcam video.
 YOLOv7 · live
+## What he studied at NSU
+Courses he lists from his degree, followed by the core subjects of the NSU computer science and engineering programme.
+- Artificial Intelligence CSE440
+- Machine Learning CSE445
+- Software Engineering CSE327
+- Database Systems CSE311
+- Operating Systems Design CSE323
+- Programming Language II (Java) CSE215
+- Programming Language I CSE115
+Core of the programme
+Data structures & algorithms Design & analysis of algorithms Discrete mathematics Digital logic design Computer organisation & architecture Microprocessors & embedded systems Computer networks Senior capstone design
 ## Certifications & language tests
 - EF SET English certificate, C1 Advanced (September 2025)
 - Duolingo English Test, score 130 (January 2026)
@@ -338,6 +349,7 @@ Manifest V3 extension that picks up Bengali questions from the page and returns 
 TypeScript Chrome extensions (Manifest V3) OpenAI API
 View on GitHub
 No project matches that. Try another word.
+There is more than this. Many other builds live in private repositories and client codebases, so they are not listed here. Ask, and he can walk you through them.
 ## Websites & stores built
 22 listed, client names private
 - Fashion store and marketing app, DSPLACE Shopify theme + private app
