@@ -1,4 +1,15 @@
 /* Motion, interaction and the "order" game layer for every page. All content is in the HTML; this only animates it. */
+/* ---------- the year count keeps itself current: if the calendar has moved past the build, every "14 years" on the page moves with it ---------- */
+(function () {
+  var built = window.MTA_YRS, now = new Date().getFullYear() - 2012, d = document;
+  if (!built || now <= built) return;
+  var re = new RegExp('\b' + built + '(?=\s*(years|yrs)\b)', 'gi');
+  Array.prototype.forEach.call(d.querySelectorAll('[data-count="' + built + '"]'), function (e) { e.setAttribute('data-count', now); e.textContent = now; });
+  var tw = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = tw.nextNode())) { if (re.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(re, now); re.lastIndex = 0; }
+  Array.prototype.forEach.call(d.querySelectorAll('.ez-yrs b, .nums div:first-child b, .receipt .row:first-of-type span:last-child'), function (e) { if (e.textContent.trim() === String(built)) e.textContent = now; });
+})();
+
 (function () {
   'use strict';
   function T(n, p) { if (window.mtaTrack) window.mtaTrack(n, p); }
@@ -686,7 +697,7 @@
   })();
 })();
 
-/* ---------- for whoever opens developer tools: the résumé, as console tables ---------- */
+/* ---------- for whoever opens developer tools: the resume, as console tables ---------- */
 (function () {
   'use strict';
   if (/bot|crawl|spider|lighthouse/i.test(navigator.userAgent) || !window.console || !console.table) return;
@@ -694,7 +705,7 @@
   fetch('/cv.json').then(function (r) { return r.json(); }).then(function (cv) {
     console.log('%cMostofa Tanim Anik', big);
     console.log('%cSenior Software Engineer%c  %c14 yrs%c  %c' + cv.n[0] + ' skills%c  %c' + cv.n[2] + ' projects%c  %c5.0 Fiverr Pro', tag, '', tag, '', tag, '', tag, '', tag);
-    console.log('%cYou opened the console, so you are my kind of person. Here is the résumé without the animations.', dim);
+    console.log('%cYou opened the console, so you are my kind of person. Here is the resume without the animations.', dim);
     console.log('%c— Experience', h); console.table(cv.experience);
     console.log('%c— Skills: ' + cv.n[0] + ' in ' + cv.n[1] + ' areas', h); console.table(cv.skills);
     console.log('%c— Selected projects', h); console.table(cv.projects);

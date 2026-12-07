@@ -1,10 +1,25 @@
 import json, os, html, re
+import datetime, builtins
+# Years are never typed by hand: every file written below has these tokens filled in from today's date.
+YEAR = datetime.date.today().year
+YRS = YEAR - 2012  # 2013 counts as year one
+_TOK = {"@@" + "YRS@@": str(YRS), "@@" + "YEAR@@": str(YEAR), "@@" + "TODAY@@": datetime.date.today().isoformat()}
+class _W:
+    def __init__(self, f): self.f = f
+    def write(self, s):
+        if isinstance(s, str):
+            for k, v in _TOK.items(): s = s.replace(k, v)
+        return self.f.write(s)
+    def __getattr__(self, n): return getattr(self.f, n)
+def open(*a, **k):
+    f = builtins.open(*a, **k)
+    return _W(f) if len(a) > 1 and "w" in a[1] and "b" not in a[1] else f
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 SITE = "https://mostofatanimanik.is-a.dev"
 IMG = "https://github.com/aniktanims.png"
 OG = SITE + "/images/og.png"  # 1200x630 share card, drawn during the build
-WA = "https://wa.me/13463062541"  # WhatsApp number he approved for the site on 2026-12-08
+WA = "https://wa.me/13463062541"  # WhatsApp number he approved for the site on @@TODAY@@
 WA_SHOW = "+1 346 306 2541"
 GA_ID = "G-FB0S26QDHF"       # GA4 measurement ID (G-XXXXXXXXXX). Empty: events are only kept in window.dataLayer.
 CLARITY_ID = ""  # Microsoft Clarity project ID, optional
@@ -51,7 +66,7 @@ import hashlib
 CSSV = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8] for n in ('base.css','home.css','style.css','site.js')}
 
 # Runs before first paint: marks JS as available and decides whether the opening curtain plays (first page of a visit only).
-HEAD_JS = "<script>(function(){var r=document.documentElement,c='js';try{if(!sessionStorage.getItem('mta-in')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))c+=' intro'}catch(e){}r.className=c;setTimeout(function(){r.classList.add('on')},3500)})()</script>"
+HEAD_JS = "<script>window.MTA_YRS=@@YRS@@;(function(){var r=document.documentElement,c='js';try{if(!sessionStorage.getItem('mta-in')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))c+=' intro'}catch(e){}r.className=c;setTimeout(function(){r.classList.add('on')},3500)})()</script>"
 CURTAIN = f'<div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-in"><b id="yr">2013</b><span>{NAME}, building for the web since 2013</span><i></i></div></div>'
 CONTACT = f'''<div class="wrap" id="contact">
   <section data-reveal="clip" class="contact">
@@ -64,7 +79,7 @@ CONTACT = f'''<div class="wrap" id="contact">
       <a href="https://www.linkedin.com/in/mostofatanimanik" rel="me"><span><img class="ti" src="/images/tech/si-linkedin.svg" alt="" width="22" height="22">LinkedIn</span> <small>Message me</small></a>
       <a href="https://github.com/aniktanims" rel="me"><span><img class="ti" src="/images/tech/github.svg" alt="" width="22" height="22">GitHub</span> <small>aniktanims</small></a>
       <a href="https://www.fiverr.com/aniktanims" rel="me"><span><img class="ti" src="/images/tech/si-fiverr.svg" alt="" width="22" height="22">Fiverr</span> <small>Pro profile</small></a>
-      <a href="/Mostofa-Tanim-Anik-Resume.pdf" download><span><img class="ti" src="/images/ui/file.svg" alt="" width="22" height="22">R&eacute;sum&eacute;</span> <small>Download PDF</small></a>
+      <a href="/Mostofa-Tanim-Anik-Resume.pdf" download><span><img class="ti" src="/images/ui/file.svg" alt="" width="22" height="22">Resume</span> <small>Download PDF</small></a>
     </div>
   </section>
 </div>'''
@@ -237,7 +252,7 @@ def page(fname, title, desc, body, extra_ld=None, home=False, noindex=False):
     url = SITE + "/" + ("" if fname == "index.html" else fname)
     label = dict(PAGES).get(fname, title)
     website = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": NAME, "description": PERSON["description"], "inLanguage": ["en", "bn"], "publisher": {"@id": SITE + "/#person"}, "about": {"@id": SITE + "/#person"}}
-    webpage = {"@type": "ProfilePage" if fname in ("index.html", "about.html") else ("FAQPage" if fname == "faq.html" else "WebPage"), "@id": url + "#webpage", "url": url, "name": title, "description": desc, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#person"}, "mainEntity": {"@id": SITE + "/#person"}, "inLanguage": "en", "dateModified": "2026-12-08", "breadcrumb": {"@id": url + "#breadcrumb"}, "primaryImageOfPage": {"@type": "ImageObject", "url": OG, "width": 1200, "height": 630}}
+    webpage = {"@type": "ProfilePage" if fname in ("index.html", "about.html") else ("FAQPage" if fname == "faq.html" else "WebPage"), "@id": url + "#webpage", "url": url, "name": title, "description": desc, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#person"}, "mainEntity": {"@id": SITE + "/#person"}, "inLanguage": "en", "dateModified": "@@TODAY@@", "breadcrumb": {"@id": url + "#breadcrumb"}, "primaryImageOfPage": {"@type": "ImageObject", "url": OG, "width": 1200, "height": 630}}
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
     if fname != "index.html":
         crumbs.append({"@type": "ListItem", "position": 2, "name": label, "item": url})
@@ -282,7 +297,7 @@ def page(fname, title, desc, body, extra_ld=None, home=False, noindex=False):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="{NAME}, senior software engineer: 14 years of experience, Shopify Plus, AI agents and full-stack SaaS">
+<meta property="og:image:alt" content="{NAME}, senior software engineer: @@YRS@@ years of experience, Shopify Plus, AI agents and full-stack SaaS">
 <meta property="profile:first_name" content="Mostofa Tanim">
 <meta property="profile:last_name" content="Anik">
 <meta property="profile:username" content="aniktanims">
@@ -421,7 +436,7 @@ RECS = [("IRON FOX", "Founder of IRON FOX", "managed him directly · December 20
    "If you’re looking for someone in the software world who delivers excellence, keeps his word, and treats people with respect, Mostofa is that person."])]
 recs_html = '<div class="recs">' + "".join(f'<blockquote class="rec" data-reveal>{"".join(f"<p>{q}</p>" for q in qs)}<footer>{org(o)}<span>{who}<small>{how}</small></span></footer></blockquote>' for o, who, how, qs in RECS) + f'</div><p class="rec-src">Both recommendations are public on his <a href="{REC_URL}" rel="me">LinkedIn profile</a>.</p>'
 RESUME_PDF = "Mostofa-Tanim-Anik-Resume.pdf"
-RESUME_BTN = f'<p class="hl"><a class="btn primary" href="/{RESUME_PDF}" download>{ico("ui-file", 20)}Download r&eacute;sum&eacute; (PDF)</a><a class="btn ghost" href="/resume.html">Read it online</a></p>'
+RESUME_BTN = f'<p class="hl"><a class="btn primary" href="/{RESUME_PDF}" download>{ico("ui-file", 20)}Download resume (PDF)</a><a class="btn ghost" href="/resume.html">Read it online</a></p>'
 
 # ---------------- ABOUT ----------------
 about_body = f'''
@@ -507,7 +522,7 @@ EXP_T = {"Invisible Technologies": ["AI automation pipelines", "Backend integrat
 exp_items = "".join(f'<li data-reveal="left"><time>{d}</time><div><h3>{t}</h3><span class="org">{org(o)}{o}</span><p>{x}</p><div class="tags sm">{"".join(chip(c) for c in EXP_T[o])}</div></div></li>' for t, o, d, x in EXP)
 exp_body = phero("Experience", f"Career history of {NAME}",
     "Every role with dates and what he did there. Scroll and the line follows you through the years.",
-    "14", "years of experience", '<p class="hl">' + "".join(org(o) for _, o, _, _ in EXP) + org("North South") + '</p>') + f'''<div class="wrap">
+    "@@YRS@@", "years of experience", '<p class="hl">' + "".join(org(o) for _, o, _, _ in EXP) + org("North South") + '</p>') + f'''<div class="wrap">
 <section class="sec"><div class="side"><h2 data-words>Roles</h2><span class="cnt">{len(EXP)} roles</span></div><ol class="tl">{exp_items}</ol></section>
 ''' + secs('''<section>
 <h2>Education</h2>
@@ -528,7 +543,7 @@ exp_body = phero("Experience", f"Career history of {NAME}",
 <p>He has delivered work for clients in the United States, the United Kingdom, Norway, the United Arab Emirates and Bangladesh, across fashion, beauty, gifting, automotive, jewellery, gaming, food, real estate, education and retail. He works mostly in US time zones and also covers UK hours.</p>
 </section>
 ''').replace('NSULOGO', org('North South')).replace('ICO1', ico('ui-cert', 22)).replace('ICO2', ico('si-duolingo', 22)).replace('ICO3', ico('si-fiverr', 22)).replace('ICO4', ico('si-linkedin', 22)).replace('EDUVIZ', '<div class="fig one">' + VIZ['Real-time weapon detection'] + '</div>') + '</div>'
-page("experience.html", f"{NAME} — Experience: 14 Years, 8 Roles, Certifications",
+page("experience.html", f"{NAME} — Experience: @@YRS@@ Years, 8 Roles, Certifications",
      "Career of Mostofa Tanim Anik: Invisible Technologies, Microsoft Copilot team, Fiverr Pro, CTO of DSPLACE Inc and Upwork Top Rated since 2013.",
      exp_body)
 
@@ -761,7 +776,7 @@ L = [f"# {NAME}", "", "> " + PERSON["description"], "",
      "- Profession: Senior Software Engineer, Shopify Plus Engineer",
      "- Current role: Master Software Engineering Specialist (AI), Invisible Technologies (Oct 2025 – present)",
      "- Education: B.Sc. in Computer Science and Engineering, North South University, Dhaka (2019 – 2023, 80%)",
-     "- Building software since: 2013 (14 years of experience)",
+     "- Building software since: 2013 (@@YRS@@ years of experience)",
      f"- Skills listed on the site: {SK_N}, in {len(SK)} areas",
      "- Also known as: Mostofa Tanim, Tanim Anik, Anik Tanim, MTA",
      "- Languages: Bengali (native), English (fluent, C1; EF SET C1, Duolingo 130), Spanish (conversational)",
@@ -782,7 +797,7 @@ open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for f, _ in PAGES:
-    sm += f'  <url><loc>{SITE}/{"" if f=="index.html" else f}</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>{"1.0" if f=="index.html" else "0.8"}</priority><image:image><image:loc>{OG}</image:loc></image:image></url>\n'
+    sm += f'  <url><loc>{SITE}/{"" if f=="index.html" else f}</loc><lastmod>@@TODAY@@</lastmod><changefreq>monthly</changefreq><priority>{"1.0" if f=="index.html" else "0.8"}</priority><image:image><image:loc>{OG}</image:loc></image:image></url>\n'
 sm += f'  <url><loc>{SITE}/llms.txt</loc></url>\n  <url><loc>{SITE}/llms-full.txt</loc></url>\n</urlset>\n'
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
 
@@ -834,10 +849,10 @@ PEEK = '<div class="peek" id="peekrail" data-reveal tabindex="0" role="group" ar
  pk(5, "Websites", "projects.html#sites", "".join(f'<p class="pk-q">{n}</p>' for n, _ in SITES[:4]), f"{len(SITES)} websites and stores built", "See the list"),
  pk(6, "Recommendations", "about.html#recommendations", f'<p class="pk-quote">&ldquo;{RECS[0][3][0].split(". ")[0]}.&rdquo;</p><p class="pk-r">{org(RECS[0][0])}<span>{RECS[0][1]}</span></p>', "What the people he worked for say", "Read both"),
  pk(7, "FAQ", "faq.html", "".join(f'<p class="pk-q">{q}</p>' for q, _ in FAQ[6:9]), f"{len(FAQ)} quick answers", "Ask a question"),
- pk(8, "R&eacute;sum&eacute;", "/" + RESUME_PDF, f'<div class="pk-doc">{ico("ui-file", 40)}<i></i><i></i><i></i><i></i></div>', "One PDF with everything", "Download it", " download"),
+ pk(8, "Resume", "/" + RESUME_PDF, f'<div class="pk-doc">{ico("ui-file", 40)}<i></i><i></i><i></i><i></i></div>', "One PDF with everything", "Download it", " download"),
 ]) + '</div>'
 page("index.html", f"{NAME} — Senior Software Engineer, Shopify Plus & AI Engineer",
-     f"Mostofa Tanim Anik (aniktanims): senior software engineer from Bangladesh, 14 years of experience in Shopify Plus, AI agents and Next.js SaaS. {SK_N} skills, {len(ALLP)} projects.",
+     f"Mostofa Tanim Anik (aniktanims): senior software engineer from Bangladesh, @@YRS@@ years of experience in Shopify Plus, AI agents and Next.js SaaS. {SK_N} skills, {len(ALLP)} projects.",
      home_html(open(os.path.join(HERE, "home_body.html"), encoding="utf-8").read()).replace("{{peek}}", PEEK).replace("{{orgs}}", "".join(f'<span title="{n}">{org(n)}<em>{n}</em></span>' for n in ["Microsoft", "Invisible Technologies", "Fiverr", "Upwork", "DSPLACE Inc", "North South University"])).replace("{{more}}", MORE_HTML).replace("{{nproj}}", str(len(ALLP))).replace("{{nskill}}", str(SK_N)).replace("{{nareas}}", str(len(SK))).replace("{{recs}}", recs_html), home=True)
 FULL.insert(0, FULL.pop())
 
@@ -856,7 +871,7 @@ r_proj = "".join(f'<div class="it"><div class="hd"><b>{t}</b><span>{_pm[t]["kind
 r_sk = "".join(f'<p>{ricon(icon_for(items[0]) or "ui-code")}<b>{t}:</b> {", ".join(items)}.</p>' for t, items in SK)
 resume = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>R&eacute;sum&eacute; — {NAME}</title><meta name="robots" content="noindex,follow"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Resume — {NAME}</title><meta name="robots" content="noindex,follow"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 @page{{size:A4;margin:13mm 14mm}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -914,7 +929,7 @@ h1{{font:800 82px/0.98 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;ma
 p.l{{font-size:27px;line-height:1.35;color:#3d4f49;max-width:640px}}ul{{display:flex;gap:34px;list-style:none;margin-top:34px}}
 li b{{display:block;font:800 50px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}}li:first-child b{{color:#D8402B}}li span{{font:500 18px 'IBM Plex Mono',monospace;color:#5b6b66}}
 </style><img src="{IMG}?size=460" alt=""><div><p class="r">Senior Software Engineer</p><h1>Mostofa<br>Tanim Anik</h1><p class="l">Shopify Plus, AI agents and full-stack SaaS for clients worldwide.</p>
-<ul><li><b>14 yrs</b><span>of experience</span></li><li><b>{SK_N}</b><span>skills listed</span></li><li><b>5.0</b><span>Fiverr Pro</span></li></ul></div>""")
+<ul><li><b>@@YRS@@ yrs</b><span>of experience</span></li><li><b>{SK_N}</b><span>skills listed</span></li><li><b>5.0</b><span>Fiverr Pro</span></li></ul></div>""")
             subprocess.run([_b, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1200,630", "--virtual-time-budget=8000", "--screenshot=" + os.path.join(OUT, "images", "og.png"), "file:///" + _og.replace("\\", "/")], timeout=90, capture_output=True)
             os.remove(_og); print("share card ok")
         except Exception as e: print("resume pdf skipped:", e)
@@ -929,22 +944,22 @@ ez_body = f"""<div class="wrap ez"><div class="ezcol">
   <img src="{IMG}?size=400" alt="{NAME}" width="140" height="140">
   <h1>{NAME}</h1>
   <p class="ez-role">Senior Software Engineer · Shopify Plus · AI engineering</p>
-  <p class="ez-yrs"><b>14</b> years of experience</p>
+  <p class="ez-yrs"><b>@@YRS@@</b> years of experience</p>
   <p class="ez-loc">Bangladesh · works US and UK hours · remote</p>
-  <div class="ez-btns"><a class="btn primary" href="/{RESUME_PDF}" download>{ico("ui-file", 20)}Download r&eacute;sum&eacute;</a>
+  <div class="ez-btns"><a class="btn primary" href="/{RESUME_PDF}" download>{ico("ui-file", 20)}Download resume</a>
   <a class="btn ghost" href="{WA}" rel="me noopener" target="_blank">{ico("si-whatsapp", 20)}WhatsApp</a><a class="btn ghost" href="https://www.linkedin.com/in/mostofatanimanik" rel="me">{ico("si-linkedin", 20)}LinkedIn</a><a class="btn ghost" href="https://github.com/aniktanims" rel="me">{ico("github", 20)}GitHub</a><a class="btn ghost" href="https://www.fiverr.com/aniktanims" rel="me">{ico("si-fiverr", 20)}Fiverr</a></div>
 </section>
 {ezc("lang", "Languages", f'<p>{ico("ui-bd", 20)}Bengali, native</p><p>{ico("ui-en", 20)}English, fluent (C1)</p><p>{ico("ui-es", 20)}Spanish, conversational</p>')}
 {ezc("rec", "Recommended by", "".join(f'<blockquote>&ldquo;{qs[0].split(". ")[0].rstrip(".")}.&rdquo;<footer>{who}</footer></blockquote>' for _, who, _, qs in RECS))}
 </div><div class="ezcol">
-<section class="ezc nums" data-reveal><div><b>14</b><span>years in software</span></div><div><b>1,000+</b><span>projects on Upwork</span></div><div><b>5.0</b><span>Fiverr Pro rating</span></div><div><b>5 yrs</b><span>as a CTO</span></div></section>
+<section class="ezc nums" data-reveal><div><b>@@YRS@@</b><span>years in software</span></div><div><b>1,000+</b><span>projects on Upwork</span></div><div><b>5.0</b><span>Fiverr Pro rating</span></div><div><b>5 yrs</b><span>as a CTO</span></div></section>
 {ezc("exp", "Experience", '<ul>' + "".join(f'<li>{org(o)}<span><b>{t}</b><small>{o} · {d}</small></span></li>' for t, o, d, _ in EXP) + '</ul>')}
 {ezc("edu", "Education &amp; certificates", f'<ul><li>{org("North South")}<span><b>B.Sc. in Computer Science &amp; Engineering</b><small>North South University · 2019 – 2023 · 80%</small></span></li><li>{lgi("ui-cert")}<span><b>EF SET English, C1 Advanced</b><small>September 2025</small></span></li><li>{lgi("si-duolingo")}<span><b>Duolingo English Test, 130</b><small>January 2026</small></span></li><li>{lgi("si-linkedin")}<span><b>AI Foundations: Machine Learning</b><small>LinkedIn Learning · September 2025</small></span></li></ul>')}
 </div><div class="ezcol">
 {ezc("sk", "Core skills", '<div class="tags sm">' + "".join(chip(x) for x in EZ_SK) + f'</div><p class="ez-more"><a href="skills.html">All {SK_N} skills</a></p>')}
 {ezc("pr", "Selected projects", '<ul>' + "".join(f'<li><b>{t}</b><small>{_pm[t]["kind"]} · {_pm[t]["stack"]}</small></li>' for t in EZ_PR) + f'</ul><p class="ez-more"><a href="projects.html">All {len(ALLP)} projects</a></p>')}
 </div></div>"""
-page("recruiter.html", f"Recruiter mode — {NAME} at a glance", "One-screen summary of Mostofa Tanim Anik for recruiters: experience, core skills, projects, education and résumé download.", ez_body, noindex=True)
+page("recruiter.html", f"Recruiter mode — {NAME} at a glance", "One-screen summary of Mostofa Tanim Anik for recruiters: experience, core skills, projects, education and resume download.", ez_body, noindex=True)
 
 # ---------------- ASK BOX DATA ----------------
 _ask = [{"q": q, "a": plain(a_)} for q, a_ in FAQ + FAQ_AI]
@@ -952,16 +967,16 @@ _ask += [{"q": f"What did he do at {plain(o)}? {plain(t)}", "a": f"{plain(t)} at
 _ask += [{"q": f"What are his {plain(t)} skills? " + " ".join(plain(i) for i in items), "a": f"{plain(t)}: " + ", ".join(plain(i) for i in items[:14]) + ("." if len(items) <= 14 else ", and more on the Skills page.")} for t, items in SK]
 _ask += [{"q": f"Tell me about the project {plain(x['title'])} {plain(x['stack'])} {plain(x['kind'])}", "a": f"{plain(x['title'])} ({plain(x['kind'])}): {plain(x['text'])} Stack: {plain(x['stack'])}."} for x in ALLP]
 _ask += [{"q": "How many projects and websites has he built? portfolio list", "a": f"The Projects page shows {len(ALLP)} projects and a list of {len(SITES)} websites and stores. On Upwork he delivered more than 1,000 projects and on Fiverr more than 100."},
- {"q": "Resume CV download", "a": "You can download his résumé as a PDF from the Résumé button on the home page, or read it at /resume.html."},
+ {"q": "Resume CV download", "a": "You can download his resume as a PDF from the Resume button on the home page, or read it at /resume.html."},
  {"q": "What do clients say about him? recommendations reviews feedback testimonial", "a": "Two people who managed him directly recommend him on LinkedIn. The founder of IRON FOX calls him one of the strongest engineers she has worked with; the co-founder and CEO of DSPLACE calls him his favorite programmer in the world."},
- {"q": "How many years of experience does he have? since when", "a": "He has been building for the web since 2013, which makes 14 years of experience counting 2013 through 2026."},
+ {"q": "How many years of experience does he have? since when", "a": "He has been building for the web since 2013, which makes @@YRS@@ years of experience counting 2013 through @@YEAR@@."},
  {"q": "Can I hire him? available for work freelance", "a": "Yes. Send him a message on LinkedIn or through his Fiverr Pro profile, with the link and what is broken or missing."}]
 _ask += [{"q": f"Does he know {plain(i)}? experience", "a": f"Yes. {plain(i)} is part of his {plain(t)} skill set. The Skills page lists everything he works with."} for t, items in SK for i in items]
 open(os.path.join(OUT, "ask.json"), "w", encoding="utf-8").write(json.dumps(_ask, ensure_ascii=False))
-# The same résumé, as tables for the browser console (site.js prints it for anyone who opens developer tools).
+# The same resume, as tables for the browser console (site.js prints it for anyone who opens developer tools).
 _cv = {"experience": [{"Role": plain(t), "Company": plain(o), "When": d} for t, o, d, _ in EXP],
        "skills": [{"Area": plain(t), "Count": len(items), "Highlights": ", ".join(plain(i) for i in items[:6])} for t, items in SK],
        "projects": [{"Project": plain(x["title"]), "Kind": plain(x["kind"]), "Stack": plain(x["stack"])[:70]} for x in ALLP[:14]],
-       "contact": [{"Where": "WhatsApp", "Link": WA}, {"Where": "LinkedIn", "Link": "https://www.linkedin.com/in/mostofatanimanik"}, {"Where": "GitHub", "Link": "https://github.com/aniktanims"}, {"Where": "Fiverr", "Link": "https://www.fiverr.com/aniktanims"}, {"Where": "Résumé PDF", "Link": SITE + "/" + RESUME_PDF}],
+       "contact": [{"Where": "WhatsApp", "Link": WA}, {"Where": "LinkedIn", "Link": "https://www.linkedin.com/in/mostofatanimanik"}, {"Where": "GitHub", "Link": "https://github.com/aniktanims"}, {"Where": "Fiverr", "Link": "https://www.fiverr.com/aniktanims"}, {"Where": "Resume PDF", "Link": SITE + "/" + RESUME_PDF}],
        "n": [SK_N, len(SK), len(ALLP)]}
 open(os.path.join(OUT, "cv.json"), "w", encoding="utf-8").write(json.dumps(_cv, ensure_ascii=False))
