@@ -732,7 +732,7 @@
   function close(why) { clearTimeout(tm); el.classList.remove('in'); setTimeout(function () { el.remove(); }, 600); if (why !== 'timeout') try { localStorage.setItem(K, why); } catch (e) {} T('recruiter_prompt', { answer: why }); }
   setTimeout(function () {
     d.body.appendChild(el); void el.offsetWidth; el.classList.add('in'); T('recruiter_prompt', { answer: 'shown' });
-    tm = setTimeout(function () { close('timeout'); }, 25000);
+    tm = setTimeout(function () { close('timeout'); }, 15000);
   }, d.documentElement.classList.contains('intro') ? 5200 : 1800);
   var b = el.querySelectorAll('button');
   b[0].addEventListener('click', function () { close('yes'); setTimeout(function () { location.href = '/recruiter.html'; }, 150); });
