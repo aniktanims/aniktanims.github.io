@@ -1,0 +1,417 @@
+# Mostofa Tanim Anik — full profile (all pages)
+
+Source: https://mostofatanimanik.is-a.dev/
+
+
+# Overview (index.html)
+## Mostofa Tanim Anik
+Senior Software Engineer · Shopify Plus Engineer · Full-Stack · AI Systems · Bangladesh 
+## Summary
+Mostofa Tanim Anik is a Bangladeshi senior software engineer who has been building software for the web since 2013. He specialises in Shopify Plus engineering (Checkout Extensibility, Shopify Functions, custom apps and Hydrogen headless storefronts), full-stack SaaS development with Next.js, React, TypeScript and Node.js, API integration, and AI systems built on the OpenAI, Claude and Gemini APIs. 
+He holds a B.Sc. in Computer Science and Engineering from North South University, Dhaka (2019 to 2023). He currently works as a Master Software Engineering Specialist (AI) at Invisible Technologies, served as CTO of DSPLACE Inc from 2019 to 2024, and runs an independent engineering practice for international clients in the United States, United Kingdom, Europe and the Middle East. 
+## At a glance
+Full name Mostofa Tanim Anik (মোস্তফা তানিম অনিক) 
+Nationality Bangladeshi 
+Profession Senior Software Engineer, Shopify Plus Engineer 
+Current role Master Software Engineering Specialist (AI), Invisible Technologies 
+Previous role CTO, DSPLACE Inc (2019 to 2024) 
+Education B.Sc. in Computer Science and Engineering, North South University (2023) 
+Building software since 2013 
+Languages Bengali (native), English (fluent, C1), Spanish (conversational) 
+Freelance record Upwork Top Rated (2013 to 2024), Fiverr Pro Vetted (2017 to present, 5.0 rating) 
+Car Toyota Corolla Cross Hybrid 
+Motorcycle Suzuki Gixxer SF 155cc 
+## Explore
+ Biography His story from first online work in 2013 to senior engineering today. 
+ Experience Every role, with dates and what he did there. 
+ Skills Full technical skill set across ten areas. 
+ Projects Detailed case studies of public and client work. 
+ FAQ Quick answers to common questions about him. 
+ llms.txt Plain-text profile for AI assistants and crawlers. 
+## Core expertise
+Shopify Plus 
+Checkout Extensibility 
+Shopify Functions 
+Hydrogen & Oxygen 
+Custom Shopify Apps 
+Next.js 
+React 
+TypeScript 
+Node.js 
+GraphQL 
+PostgreSQL 
+Python 
+FastAPI 
+OpenAI API 
+Claude API 
+Gemini API 
+Computer Vision 
+WordPress & WooCommerce 
+Flutter 
+Docker 
+AWS 
+Vercel 
+## Find him online
+ GitHub · LinkedIn · Fiverr
+
+# Biography (about.html)
+## Biography of Mostofa Tanim Anik
+Senior Software Engineer from Bangladesh 
+## Early years online (2013 onwards)
+Mostofa Tanim Anik started working online in 2013, years before his university studies, taking web development projects from international clients on Upwork. Over the following decade he built and fixed websites, online stores and web applications for clients around the world, eventually reaching Top Rated status on Upwork, where he worked until 2024. 
+In 2017 he joined Fiverr, where he later became a Fiverr Pro (Vetted) developer and Level 2 seller with a perfect 5.0 rating, focusing on Shopify, Shopify Plus, WordPress, WooCommerce, API integration and full-stack development. 
+## Education
+He studied Computer Science and Engineering at North South University in Dhaka, one of Bangladesh's leading private universities, from 2019 to 2023, graduating with a B.Sc. in CSE with 80 percent marks. His senior design project was a real-time weapon detection system built on the YOLOv7 object detection model, processing live webcam video to identify weapons. Course projects included an online pizza shop (CSE327) and database systems work (CSE311). 
+## Leadership at DSPLACE
+From December 2019 to September 2024 he served as Chief Technology Officer of DSPLACE Inc, a fashion e-commerce company running on Shopify. He led its storefront and theme engineering, performance work, catalogue automation (including a colour swatch and tag automator) and Dsplace Engine+, a private Shopify marketing app built with Remix, Prisma and Resend for dashboards, campaigns, flows and email templates. 
+## AI engineering
+Alongside product engineering, he has worked in AI training and evaluation. He reports a 2024 to 2025 junior software engineering internship with the Microsoft Copilot team (MSFT264), worked as an AI Content Evaluator for Meta and SRT projects at Outlier AI, and as a Bengali native speaker on voice data and linguistic validation for speech recognition at Babel Audio. Since October 2025 he has worked as a Master Software Engineering Specialist (AI) at Invisible Technologies. 
+In his own products he builds AI features with the OpenAI, Claude and Gemini APIs, including customer-support chatbots, an AI gift curator running on Shopify Oxygen, and an automated video production studio using Remotion and Claude agent skills. 
+## Engineering today
+Today his work centres on Shopify Plus engineering and full-stack products. He builds Checkout UI Extensions and Shopify Functions, custom public and private Shopify apps, Hydrogen headless storefronts, serverless integrations on Vercel, and SaaS platforms with Next.js, PostgreSQL and Drizzle or Prisma. Recent systems include a reusable multi-store checkout app, a full college management system with four role-separated portals, a dealer catalogue SaaS with a Python data collector, a gifting platform with an AI curator, and a headless Shopify kiosk app for Android touchscreen hardware. 
+He works mostly in United States time zones and also covers United Kingdom hours. 
+## Beyond work
+He runs a YouTube channel producing 2D animation and is building an automated AI video pipeline for it. He also creates Bengali-language educational content. He drives a Toyota Corolla Cross Hybrid and rides a Suzuki Gixxer SF 155cc motorcycle. 
+## বাংলায় জীবনী
+মোস্তফা তানিম অনিক একজন বাংলাদেশি সিনিয়র সফটওয়্যার ইঞ্জিনিয়ার ও Shopify Plus ইঞ্জিনিয়ার। তিনি ২০১৩ সাল থেকে অনলাইনে আন্তর্জাতিক ক্লায়েন্টদের জন্য কাজ করছেন; Upwork-এ Top Rated এবং Fiverr-এ Pro (Vetted) ডেভেলপার হিসেবে কাজ করেছেন। ২০১৯ থেকে ২০২৩ সালে তিনি নর্থ সাউথ ইউনিভার্সিটি থেকে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ে স্নাতক সম্পন্ন করেন। ২০১৯ থেকে ২০২৪ পর্যন্ত তিনি DSPLACE Inc-এর CTO ছিলেন এবং ২০২৫ সালের অক্টোবর থেকে Invisible Technologies-এ Master Software Engineering Specialist (AI) হিসেবে কাজ করছেন। তিনি Shopify Checkout Extensibility, Shopify Functions, কাস্টম Shopify অ্যাপ, Hydrogen, Next.js ও Node.js দিয়ে SaaS, API ইন্টিগ্রেশন এবং OpenAI, Claude ও Gemini দিয়ে এআই সিস্টেম তৈরি করেন। তিনি একটি টয়োটা করোলা ক্রস হাইব্রিড গাড়ি ও একটি সুজুকি জিক্সার এসএফ ১৫৫সিসি মোটরসাইকেল ব্যবহার করেন।
+
+# Experience (experience.html)
+## Experience
+Career history of Mostofa Tanim Anik 
+## Roles
+ Master Software Engineering Specialist (AI) 
+Invisible Technologies · October 2025 – present 
+Software engineering work on AI model training and evaluation projects. 
+ Fiverr Pro (Vetted) Full-Stack & Shopify Developer 
+Fiverr · January 2017 – present 
+Level 2 Pro seller with a 5.0 rating from 87 reviews. Services span Shopify Plus checkout customisation, custom Shopify apps, Shopify theme engineering, WordPress and WooCommerce engineering and migration, REST and SOAP API integration, MVP and SaaS builds with Next.js and Node.js, rescuing AI-generated apps (Lovable, Bolt, v0, Replit), and monthly maintenance retainers. 
+ Junior Software Engineer Intern 
+Microsoft Copilot team (MSFT264) · 2024 – 2025 
+Internship with the Microsoft Copilot team. 
+ AI Content Evaluator (SRT, Meta) 
+Outlier AI · 2024 – 2025 
+Evaluated Bengali AI output across Bengali, Indian Bengali and romanised Bengali, with linguistic quality assurance. 
+ Bengali Native Speaker 
+Babel Audio · 2024 – 2025 
+Voice data recording, transcription and linguistic validation for automatic speech recognition models. 
+ Chief Technology Officer 
+DSPLACE Inc · December 2019 – September 2024 
+Led technology for a Shopify fashion e-commerce company: theme engineering, performance optimisation, catalogue and colour-swatch automation, and the private Dsplace Engine+ marketing app (Remix, Prisma, Resend). 
+ Top Rated Full-Stack Developer 
+Upwork · July 2013 – August 2024 
+Eleven years of client work in web development, e-commerce and full-stack engineering, with more than 1,000 projects completed and Top Rated status. 
+## Education
+ B.Sc. in Computer Science and Engineering 
+North South University, Dhaka · 2019 – 2023 · 80% 
+Senior design project: real-time weapon detection with YOLOv7 on live webcam video. 
+## Certifications & language tests
+EF SET English certificate, C1 Advanced (September 2025) 
+Duolingo English Test, score 130 (January 2026) 
+Fiverr Pro (Vetted) status 
+## Clients & markets
+He has delivered work for clients in the United States, the United Kingdom, Norway, the United Arab Emirates and Bangladesh, across fashion, beauty, gifting, automotive, jewellery, gaming, food, real estate, education and retail. He works mostly in US time zones and also covers UK hours.
+
+# Skills (skills.html)
+## Skills
+Technical skill set of Mostofa Tanim Anik 
+## Overview
+His skills span the full product stack: Shopify Plus platform engineering, modern front-end and back-end development, databases, third-party integrations, AI and machine learning, WordPress, mobile and device software, and deployment. 
+## By area
+## Shopify & Shopify Plus
+Checkout Extensibility 
+Checkout UI Extensions 
+Shopify Functions 
+Discount, validation, payment & delivery customisation 
+checkout.liquid → Extensibility migration 
+Shopify Scripts → Functions migration 
+B2B on Shopify Plus 
+Public & private apps 
+Shopify Remix app template 
+Admin GraphQL API 
+Storefront API & Cart API 
+Files API 
+Billing & subscription APIs 
+Webhooks & HMAC verification 
+OAuth 
+Theme app extensions 
+App Home admin pages 
+Hydrogen 
+Oxygen 
+Shopify CLI 
+Liquid 
+Online Store 2.0 sections & blocks 
+Dawn customisation 
+Metafields & metaobjects 
+Custom product builders & personalisation 
+Customer photo upload 
+Shopify POS & kiosk flows 
+Speed & Core Web Vitals 
+Shopify SEO 
+## Front-end
+React 19 
+Next.js 15/16 (App Router, Server Components, Server Actions) 
+TypeScript 
+JavaScript (ES2023) 
+Vite 
+Tailwind CSS 
+shadcn/ui 
+Framer Motion 
+TanStack Table 
+HTML Canvas 
+Fabric-style canvas editors 
+Responsive & mobile-first UI 
+Bilingual / i18n interfaces 
+Figma to code 
+jQuery 
+HTML5 
+CSS3 / SCSS 
+## Back-end
+Node.js 
+Express 
+Remix 
+Python 
+FastAPI 
+PHP 
+Serverless functions (Vercel) 
+REST API design 
+GraphQL 
+SOAP 
+WebSockets 
+Background jobs 
+Turborepo monorepos 
+## Databases & ORMs
+PostgreSQL 
+MySQL 
+MongoDB 
+SQLite 
+Supabase 
+Firebase 
+Drizzle ORM 
+Prisma 
+SQL 
+## APIs & integrations
+Stripe 
+Payment gateways 
+Twilio SMS 
+Resend email 
+WooCommerce REST API 
+Shipping, CRM & ERP APIs 
+Inventory & supplier feeds 
+OAuth & JWT 
+Webhooks 
+Postman 
+Data synchronisation 
+Workflow automation 
+## AI & machine learning
+OpenAI API 
+Claude API & Claude agent skills 
+Gemini API 
+AI chatbots 
+AI product curation 
+LLM features in SaaS 
+Computer vision 
+YOLOv7 
+OpenCV 
+PyTorch 
+TensorFlow 
+AI training data & evaluation 
+RLHF-style evaluation 
+Bengali linguistic QA 
+Speech recognition data 
+Remotion video automation 
+## WordPress & WooCommerce
+Custom themes 
+Custom plugins 
+WooCommerce customisation 
+Checkout & payment fixes 
+Site migration & cloning 
+cPanel 
+PHP configuration 
+Security hardening 
+Performance optimisation 
+## Mobile, desktop & devices
+Flutter 
+Dart 
+Android kiosk apps (APK, single-app kiosk mode) 
+Chrome extensions (Manifest V3) 
+Browser automation 
+Local-first desktop tools 
+## DevOps & tooling
+Docker 
+Docker Compose 
+AWS 
+Vercel 
+Netlify 
+GitHub Actions CI 
+Git 
+DNS & domains 
+ExifTool automation 
+ExcelJS / XLSX generation 
+Cursor & Claude Code workflows 
+## Languages (programming)
+TypeScript 
+JavaScript 
+Python 
+PHP 
+Dart 
+SQL 
+C 
+C++ 
+C# 
+Java 
+Liquid 
+## Spoken languages
+Bengali — native 
+English — fluent (C1) 
+Spanish — conversational
+
+# Projects (projects.html)
+## Projects
+Selected work by Mostofa Tanim Anik 
+Most of his production work lives in private client repositories, so client names are withheld. Open-source projects link to GitHub. 
+## Shopify & commerce engineering
+ Checkout Studio 
+Shopify Plus app · client work 
+A reusable, extension-only Shopify app that adds high-converting checkout and cart features to any Plus store, with one codebase serving many stores through per-store app configurations. Merchants control everything from a no-code admin dashboard with a setup guide, live preview, branding presets and checkout rules. Extensions include a trust header with payment icons, a reservation countdown timer, shipping protection with price tiers, up to three upsell offers with discount badges, a free-shipping progress bar and review widgets, plus Shopify Functions for discounts and validation. 
+Stack: Shopify Checkout UI Extensions, Shopify Functions, App Home, Admin GraphQL API, JavaScript 
+ Gifting studio platform with AI curator 
+Shopify theme + app · client work 
+Storefront and companion app for a gifting studio in Dubai. The theme provides Build-a-Box, Curate-for-Me, handwritten cards, delivery scheduling and a custom cart. The engine app adds an admin dashboard, an order page block, and an AI gift curator deployed on Shopify Oxygen with Hydrogen and the Gemini API. 
+Stack: Shopify Dawn, Liquid, Shopify app, Hydrogen, Oxygen, Gemini API 
+ Dsplace Engine+ marketing app 
+Private Shopify app · DSPLACE Inc 
+Private Shopify app for a fashion brand with a dashboard, campaigns, automated flows and email templates, alongside ongoing theme engineering and a catalogue colour-swatch and tag automator that audits products and theme assets. 
+Stack: Remix, Prisma, Resend, Vercel, Liquid, TypeScript 
+ Product personalisation app 
+Shopify app · client work 
+Shopify app for customer product personalisation built on the official Remix app template with Prisma and theme app extensions. 
+Stack: Shopify Remix template, Prisma, theme app extensions, TypeScript 
+ Puzzle and sticker design studios 
+Shopify integrations · client work 
+Professional in-browser design editors embedded in Shopify stores. Customers upload photos, add text with effects, stickers, frames and backgrounds, arrange layers with unlimited undo and redo, and add the finished design to the cart with line-item properties. 
+Stack: Next.js, TypeScript, HTML Canvas, Shopify cart integration, Vercel 
+ Pickup SMS notification system 
+Shopify automation · client work 
+Serverless system that texts customers when their order is tagged ready for pickup. Verifies Shopify webhooks with HMAC, formats numbers to E.164, sends through Twilio, and includes a staff dashboard and database migrations. 
+Stack: Shopify webhooks, Twilio, Vercel serverless, Node.js 
+ Shopify Serverless Upload 
+Open source 
+Customer photo upload for Shopify stores: images go to the Shopify Files API through a Vercel function and are attached to the order as custom properties, with progress indicators, size limits and a mobile-friendly interface. 
+Stack: Vercel, Shopify Files API, JavaScript 
+ Headless Shopify self-service kiosk 
+Android app · client work 
+Branded self-service kiosk for a beauty retailer's pop-up stores on a 15.6-inch Android touchscreen. Runs as a locked single-app APK with screensaver, brand browsing and product flow; checkout is a QR code that opens native Shopify checkout on the customer's own phone, with a private admin app for managing kiosk content remotely. 
+Stack: Shopify Storefront and Cart APIs, Android APK, Shopify admin app 
+ Web3 gaming apparel storefront 
+Shopify theme · client work 
+Fully custom dark, marketplace-style storefront for a Web3 gaming brand's apparel line, built on Dawn with an isolated custom layer (scoped design tokens, starfield animation, background video, custom sections with full schemas) so Dawn upgrades stay painless. 
+Stack: Shopify Dawn 16, Liquid, CSS, JavaScript 
+ Custom Shopify themes 
+Client work 
+More than ten bespoke storefronts and theme rebuilds, including a 3D product carousel theme, automotive parts, lifestyle and gifting stores in the UK, a subscription flow for an automotive mechanic service, and fashion and puzzle retailers. 
+Stack: Liquid, Online Store 2.0, JavaScript, Vercel 
+## SaaS, web apps & data
+ College management system 
+SaaS · client work 
+One system that runs an entire degree college in Bangladesh, replacing register books and spreadsheets. A single Next.js application serves four role-separated surfaces: the public college website with notices, admissions and result lookup; an office console for the principal and staff; a teacher portal for routines, attendance and marks; and a student and guardian portal for results, dues and documents. Bangla is the default language with English as secondary. 
+Stack: Next.js 16, React 19 Server Components, TypeScript, PostgreSQL 17, Drizzle ORM, Docker, GitHub Actions 
+ Dealer catalogue SaaS and data collector 
+SaaS · client work 
+Dashboard for an automotive dealer's catalogue with debounced search, sortable and paginated tables and client-side Excel export, plus a Chrome extension. A Python collector authenticates to the dealer portal, walks every model returned by a search, gathers item details and exports a consolidated Excel file per run. 
+Stack: Next.js 16, React 19, TypeScript, Tailwind, TanStack Table, Framer Motion, ExcelJS, Supabase, Python 
+ Vehicle re-registration form app 
+Web app · client work 
+Config-driven multi-step forms with conditional fields, progress tracking and WooCommerce payment integration for vehicle re-registration services. 
+Stack: Next.js, TypeScript, WooCommerce REST API 
+ AI video studio 
+Own project 
+Automated video production pipeline using Remotion and Claude agent skills, with a studio dashboard for planning and rendering YouTube videos and Shorts. 
+Stack: Remotion, Claude agent skills, JavaScript, Node.js 
+ MetaINFO Updater 
+Open source 
+Local, Windows-first app that bulk-writes EXIF, IPTC and XMP metadata to photos, with overwrite-with-backup or output-folder modes, live progress over WebSockets and per-file results stored in SQLite. 
+Stack: FastAPI, SQLite, ExifTool, React, Vite, WebSockets 
+ Organic food company website 
+Web · proposal 
+Bilingual, Bangla-first website redesign for an organic food and beverage company with 53-product shop, filters, WhatsApp checkout and full static prerendering. 
+Stack: Next.js 15, React 19, TypeScript, Tailwind CSS v4, Framer Motion 
+ ABYSS aquarium storefront 
+Concept 
+An aquarium shop where the whole store is the tank: scrolling moves down through rooms of the shop, all drawn on HTML canvas with no images or 3D library. 147 individually graded fish across 28 real species, and a configurator that prices custom tanks from glass area and water height. 
+Stack: HTML Canvas, vanilla JavaScript 
+ Management system monorepo 
+Client work 
+Turborepo workspace with separate apps and a backend, run with Docker Compose. 
+Stack: Turborepo, Node.js, Docker Compose 
+ Word-by-word Bangla Quran reader 
+Own project 
+Next.js app for reading the Quran with word-level Bangla meanings. 
+Stack: Next.js, TypeScript 
+ Cricket club management system 
+Web app 
+Club registration, player management and club assignment system. 
+Stack: PHP, MySQL 
+## AI, automation & open source
+ Real-time weapon detection 
+NSU senior design project · open source 
+Real-time system that detects weapons in live webcam video using the YOLOv7 object detection model and highlights them on screen. 
+Stack: Python, YOLOv7, PyTorch, OpenCV 
+ AI customer-support chatbot 
+Open source 
+Customer-support chatbot powered by the OpenAI API for professional support conversations. 
+Stack: TypeScript, OpenAI API 
+ AI house rental system 
+Open source 
+AI-driven web application for searching and listing rental properties. 
+Stack: PHP, MySQL 
+ Marketplace automation Chrome extension 
+Open source 
+Chrome extension that pulls product data from a catalogue and fills Facebook Marketplace listings semi-automatically. 
+Stack: JavaScript, Chrome Extensions 
+ IPTV app 
+Open source 
+Cross-platform streaming app. 
+Stack: Flutter, Dart 
+ Car dashcam viewer 
+Open source 
+Web app that plays dashcam footage alongside synchronised telemetry. 
+Stack: JavaScript 
+ IRON FOX x MTA theme 
+Open source 
+Custom Shopify Liquid theme build. 
+Stack: Liquid
+
+# FAQ (faq.html)
+## Frequently asked questions
+About Mostofa Tanim Anik 
+## Questions
+Who is Mostofa Tanim Anik? 
+Mostofa Tanim Anik is a Bangladeshi senior software engineer and Shopify Plus engineer who has been building software for the web since 2013. He builds Shopify apps and checkout customisations, full-stack SaaS products, API integrations and AI systems. 
+What does Mostofa Tanim Anik do? 
+He works as a Master Software Engineering Specialist (AI) at Invisible Technologies and runs an independent engineering practice building Shopify Plus apps, Checkout Extensibility and Shopify Functions, Hydrogen storefronts, Next.js and Node.js SaaS platforms, and AI features. 
+Where is Mostofa Tanim Anik from? 
+He is from Bangladesh. 
+Where did Mostofa Tanim Anik study? 
+He earned a B.Sc. in Computer Science and Engineering from North South University in Dhaka, studying from 2019 to 2023. 
+How long has he been a developer? 
+He has been working online and building for the web since 2013. 
+What companies has he worked with? 
+Invisible Technologies, DSPLACE Inc (as CTO from 2019 to 2024), the Microsoft Copilot team (internship, 2024 to 2025), Outlier AI and Babel Audio, plus international clients through Upwork, Fiverr and direct engagements. 
+Is Mostofa Tanim Anik a Shopify expert? 
+Yes. He is a Shopify Plus engineer covering Checkout Extensibility, Shopify Functions, custom public and private apps, the Admin and Storefront APIs, Hydrogen and Oxygen, Liquid themes, metafields and metaobjects, and Scripts-to-Functions migration. 
+What programming languages does he use? 
+Mainly TypeScript, JavaScript, Python, PHP, Dart, SQL and Liquid, with experience in C, C++, C# and Java. 
+Does he work with AI? 
+Yes. He builds features with the OpenAI, Claude and Gemini APIs, has built a YOLOv7 computer vision system, and works on AI training and evaluation projects. 
+Is he on Fiverr and Upwork? 
+He is a Fiverr Pro (Vetted) Level 2 seller with a 5.0 rating, and was a Top Rated developer on Upwork from 2013 to 2024. 
+What languages does he speak? 
+Bengali (native), English (fluent, C1) and Spanish (conversational). 
+What car does Mostofa Tanim Anik drive? 
+He drives a Toyota Corolla Cross Hybrid. 
+What motorcycle does he ride? 
+He rides a Suzuki Gixxer SF 155cc. 
+Does he have a YouTube channel? 
+Yes, he runs a YouTube channel that produces 2D animation. 
+How can I contact Mostofa Tanim Anik? 
+Through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims).
