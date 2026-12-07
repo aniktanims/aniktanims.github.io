@@ -100,7 +100,6 @@ Q: How can I contact Mostofa Tanim Anik?
 A: Through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims).
 
 ## Links
-- Full text of all pages: https://mostofatanimanik.is-a.dev/llms-full.txt
 - Website: https://mostofatanimanik.is-a.dev/
 - GitHub: https://github.com/aniktanims
 - LinkedIn: https://www.linkedin.com/in/mostofatanimanik
