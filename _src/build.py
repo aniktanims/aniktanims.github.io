@@ -257,7 +257,9 @@ def page(fname, title, desc, body, extra_ld=None, home=False, noindex=False):
     if fname != "index.html":
         crumbs.append({"@type": "ListItem", "position": 2, "name": label, "item": url})
     breadcrumb = {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs}
-    graph = [PERSON, website, webpage, breadcrumb]
+    if webpage["@type"] == "ProfilePage": webpage["dateCreated"] = "2026-12-01T00:00:00+06:00"; webpage["dateModified"] = "@@TODAY@@T00:00:00+06:00"
+    sitenav = {"@type": "SiteNavigationElement", "@id": SITE + "/#nav", "name": [t for _, t in PAGES], "url": [SITE + "/" + ("" if f == "index.html" else f) for f, _ in PAGES]}
+    graph = [PERSON, website, webpage, breadcrumb, sitenav]
     if extra_ld:
         if extra_ld.get("@type") == "FAQPage":
             webpage["mainEntity"] = extra_ld["mainEntity"]
@@ -412,6 +414,15 @@ VIZ = {
  "IPTV app": V("tv", "Channel list and player", "<div><i></i><i></i><i></i><i></i></div><b></b>"),
  "Car dashcam viewer": V("road", "Footage with synced GPS, speed, G-force", '<i></i><svg viewBox="0 0 120 44" preserveAspectRatio="none"><polyline points="0,30 14,26 26,32 40,14 54,20 68,8 82,18 96,12 108,24 120,10"/></svg><span>speed</span><u><b></b></u>'),
  "IRON FOX x MTA theme": V("thm", "Theme sections assemble the storefront", "<ul><li>Header</li><li>Hero</li><li>Products</li><li>Footer</li></ul><div><i></i><b></b><p><i></i><i></i><i></i></p><u></u></div>"),
+ "Colour swatch and tag automator": v_tbl("Products checked against swatch images", "Product", "Tag", "Swatch"),
+ "3D product carousel theme": V("car", "Products turn in a 3D carousel", "<div><i></i><i></i><i></i><i></i><i></i></div>"),
+ "Mechanic subscription flow": V("stp", "Pick a plan, sign up, subscription starts", f'<div><i></i><i></i><i></i><i></i></div><p><span>Plan</span><span>Details</span><span>Confirm</span><span>Active</span></p><b>{ico("si-shopify", 16)}Subscription started</b>'),
+ "Collectibles store theme from Figma": v_flow("Figma file in, theme sections out", f'{ico("figma", 16)}Figma', "Fetch script", f'{ico("si-shopify", 16)}Sections'),
+ "Order and operations workspace": V("dash", "One workspace beside the store", '<div class="tabs"><span>Products</span><span>Orders</span><span>Customers</span><span>Ledger</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'),
+ "Brand launch landing pages": V("thm", "AI-built draft, finished by hand", "<ul><li>Hero</li><li>Story</li><li>Sign-up</li><li>Tests</li></ul><div><i></i><b></b><p><i></i><i></i><i></i></p><u></u></div>"),
+ "Online pizza shop": v_flow("Order placed, kitchen sees it", "Customer order", "PHP + MySQL", "Staff screen"),
+ "First JavaScript games": v_flow("Roll, hold, race to the target", "Roll", "Hold", "Win"),
+ "Bengali question assistant extension": v_chat("Finds the question, answers in the popup", "\u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 on the page", "AI answer, counted against usage", "chrome"),
  "Call record analyser": v_flow("Upload a call record, get the dashboard", "Record file", "Parsed in browser", "Dashboard"),
  "Foundation website with publishing": v_flow("Editor logs in, writes, publishes", "Login", "Write article", "Published"),
  "Dice outcome prediction": v_flow("Past rolls in, next roll predicted", "Roll history", "Random forest", "Prediction"),
@@ -628,8 +639,20 @@ SHOP = [
   "Fully custom dark, marketplace-style storefront for a Web3 gaming brand's apparel line, built on Dawn with an isolated custom layer (scoped design tokens, starfield animation, background video, custom sections with full schemas) so Dawn upgrades stay painless.",
   "Shopify Dawn 16, Liquid, CSS, JavaScript"),
  proj("Custom Shopify themes", "Client work",
-  "More than ten bespoke storefronts and theme rebuilds, including a 3D product carousel theme, automotive parts, lifestyle and gifting stores in the UK, a subscription flow for an automotive mechanic service, and fashion and puzzle retailers.",
+  "More than ten bespoke storefronts and theme rebuilds: automotive parts, lifestyle and gifting stores in the UK, and fashion and puzzle retailers.",
   "Liquid, Online Store 2.0, JavaScript, Vercel"),
+ proj("Colour swatch and tag automator", "Shopify tooling · DSPLACE Inc",
+  "Audit and automation tool for a fashion catalogue: reads every active product and its tags, checks them against the colour swatch images in the theme, reports what is missing or mismatched, and manages the swatch tags in bulk.",
+  "TypeScript, Shopify Admin API, Node.js"),
+ proj("3D product carousel theme", "Shopify theme · client work",
+  "Custom Online Store 2.0 theme for a UK lifestyle store whose products turn in a 3D carousel, built with its own sections, blocks and snippets.",
+  "Liquid, Online Store 2.0, JavaScript, CSS"),
+ proj("Mechanic subscription flow", "Shopify + serverless · client work",
+  "Subscription sign-up for an automotive mechanic service in the UK: theme files for the storefront flow and a small Vercel server behind it.",
+  "Liquid, Vercel serverless, JavaScript"),
+ proj("Collectibles store theme from Figma", "Shopify theme · client work",
+  "Storefront theme for a collectibles brand, built section by section from the Figma file, with a script that pulls the design data from Figma during the build.",
+  "Liquid, Figma API, JavaScript"),
 ]
 SAAS = [
  proj("College management system", "SaaS · client work",
@@ -668,6 +691,18 @@ SAAS = [
  proj("Cricket club management system", "Web app",
   "Club registration, player management and club assignment system.",
   "PHP, MySQL"),
+ proj("Order and operations workspace", "SaaS · client work",
+  "Operator workspace for a parts dealer that sits beside their Shopify store: machine and part search with fitment, orders, customers, outreach, ledger and payables, product media, and the image folders used by the Marketplace posting extension. Supabase holds the catalogue, Shopify holds what is on sale.",
+  "Next.js, TypeScript, Supabase, Shopify Admin API, Vercel"),
+ proj("Brand launch landing pages", "Web app · client work",
+  "Launch and standard landing pages for a fitness apparel brand, taken from an AI-builder starting point to finished, tested React pages.",
+  "React, Vite, TypeScript, Tailwind CSS, shadcn/ui, Vitest"),
+ proj("Online pizza shop", "University project · North South University",
+  "Course project for software engineering: customers log in and order, staff log in to see and update orders, with a captcha on sign-in.",
+  "PHP, MySQL, HTML5, CSS3", "https://github.com/aniktanims/Online-Pizza-Shop-CSE327-NSU"),
+ proj("First JavaScript games", "Early practice",
+  "Two small browser games from 2021, kept for the fun of it: a two-player dice game where you roll, hold and race to the target, and a guess-the-number game.",
+  "JavaScript, HTML5, SCSS", "https://github.com/aniktanims/dice-game"),
 ]
 AI = [
  proj("Real-time weapon detection", "NSU senior design project · open source",
@@ -697,6 +732,9 @@ AI = [
  proj("IRON FOX x MTA theme", "Open source",
   "Custom Shopify Liquid theme build.",
   "Liquid", "https://github.com/aniktanims/IRON-FOX-x-MTA"),
+ proj("Bengali question assistant extension", "Chrome extension · open source",
+  "Manifest V3 extension that picks up Bengali questions from the page and returns AI-written answers in a popup, with usage tracking.",
+  "TypeScript, Chrome extensions (Manifest V3), OpenAI API", "https://github.com/aniktanims/AnswerExtension"),
 ]
 ALLP = SHOP + SAAS + AI
 # Websites and stores he has built, by type. Client names stay private.

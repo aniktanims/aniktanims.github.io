@@ -437,3 +437,21 @@ section.block{padding:2.6rem 0}
 .skn{width:100%;margin-top:.8rem}
 .skn i{margin-left:auto}
 }
+
+/* role line: one plain title and three quiet tags, nothing typing or blinking */
+.intro .role{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .5rem;padding:0;border:0;background:none;border-radius:0;white-space:normal;font:700 1.15rem var(--display);color:var(--green);margin-bottom:.9rem}
+.intro .role b{font-weight:800;margin-right:.3rem}
+.intro .role span{font:600 .74rem var(--mono);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+/* phones: two buttons share one line, the third becomes a plain underlined link below */
+@media (max-width:560px){
+.intro .role{font-size:1rem;gap:.35rem .4rem}.intro .role b{flex:1 1 100%}.intro .role span{font-size:.68rem}
+.intro .actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.intro .actions .btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding-inline:.6rem;font-size:.92rem;min-width:0}
+.intro .actions .btn.more{order:3;flex:1 1 100%;background:none;box-shadow:none;border:0;padding:.2rem 0 0;font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--red);color:var(--ink)}
+.intro .actions .btn.more::before,.intro .actions .btn.more::after{display:none}
+/* numbered areas: the number gets its own column again */
+.area{padding:1rem 0 1rem 2.4rem}
+.area::after{left:0;top:1.2rem}
+}
+
+@media (max-width:560px){.hero .intro h1,.hero h1{font-size:min(9.4vw,2.7rem);white-space:nowrap;line-height:1.05;margin-bottom:.9rem;overflow:visible}}
