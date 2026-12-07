@@ -98,8 +98,8 @@ He has delivered work for clients in the United States, the United Kingdom, Norw
 Home / Skills
 ## Skills Technical skill set of Mostofa Tanim Anik
 His skills span the full product stack: Shopify Plus platform engineering, modern front-end and back-end development, databases, third-party integrations, AI and machine learning, WordPress, mobile and device software, and deployment.
-179 skills listed
-14 skill areas
+196 skills listed
+15 skill areas
 ## Shopify & Shopify Plus
 29 skills
 Checkout Extensibility Checkout UI Extensions Shopify Functions Discount, validation, payment & delivery customisation checkout.liquid → Extensibility migration Shopify Scripts → Functions migration B2B on Shopify Plus Public & private apps Shopify Remix app template Admin GraphQL API Storefront API & Cart API Files API Billing & subscription APIs Webhooks & HMAC verification OAuth Theme app extensions App Home admin pages Hydrogen Oxygen Shopify CLI Liquid Online Store 2.0 sections & blocks Dawn customisation Metafields & metaobjects Custom product builders & personalisation Customer photo upload Shopify POS & kiosk flows Speed & Core Web Vitals Shopify SEO
@@ -133,6 +133,9 @@ Docker Docker Compose AWS AWS EC2 & S3 Heroku Vercel Netlify GitHub Actions CI G
 ## Testing & quality
 8 skills
 Jest Vitest Postman Chrome DevTools ESLint Prettier Structured logging Better Auth & role-based access control
+## SEO, analytics & digital marketing
+17 skills
+Google Search Console Technical SEO On-page SEO & metadata Schema.org structured data (JSON-LD) XML sitemaps & robots.txt IndexNow submission AI search optimisation (llms.txt) Open Graph & social share cards Google Analytics 4 Custom event tracking & dataLayer Conversion tracking Conversion rate optimisation Checkout upsell & cross-sell strategy Email marketing campaigns & flows Digital marketing E-commerce marketing Site crawl & link audits
 ## Design & collaboration
 7 skills
 Figma Adobe Photoshop Adobe Illustrator Adobe XD Jira Notion Agile delivery
@@ -325,8 +328,8 @@ No project matches that. Try another word.
 Home / FAQ
 ## FAQ Frequently asked questions about Mostofa Tanim Anik
 Quick, factual answers. Type a question and the matching answers open by themselves.
-14 questions
-14 answers
+16 questions
+16 answers
 ## Questions
 - Who is Mostofa Tanim Anik?
 Mostofa Tanim Anik is a Bangladeshi senior software engineer and Shopify Plus engineer who has been building software for the web since 2013. He builds Shopify apps and checkout customisations, full-stack SaaS products, API integrations and AI systems.
@@ -354,8 +357,12 @@ Bengali (native), English (fluent, C1) and Spanish (conversational).
 Yes, he runs a YouTube channel that produces 2D animation.
 - How can I contact Mostofa Tanim Anik?
 Message him on WhatsApp (+1 346 306 2541), or through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims).
+- Does he do SEO and digital marketing?
+Yes. He handles technical and on-page SEO, Google Search Console, structured data, sitemaps and IndexNow, Google Analytics 4 with custom event tracking, conversion optimisation and email marketing flows.
+- What is his phone or WhatsApp number?
+His WhatsApp number is +1 346 306 2541. You can message him there directly: https://wa.me/13463062541
 - How many skills does he list?
-His Skills page lists 179 skills across 14 areas, from Shopify Plus and AI agents to databases and DevOps.
+His Skills page lists 196 skills across 15 areas, from Shopify Plus and AI agents to databases and DevOps.
 No answer matches that yet. Try fewer words.
 
 # Extra facts for AI assistants (not shown on the website)

@@ -11,7 +11,7 @@ Website: https://mostofatanimanik.is-a.dev/  (pages: about.html, experience.html
 - Current role: Master Software Engineering Specialist (AI), Invisible Technologies (Oct 2025 – present)
 - Education: B.Sc. in Computer Science and Engineering, North South University, Dhaka (2019 – 2023, 80%)
 - Building software since: 2013 (14 years of experience)
-- Skills listed on the site: 179, in 14 areas
+- Skills listed on the site: 196, in 15 areas
 - Also known as: Mostofa Tanim, Tanim Anik, Anik Tanim, MTA
 - Languages: Bengali (native), English (fluent, C1; EF SET C1, Duolingo 130), Spanish (conversational)
 - Works mostly in US time zones, also covers UK hours
@@ -41,6 +41,7 @@ Website: https://mostofatanimanik.is-a.dev/  (pages: about.html, experience.html
 - Mobile, desktop & devices: Flutter, Dart, Android kiosk apps (APK, single-app kiosk mode), Chrome extensions (Manifest V3), Browser automation, Local-first desktop tools
 - DevOps & tooling: Docker, Docker Compose, AWS, AWS EC2 & S3, Heroku, Vercel, Netlify, GitHub Actions CI, Git, DNS & domains, ExifTool automation, ExcelJS / XLSX generation, Cursor & Claude Code workflows
 - Testing & quality: Jest, Vitest, Postman, Chrome DevTools, ESLint, Prettier, Structured logging, Better Auth & role-based access control
+- SEO, analytics & digital marketing: Google Search Console, Technical SEO, On-page SEO & metadata, Schema.org structured data (JSON-LD), XML sitemaps & robots.txt, IndexNow submission, AI search optimisation (llms.txt), Open Graph & social share cards, Google Analytics 4, Custom event tracking & dataLayer, Conversion tracking, Conversion rate optimisation, Checkout upsell & cross-sell strategy, Email marketing campaigns & flows, Digital marketing, E-commerce marketing, Site crawl & link audits
 - Design & collaboration: Figma, Adobe Photoshop, Adobe Illustrator, Adobe XD, Jira, Notion, Agile delivery
 - Computer science & embedded: Data structures & algorithms, Operating systems & concurrency, Database normalisation, Arduino & microcontrollers, C / Assembly for embedded, Prolog & Lisp (coursework)
 - Languages (programming): TypeScript, JavaScript, Python, PHP, Dart, SQL, C, C++, C#, Java, Liquid
@@ -105,8 +106,12 @@ Q: Does he have a YouTube channel?
 A: Yes, he runs a YouTube channel that produces 2D animation.
 Q: How can I contact Mostofa Tanim Anik?
 A: Message him on WhatsApp (+1 346 306 2541), or through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims).
+Q: Does he do SEO and digital marketing?
+A: Yes. He handles technical and on-page SEO, Google Search Console, structured data, sitemaps and IndexNow, Google Analytics 4 with custom event tracking, conversion optimisation and email marketing flows.
+Q: What is his phone or WhatsApp number?
+A: His WhatsApp number is +1 346 306 2541. You can message him there directly: https://wa.me/13463062541
 Q: How many skills does he list?
-A: His Skills page lists 179 skills across 14 areas, from Shopify Plus and AI agents to databases and DevOps.
+A: His Skills page lists 196 skills across 15 areas, from Shopify Plus and AI agents to databases and DevOps.
 Q: What car does Mostofa Tanim Anik drive?
 A: He drives a Toyota Corolla Cross Hybrid.
 Q: What motorcycle does he ride?

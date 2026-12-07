@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: 'You answer questions from visitors to the portfolio of Mostofa Tanim Anik. Use only the profile below. If the answer is not in it, say you do not know and point to the contact links. Never give prices, phone numbers or an address. Reply in the language of the question, in at most 90 words, as plain text without markdown.\n\nPROFILE:\n' + profile }] },
+          systemInstruction: { parts: [{ text: 'You answer questions from visitors to the portfolio of Mostofa Tanim Anik. Use only the profile below. If the answer is not in it, say you do not know and point to the contact links. When asked for his phone number or how to reach him, give his WhatsApp number from the profile and the other contact links. Never give prices, a home address or any other phone number. Reply in the language of the question, in at most 90 words, as plain text without markdown.\n\nPROFILE:\n' + profile }] },
           contents: [{ role: 'user', parts: [{ text: q }] }],
           generationConfig: { temperature: 0.3, maxOutputTokens: 1200 }
         })

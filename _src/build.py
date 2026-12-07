@@ -44,7 +44,7 @@ PERSON = {
         {"@type": "EducationalOccupationalCredential", "name": "B.Sc. in Computer Science and Engineering", "credentialCategory": "degree", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "North South University"}},
         {"@type": "EducationalOccupationalCredential", "name": "EF SET English Certificate C1 Advanced", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "EF SET"}}
     ],
-    "knowsAbout": ["AI agents", "Claude", "Claude Code", "Model Context Protocol (MCP)", "LLM engineering", "Retrieval-augmented generation", "Shopify Plus", "Shopify Checkout Extensibility", "Shopify Functions", "Shopify Hydrogen", "Shopify app development", "Liquid", "Headless commerce", "E-commerce engineering", "Next.js", "React", "TypeScript", "JavaScript", "Node.js", "GraphQL", "REST API", "PostgreSQL", "MySQL", "MongoDB", "Python", "FastAPI", "PHP", "WordPress", "WooCommerce", "Flutter", "Dart", "OpenAI API", "Claude API", "Gemini API", "Computer vision", "YOLOv7", "Docker", "AWS", "Vercel", "SaaS development", "API integration", "AI integration"],
+    "knowsAbout": ["Search engine optimisation", "Google Search Console", "Google Analytics 4", "Digital marketing", "AI agents", "Claude", "Claude Code", "Model Context Protocol (MCP)", "LLM engineering", "Retrieval-augmented generation", "Shopify Plus", "Shopify Checkout Extensibility", "Shopify Functions", "Shopify Hydrogen", "Shopify app development", "Liquid", "Headless commerce", "E-commerce engineering", "Next.js", "React", "TypeScript", "JavaScript", "Node.js", "GraphQL", "REST API", "PostgreSQL", "MySQL", "MongoDB", "Python", "FastAPI", "PHP", "WordPress", "WooCommerce", "Flutter", "Dart", "OpenAI API", "Claude API", "Gemini API", "Computer vision", "YOLOv7", "Docker", "AWS", "Vercel", "SaaS development", "API integration", "AI integration"],
 }
 
 import hashlib
@@ -89,6 +89,7 @@ ICONS = [(r"admin graphql|storefront api|files api|billing &|shopify|checkout|hy
  (r"docker", "docker"), (r"\baws\b", "si-aws"), (r"netlify", "netlify"), (r"github actions", "githubactions"), (r"^git$", "git"), (r"cursor", "si-cursor"),
  (r"^c$", "c"), (r"c\+\+", "cplusplus"), (r"c#", "csharp"), (r"^java$", "java"), (r"^sql$", "ui-db"),
  # more brands
+ (r"search console", "si-googlesearchconsole"), (r"analytics|tracking|conversion rate", "ui-chart"), (r"email marketing", "ui-mail"), (r"marketing|upsell|open graph", "ui-megaphone"), (r"sitemap|indexnow|crawl|structured data", "ui-search"),
  (r"tanstack", "si-tanstack"), (r"excel|xlsx", "si-microsoftexcel"), (r"model context protocol|\bmcp\b", "si-modelcontextprotocol"), (r"duolingo", "si-duolingo"),
  (r"browser automation", "chrome"), (r"fiverr", "si-fiverr"), (r"whatsapp", "si-whatsapp"), (r"bengali|bangla", "ui-bd"), (r"^english", "ui-en"), (r"^spanish", "ui-es"),
  # ideas without a brand get a drawn icon, so no skill is left bare
@@ -343,7 +344,7 @@ index_body = HERO + '''
 <div class="cards">
   <div class="card"><b><a href="about.html">Biography</a></b>His story from first online work in 2013 to senior engineering today.</div>
   <div class="card"><b><a href="experience.html">Experience</a></b>Every role, with dates and what he did there.</div>
-  <div class="card"><b><a href="skills.html">Skills</a></b>Full technical skill set across ten areas.</div>
+  <div class="card"><b><a href="skills.html">Skills</a></b>Full technical skill set.</div>
   <div class="card"><b><a href="projects.html">Projects</a></b>Detailed case studies of public and client work.</div>
   <div class="card"><b><a href="faq.html">FAQ</a></b>Quick answers to common questions about him.</div>
   <div class="card"><b><a href="llms.txt">llms.txt</a></b>Plain-text profile for AI assistants and crawlers.</div>
@@ -544,6 +545,7 @@ SK = [
  ("Mobile, desktop &amp; devices", ["Flutter", "Dart", "Android kiosk apps (APK, single-app kiosk mode)", "Chrome extensions (Manifest V3)", "Browser automation", "Local-first desktop tools"]),
  ("DevOps &amp; tooling", ["Docker", "Docker Compose", "AWS", "AWS EC2 &amp; S3", "Heroku", "Vercel", "Netlify", "GitHub Actions CI", "Git", "DNS &amp; domains", "ExifTool automation", "ExcelJS / XLSX generation", "Cursor &amp; Claude Code workflows"]),
  ("Testing &amp; quality", ["Jest", "Vitest", "Postman", "Chrome DevTools", "ESLint", "Prettier", "Structured logging", "Better Auth &amp; role-based access control"]),
+ ("SEO, analytics &amp; digital marketing", ["Google Search Console", "Technical SEO", "On-page SEO &amp; metadata", "Schema.org structured data (JSON-LD)", "XML sitemaps &amp; robots.txt", "IndexNow submission", "AI search optimisation (llms.txt)", "Open Graph &amp; social share cards", "Google Analytics 4", "Custom event tracking &amp; dataLayer", "Conversion tracking", "Conversion rate optimisation", "Checkout upsell &amp; cross-sell strategy", "Email marketing campaigns &amp; flows", "Digital marketing", "E-commerce marketing", "Site crawl &amp; link audits"]),
  ("Design &amp; collaboration", ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe XD", "Jira", "Notion", "Agile delivery"]),
  ("Computer science &amp; embedded", ["Data structures &amp; algorithms", "Operating systems &amp; concurrency", "Database normalisation", "Arduino &amp; microcontrollers", "C / Assembly for embedded", "Prolog &amp; Lisp (coursework)"]),
  ("Languages (programming)", ["TypeScript", "JavaScript", "Python", "PHP", "Dart", "SQL", "C", "C++", "C#", "Java", "Liquid"]),
@@ -729,6 +731,8 @@ FAQ = [
  ("What languages does he speak?", "Bengali (native), English (fluent, C1) and Spanish (conversational)."),
  ("Does he have a YouTube channel?", "Yes, he runs a YouTube channel that produces 2D animation."),
  ("How can I contact Mostofa Tanim Anik?", f"Message him on WhatsApp ({WA_SHOW}), or through LinkedIn (linkedin.com/in/mostofatanimanik), GitHub (github.com/aniktanims) or Fiverr (fiverr.com/aniktanims)."),
+ ("Does he do SEO and digital marketing?", "Yes. He handles technical and on-page SEO, Google Search Console, structured data, sitemaps and IndexNow, Google Analytics 4 with custom event tracking, conversion optimisation and email marketing flows."),
+ ("What is his phone or WhatsApp number?", f"His WhatsApp number is {WA_SHOW}. You can message him there directly: {WA}"),
  ("How many skills does he list?", "SKN_PLACEHOLDER"),
 ]
 # Asked of AI assistants only: these answers go into llms.txt, llms-full.txt and the ask box, never onto a page.

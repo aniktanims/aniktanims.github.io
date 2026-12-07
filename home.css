@@ -424,3 +424,16 @@ section.block{padding:2.6rem 0}
 @keyframes sknnudge{50%{translate:.3rem 0}}
 @media (max-width:560px){.skn b{font-size:2.4rem}.skn span{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){.skn::before,.skn i{animation:none}}
+
+/* phones: the orbit keeps clear of its own edges, with the key above the rings and the readout below */
+@media (max-width:920px){
+.orbit{height:min(128vw,40rem)}
+.core{width:18cqmin;height:18cqmin;margin:-9cqmin 0 0 -9cqmin}
+.r1{--rad:17cqmin}.r2{--rad:28.5cqmin}.r3{--rad:40cqmin}
+.ring li{--s:max(1.7rem,7.6cqmin)}
+.orbit-key{left:1rem;top:.9rem;right:1rem;display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.68rem}
+.orbit-read{left:1rem;right:1rem;bottom:.8rem;text-align:center}
+.play-head{gap:.4rem}
+.skn{width:100%;margin-top:.8rem}
+.skn i{margin-left:auto}
+}
