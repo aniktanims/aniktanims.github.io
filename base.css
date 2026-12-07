@@ -811,7 +811,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 .ask-hi img{width:4rem;height:4rem;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--green),0 .8rem 1.4rem -.6rem rgba(16,32,27,.5)}
 .ask-hi b{font:800 1.15rem var(--display);margin-top:.5rem}
 .ask-hi span{color:var(--muted);font-size:.9rem;max-width:19rem;line-height:1.45}
-.ask.talk .ask-hi{display:none}
+.ask.talk .ask-hi{padding-bottom:.9rem;margin-bottom:.3rem;border-bottom:1px dashed var(--line)}
 .ask-log p{max-width:84%;padding:.65rem .9rem;border-radius:1.1rem;font-size:.94rem;line-height:1.5;overflow-wrap:anywhere}
 .ask-log .me{border-bottom-right-radius:.35rem;box-shadow:0 .5rem 1rem -.6rem rgba(15,92,69,.8)}
 .ask-log .it{position:relative;margin-left:2.2rem;background:#fff;border:1px solid var(--line);border-bottom-left-radius:.35rem;box-shadow:0 .4rem .9rem -.7rem rgba(16,32,27,.4)}
@@ -822,9 +822,9 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 .ask-sug button::before{content:"";flex:none;width:.45rem;height:.45rem;border-radius:50%;background:var(--red)}
 .ask-sug button:last-child{grid-column:1/-1}
 .ask-sug button:hover{background:#fff;color:var(--ink);border-color:var(--green);translate:0 -2px}
-.ask.talk .ask-sug{display:flex;overflow-x:auto;padding-bottom:.6rem}
-.ask.talk .ask-sug button{flex:none;border-radius:999px;padding:.35rem .7rem;font-weight:500}
-.ask.talk .ask-sug button::before{display:none}
+.ask.talk .ask-sug{display:flex;overflow-x:auto;scrollbar-width:none;padding:.5rem 1rem .7rem;border-top:1px solid var(--line)}
+.ask.talk .ask-sug button{flex:none;white-space:nowrap}
+.ask.talk .ask-sug button:last-child{grid-column:auto}
 .ask form{position:relative;gap:0;padding:.2rem 1rem 0;border-top:0}
 .ask input{border:1.5px solid var(--line);border-radius:999px;padding:.8rem 3.4rem .8rem 1.1rem;background:#F6F8F5;transition:border-color .2s,background .2s,box-shadow .2s}
 .ask input:focus{outline:0;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(15,92,69,.12)}
