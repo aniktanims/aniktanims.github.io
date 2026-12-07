@@ -1,3 +1,14 @@
+<div class="boot" id="boot" role="dialog" aria-label="Intro">
+  <div class="boot-screen">
+    <button class="power" id="power" aria-label="Power on and enter the site">
+      <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M32 8v22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M19 16a20 20 0 1 0 26 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+    </button>
+    <p class="boot-hint" id="hint">Press to power on</p>
+    <pre class="boot-log" id="bootlog" aria-hidden="true"></pre>
+    <button class="skip" id="skip">Skip intro</button>
+  </div>
+</div>
+<div class="glow" id="glow" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./"><i></i>Mostofa Tanim Anik</a>
@@ -12,37 +23,35 @@
   </header>
 
   <section class="hero">
-    <div>
-      <div class="who">
-        <img src="https://github.com/aniktanims.png" alt="Mostofa Tanim Anik" width="56" height="56">
-        <p><strong>Mostofa Tanim Anik</strong>Senior software engineer, Bangladesh</p>
-      </div>
-      <h1>I build the parts of Shopify that themes and apps can't.</h1>
-      <p class="lede">Checkout Extensibility, Shopify Functions, custom apps and headless storefronts, plus the Next.js, API and AI systems around them. Shipping for the web since 2013.</p>
+    <div class="intro">
+      <p class="role">Senior Software Engineer, North South University CSE graduate</p>
+      <h1>Mostofa Tanim Anik</h1>
+      <p class="lede">I design and ship production software: full-stack SaaS platforms, APIs and integrations, AI features, and deep Shopify Plus engineering. Building for clients in the US, UK, Europe and the Middle East since 2013.</p>
+      <ul class="focus" aria-label="Engineering focus">
+        <li>Full-stack &amp; SaaS</li><li>System design &amp; APIs</li><li>AI integration</li><li>Shopify Plus</li>
+      </ul>
       <div class="actions">
         <a class="btn primary" href="#contact">Start a conversation</a>
         <a class="btn ghost" href="#work">See selected work</a>
       </div>
     </div>
 
-    <div class="receipt-wrap" aria-label="Career summary written as a checkout receipt">
+    <div class="portrait" aria-label="Portrait and career summary">
+      <img class="photo" src="https://github.com/aniktanims.png?size=800" alt="Mostofa Tanim Anik, senior software engineer" width="460" height="560" fetchpriority="high">
       <div class="receipt print" id="receipt">
         <h2>Order #2013</h2>
         <p class="sub">Customer: your next project</p>
         <hr>
-        <div class="row"><span>Years shipping for the web</span><span>13+</span></div>
+        <div class="row"><span>Years in software</span><span>13+</span></div>
+        <div class="row"><span>Full-stack engineering</span><span>incl.</span></div>
+        <div class="row"><span>System design &amp; APIs</span><span>incl.</span></div>
+        <div class="row"><span>AI: OpenAI, Claude, Gemini</span><span>incl.</span></div>
+        <div class="row"><span>Shopify Plus &amp; checkout</span><span>incl.</span></div>
         <div class="row"><span>Fiverr Pro rating</span><span>5.0 / 5</span></div>
-        <div class="row"><span>Upwork</span><span>Top Rated</span></div>
-        <div class="row"><span>Checkout Extensibility</span><span>incl.</span></div>
-        <div class="row"><span>Shopify Functions</span><span>incl.</span></div>
-        <div class="row"><span>Custom Shopify apps</span><span>incl.</span></div>
-        <div class="row"><span>Next.js, Node, TypeScript</span><span>incl.</span></div>
-        <div class="row"><span>OpenAI, Claude, Gemini</span><span>incl.</span></div>
         <hr>
         <div class="total"><span>Total</span><span>Senior engineer</span></div>
-        <p class="paid">Paid with B.Sc. CSE, North South University</p>
+        <p class="paid">Education: B.Sc. in Computer Science &amp; Engineering, North South University</p>
         <div class="barcode" aria-hidden="true"></div>
-        <p aria-hidden="true">MTA-2013-2026</p>
       </div>
       <div class="timer" aria-live="off">
         You've been reading for <b id="t">0:00</b>
@@ -53,22 +62,29 @@
 </div>
 
 <div class="wrap">
-  <div class="numbers" role="list">
+  <div data-reveal class="numbers" role="list">
     <div role="listitem"><b>2013</b><span>building for the web since</span></div>
-    <div role="listitem"><b>100+</b><span>projects on Fiverr, 5.0 rating</span></div>
+    <div role="listitem"><b data-count="100" data-suffix="+">100+</b><span>projects on Fiverr, 5.0 rating</span></div>
     <div role="listitem"><b>2019–24</b><span>CTO of DSPLACE Inc</span></div>
-    <div role="listitem"><b>4</b><span>countries of clients: US, UK, Norway, UAE</span></div>
+    <div role="listitem"><b data-count="4">4</b><span>countries of clients: US, UK, Norway, UAE</span></div>
   </div>
 </div>
 
+
+<div class="strip" aria-label="Where I have worked and studied">
+  <div class="strip-track">
+    <span>Microsoft Copilot team</span><span>Invisible Technologies</span><span>Fiverr Pro</span><span>Upwork Top Rated</span><span>DSPLACE Inc</span><span>North South University</span><span>Outlier AI</span><span>Babel Audio</span><span>Shopify Plus</span>
+    <span aria-hidden="true">Microsoft Copilot team</span><span aria-hidden="true">Invisible Technologies</span><span aria-hidden="true">Fiverr Pro</span><span aria-hidden="true">Upwork Top Rated</span><span aria-hidden="true">DSPLACE Inc</span><span aria-hidden="true">North South University</span><span aria-hidden="true">Outlier AI</span><span aria-hidden="true">Babel Audio</span><span aria-hidden="true">Shopify Plus</span>
+  </div>
+</div>
 <section class="block" id="work">
   <div class="wrap">
-    <div class="head">
+    <div data-reveal class="head">
       <h2>Selected work</h2>
       <p>Most of my production work lives in private client repositories, so client names are left out. Open-source projects link to GitHub.</p>
     </div>
     <div class="work">
-      <article class="case big">
+      <article data-reveal class="case big">
         <div>
           <p class="kind">Shopify Plus app</p>
           <h3>Checkout Studio</h3>
@@ -83,35 +99,35 @@
         </div>
       </article>
 
-      <article class="case dark">
+      <article data-reveal class="case dark">
         <p class="kind">Shopify theme + Hydrogen app</p>
         <h3>Gifting platform with an AI curator</h3>
         <p>Build-a-Box, handwritten cards and delivery scheduling for a Dubai gifting studio, with an engine app and a Gemini-powered gift curator on Shopify Oxygen.</p>
         <div class="stack"><span>Liquid</span><span>Hydrogen</span><span>Oxygen</span><span>Gemini API</span></div>
       </article>
 
-      <article class="case">
+      <article data-reveal class="case">
         <p class="kind">SaaS</p>
         <h3>College management system</h3>
         <p>One bilingual platform that runs a whole degree college: public site, office console, teacher portal and student portal on one database.</p>
         <div class="stack"><span>Next.js 16</span><span>PostgreSQL 17</span><span>Drizzle</span><span>Docker</span></div>
       </article>
 
-      <article class="case span2">
+      <article data-reveal class="case span2">
         <p class="kind">Android + Shopify</p>
         <h3>Headless self-service kiosk</h3>
         <p>Locked single-app kiosk for pop-up stores; checkout opens on the shopper's own phone by QR.</p>
         <div class="stack"><span>Storefront API</span><span>APK</span></div>
       </article>
 
-      <article class="case span2">
+      <article data-reveal class="case span2">
         <p class="kind">Shopify automation</p>
         <h3>Pickup SMS system</h3>
         <p>HMAC-verified webhooks text customers the moment an order is ready.</p>
         <div class="stack"><span>Webhooks</span><span>Twilio</span><span>Vercel</span></div>
       </article>
 
-      <article class="case span2">
+      <article data-reveal class="case span2">
         <p class="kind">Computer vision, open source</p>
         <h3>Real-time weapon detection</h3>
         <p>YOLOv7 on live webcam video, my NSU senior design project.</p>
@@ -135,34 +151,34 @@
 
 <section class="block" id="expertise">
   <div class="wrap">
-    <div class="head">
+    <div data-reveal class="head">
       <h2>What I work on</h2>
       <p>Senior-level work across the commerce stack, from checkout logic to the servers, data and AI behind it.</p>
     </div>
     <div class="areas">
-      <div class="area"><h3>Shopify &amp; Shopify Plus</h3><p>Checkout Extensibility, Functions, Scripts-to-Functions migration, B2B, public and private apps, Admin and Storefront APIs, Hydrogen, metaobjects.</p></div>
-      <div class="area"><h3>Full-stack &amp; SaaS</h3><p>Next.js, React, TypeScript, Node.js, PostgreSQL, Prisma and Drizzle, Stripe billing, auth and roles, Docker, AWS and Vercel.</p></div>
-      <div class="area"><h3>APIs &amp; integrations</h3><p>REST, GraphQL and SOAP, OAuth and JWT, webhooks, payment gateways, shipping, CRM and ERP sync, workflow automation.</p></div>
-      <div class="area"><h3>AI &amp; machine learning</h3><p>OpenAI, Claude and Gemini features in production, AI chatbots and curators, YOLOv7 computer vision, AI training and evaluation.</p></div>
-      <div class="area"><h3>WordPress &amp; WooCommerce</h3><p>Custom themes and plugins, WooCommerce REST API, migrations, performance and security.</p></div>
-      <div class="area"><h3>Mobile, devices &amp; tooling</h3><p>Flutter apps, Android kiosk APKs, Chrome extensions, Python automation and FastAPI tools.</p></div>
+      <div data-reveal class="area"><h3>Shopify &amp; Shopify Plus</h3><p>Checkout Extensibility, Functions, Scripts-to-Functions migration, B2B, public and private apps, Admin and Storefront APIs, Hydrogen, metaobjects.</p></div>
+      <div data-reveal class="area"><h3>Full-stack &amp; SaaS</h3><p>Next.js, React, TypeScript, Node.js, PostgreSQL, Prisma and Drizzle, Stripe billing, auth and roles, Docker, AWS and Vercel.</p></div>
+      <div data-reveal class="area"><h3>APIs &amp; integrations</h3><p>REST, GraphQL and SOAP, OAuth and JWT, webhooks, payment gateways, shipping, CRM and ERP sync, workflow automation.</p></div>
+      <div data-reveal class="area"><h3>AI &amp; machine learning</h3><p>OpenAI, Claude and Gemini features in production, AI chatbots and curators, YOLOv7 computer vision, AI training and evaluation.</p></div>
+      <div data-reveal class="area"><h3>WordPress &amp; WooCommerce</h3><p>Custom themes and plugins, WooCommerce REST API, migrations, performance and security.</p></div>
+      <div data-reveal class="area"><h3>Mobile, devices &amp; tooling</h3><p>Flutter apps, Android kiosk APKs, Chrome extensions, Python automation and FastAPI tools.</p></div>
     </div>
   </div>
 </section>
 
 <section class="block" id="career">
   <div class="wrap">
-    <div class="head">
+    <div data-reveal class="head">
       <h2>Career</h2>
       <p>From freelance web work in 2013 to leading engineering and building AI systems today.</p>
     </div>
     <ol class="tl">
-      <li><time>Oct 2025 – now</time><div><h3>Master Software Engineering Specialist (AI)</h3><span class="org">Invisible Technologies</span></div></li>
-      <li><time>2024 – 2025</time><div><h3>Junior SWE Intern, Microsoft Copilot team</h3><span class="org">Microsoft (MSFT264)</span><p>Also AI content evaluation at Outlier AI and speech data validation at Babel Audio.</p></div></li>
-      <li><time>Dec 2019 – Sep 2024</time><div><h3>Chief Technology Officer</h3><span class="org">DSPLACE Inc</span><p>Led storefront engineering, performance, catalogue automation and the private Dsplace Engine+ marketing app.</p></div></li>
-      <li><time>2019 – 2023</time><div><h3>B.Sc. in Computer Science and Engineering</h3><span class="org">North South University, Dhaka</span></div></li>
-      <li><time>Jan 2017 – now</time><div><h3>Fiverr Pro (Vetted) developer</h3><span class="org">Fiverr</span><p>Level 2 Pro seller, 5.0 rating, 100+ projects in Shopify Plus, full-stack and API work.</p></div></li>
-      <li><time>Jul 2013 – Aug 2024</time><div><h3>Top Rated full-stack developer</h3><span class="org">Upwork</span><p>Eleven years of client work in web development and e-commerce.</p></div></li>
+      <li data-reveal><time>Oct 2025 – now</time><div><h3>Master Software Engineering Specialist (AI)</h3><span class="org">Invisible Technologies</span></div></li>
+      <li data-reveal><time>2024 – 2025</time><div><h3>Junior SWE Intern, Microsoft Copilot team</h3><span class="org">Microsoft (MSFT264)</span><p>Also AI content evaluation at Outlier AI and speech data validation at Babel Audio.</p></div></li>
+      <li data-reveal><time>Dec 2019 – Sep 2024</time><div><h3>Chief Technology Officer</h3><span class="org">DSPLACE Inc</span><p>Led storefront engineering, performance, catalogue automation and the private Dsplace Engine+ marketing app.</p></div></li>
+      <li data-reveal><time>2019 – 2023</time><div><h3>B.Sc. in Computer Science and Engineering</h3><span class="org">North South University, Dhaka</span></div></li>
+      <li data-reveal><time>Jan 2017 – now</time><div><h3>Fiverr Pro (Vetted) developer</h3><span class="org">Fiverr</span><p>Level 2 Pro seller, 5.0 rating, 100+ projects in Shopify Plus, full-stack and API work.</p></div></li>
+      <li data-reveal><time>Jul 2013 – Aug 2024</time><div><h3>Top Rated full-stack developer</h3><span class="org">Upwork</span><p>Eleven years of client work in web development and e-commerce.</p></div></li>
     </ol>
   </div>
 </section>
@@ -170,7 +186,7 @@
 <section class="block">
   <div class="wrap">
     <div class="personal">
-      <div class="card">
+      <div data-reveal class="card">
         <h3>Quick facts</h3>
         <dl>
           <dt>Full name</dt><dd>Mostofa Tanim Anik</dd>
@@ -180,7 +196,7 @@
           <dt>Off the keyboard</dt><dd>2D animation on YouTube, a Toyota Corolla Cross Hybrid and a Suzuki Gixxer SF 155</dd>
         </dl>
       </div>
-      <div class="card bn" lang="bn">
+      <div data-reveal class="card bn" lang="bn">
         <h3>বাংলায় পরিচিতি</h3>
         <p>মোস্তফা তানিম অনিক একজন বাংলাদেশি সিনিয়র সফটওয়্যার ইঞ্জিনিয়ার ও Shopify Plus ইঞ্জিনিয়ার। ২০১৩ সাল থেকে তিনি আন্তর্জাতিক ক্লায়েন্টদের জন্য কাজ করছেন। নর্থ সাউথ ইউনিভার্সিটি থেকে কম্পিউটার সায়েন্সে স্নাতক, DSPLACE Inc-এর সাবেক CTO এবং বর্তমানে Invisible Technologies-এ এআই সফটওয়্যার ইঞ্জিনিয়ার।</p>
       </div>
@@ -189,7 +205,7 @@
 </section>
 
 <div class="wrap" id="contact">
-  <section class="contact">
+  <section data-reveal class="contact">
     <div>
       <h2>Have a hard problem in your store or product?</h2>
       <p>Send me the link and what's broken or missing.</p>
@@ -208,9 +224,80 @@
 
 <script>
 (function(){
-  var lines=document.querySelectorAll('#receipt > *');
-  lines.forEach(function(el,i){el.style.animationDelay=(0.15+i*0.11)+'s';});
-  var t=document.getElementById('t'), b=document.getElementById('tb'), s=0;
-  setInterval(function(){s++;t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');b.style.width=Math.min(100,s/1.2)+'%';},1000);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var boot = document.getElementById('boot');
+  var seen = false; try { seen = sessionStorage.getItem('mta-booted') === '1'; } catch(e) {}
+  var started = false;
+
+  function reveal(){
+    root.classList.add('on');
+    try { sessionStorage.setItem('mta-booted','1'); } catch(e) {}
+    var lines=document.querySelectorAll('#receipt > *');
+    lines.forEach(function(el,i){ el.style.animationDelay=(0.9+i*0.12)+'s'; });
+    document.getElementById('receipt').classList.add('go');
+    startTimer(); observe(); countUp(); splitName();
+  }
+  function finish(){ boot.classList.add('gone'); setTimeout(function(){ boot.remove(); }, 900); reveal(); }
+
+  function startBoot(){
+    if (started) return; started = true;
+    boot.classList.add('booting');
+    var log = document.getElementById('bootlog');
+    var lines = ['> power on','> loading career ............ 2013 → 2026','> mounting full-stack engine . ok','> linking APIs & systems ..... ok','> starting AI modules ........ ok','> attaching Shopify Plus ..... ok','> compiling: senior engineer  ✓'];
+    var li = 0, ci = 0;
+    (function type(){
+      if (li >= lines.length) { setTimeout(finish, 350); return; }
+      var line = lines[li];
+      log.textContent += line.charAt(ci); ci++;
+      if (ci >= line.length) { log.textContent += '\n'; li++; ci = 0; setTimeout(type, 90); }
+      else setTimeout(type, 11);
+    })();
+  }
+
+  if (reduce || seen || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) { boot.remove(); root.classList.add('on','instant'); reveal(); }
+  else {
+    document.getElementById('power').addEventListener('click', startBoot);
+    document.getElementById('skip').addEventListener('click', function(){ started = true; finish(); });
+    setTimeout(startBoot, 2600);
+  }
+
+  function splitName(){
+    var h = document.querySelector('.hero h1'); if (!h || h.dataset.split) return; h.dataset.split = 1;
+    var txt = h.textContent; h.setAttribute('aria-label', txt); h.textContent = ''; var n = 0;
+    txt.split(' ').forEach(function(word, wi){
+      var w = document.createElement('span'); w.className = 'word'; w.setAttribute('aria-hidden','true');
+      word.split('').forEach(function(ch){ var s=document.createElement('span'); s.className='ch'; s.textContent=ch; s.style.animationDelay=(0.25+n*0.045)+'s'; n++; w.appendChild(s); });
+      h.appendChild(w); if (wi < txt.split(' ').length-1) h.appendChild(document.createTextNode(' '));
+    });
+  }
+  function observe(){
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); }, {threshold:.15});
+    els.forEach(function(e,i){ e.style.transitionDelay = ((i%3)*0.08)+'s'; io.observe(e); });
+  }
+  function countUp(){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null;
+      function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/1400); el.textContent = Math.round(end*(1-Math.pow(1-p,3))) + suf; if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  function startTimer(){
+    var t=document.getElementById('t'), b=document.getElementById('tb'), s=0;
+    setInterval(function(){ s++; t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); b.style.width=Math.min(100,s/1.2)+'%'; },1000);
+  }
+  // pointer glow + card tilt (desktop only)
+  if (!reduce && window.matchMedia('(pointer:fine)').matches){
+    var g=document.getElementById('glow');
+    window.addEventListener('pointermove', function(e){ g.style.transform='translate('+(e.clientX-200)+'px,'+(e.clientY-200)+'px)'; });
+    document.querySelectorAll('.case').forEach(function(c){
+      c.addEventListener('pointermove', function(e){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; c.style.transform='perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-3px)'; });
+      c.addEventListener('pointerleave', function(){ c.style.transform=''; });
+    });
+    var photo=document.querySelector('.photo');
+    window.addEventListener('scroll', function(){ var y=window.scrollY; if(y<900){ photo.style.transform='translateY('+(y*0.08)+'px)'; } }, {passive:true});
+  }
 })();
 </script>
