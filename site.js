@@ -635,10 +635,11 @@
   (function () {
     if (d.body.getAttribute('data-page') === '404') return;
     var btn = d.createElement('button'); btn.type = 'button'; btn.className = 'askb'; btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<i></i><span>Ask about me</span>';
+    var spark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2l1.9 5.6a3 3 0 0 0 1.9 1.9L19.4 11.4l-5.6 1.9a3 3 0 0 0-1.9 1.9L10 20.8l-1.9-5.6a3 3 0 0 0-1.9-1.9L.6 11.4l5.6-1.9a3 3 0 0 0 1.9-1.9z"/><path class="s2" d="M19 1l.8 2.2L22 4l-2.2.8L19 7l-.8-2.2L16 4l2.2-.8zM20 16l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>';
+    btn.innerHTML = spark + '<span>Ask AI about me</span>';
     var box = d.createElement('section'); box.className = 'ask'; box.hidden = true; box.setAttribute('aria-label', 'Ask a question about Mostofa Tanim Anik');
-    box.innerHTML = '<header><img src="https://github.com/aniktanims.png?size=96" alt=""><div><b>Ask about Anik</b><small>' + (w.MTA_ASK ? 'Answered by AI from this site' : 'Instant answers from this site') + '</small></div><button type="button" aria-label="Close">&times;</button></header>' +
-      '<div class="ask-log" aria-live="polite"><p class="it">Hi! Ask me anything about his work, skills, projects or experience.</p></div>' +
+    box.innerHTML = '<header><span class="ask-av"><img src="https://github.com/aniktanims.png?size=96" alt="">' + spark + '</span><div><b>Anik&rsquo;s AI assistant</b><small>' + (w.MTA_ASK ? 'AI answers, grounded in this site' : 'Instant answers from this site') + '</small></div><button type="button" aria-label="Close">&times;</button></header>' +
+      '<div class="ask-log" aria-live="polite"><p class="it">Hi, I am an AI assistant trained on this portfolio. Ask me anything about his work, skills, projects or experience.</p></div>' +
       '<div class="ask-sug"><button type="button">Does he work with AI?</button><button type="button">Shopify Plus experience?</button><button type="button">What do clients say?</button><button type="button">Biggest projects?</button><button type="button">How do I hire him?</button></div>' +
       '<form><input type="text" maxlength="300" placeholder="Type a question" aria-label="Your question"><button type="submit">Ask</button></form>';
     d.body.appendChild(btn); d.body.appendChild(box);

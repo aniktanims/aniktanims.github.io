@@ -61,7 +61,7 @@ CONTACT = '''<div class="wrap" id="contact">
 </div>'''
 
 # Ask box: leave empty to answer from ask.json in the browser; set to the deployed _api URL to answer with Gemini.
-ASK_URL = ""
+ASK_URL = "https://mta-ask.vercel.app/api/ask"
 
 # ---------------- logos ----------------
 # Technology and platform marks live in /images/tech (Devicon and Simple Icons). A name with no mark gets no icon.
@@ -180,7 +180,7 @@ def shell(fname, body):
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="top" id="top">
   <a class="brand" href="./">{MARK}{NAME}</a>
-  <nav class="nav" id="nav" aria-label="Site">{nav}</nav>
+  <nav class="nav" id="nav" aria-label="Site">{nav}<a class="rsw" href="{"./" if fname == "recruiter.html" else "recruiter.html"}" role="switch" aria-checked="{"true" if fname == "recruiter.html" else "false"}" title="One-glance summary for recruiters">Recruiter<i></i></a></nav>
   <a class="btn small" href="#contact">Contact</a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </header>
@@ -804,7 +804,7 @@ PEEK = '<div class="peek" id="peekrail" data-reveal tabindex="0" role="group" ar
 ]) + '</div>'
 page("index.html", f"{NAME} — Senior Software Engineer & Shopify Plus Engineer",
      "Mostofa Tanim Anik is a Bangladeshi senior software engineer and Shopify Plus engineer building on the web since 2013: Checkout Extensibility, Shopify Functions, custom apps, Next.js SaaS, API integrations and AI systems.",
-     home_html(open(os.path.join(HERE, "home_body.html"), encoding="utf-8").read()).replace("{{peek}}", PEEK).replace("{{more}}", MORE_HTML).replace("{{nproj}}", str(len(ALLP))).replace("{{recs}}", recs_html), home=True)
+     home_html(open(os.path.join(HERE, "home_body.html"), encoding="utf-8").read()).replace("{{peek}}", PEEK).replace("{{orgs}}", "".join(f'<span title="{n}">{org(n)}<em>{n}</em></span>' for n in ["Microsoft", "Invisible Technologies", "Fiverr", "Upwork", "DSPLACE Inc", "North South University"])).replace("{{more}}", MORE_HTML).replace("{{nproj}}", str(len(ALLP))).replace("{{recs}}", recs_html), home=True)
 FULL.insert(0, FULL.pop())
 
 # ---------------- RESUME ----------------
@@ -871,6 +871,32 @@ for _b in (r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Progra
             print("resume pdf ok")
         except Exception as e: print("resume pdf skipped:", e)
         break
+
+# ---------------- RECRUITER MODE (one glance) ----------------
+EZ_SK = ["Shopify Plus", "Checkout UI Extensions", "Shopify Functions", "Next.js", "React", "TypeScript", "Node.js", "Python", "FastAPI", "PostgreSQL", "GraphQL", "Claude API", "OpenAI API", "AI agents", "Model Context Protocol (MCP)", "Docker", "AWS", "WordPress"]
+EZ_PR = ["Checkout Studio", "College management system", "Gifting studio platform with AI curator", "Dealer catalogue SaaS and data collector", "Headless Shopify self-service kiosk", "Real-time weapon detection"]
+def ezc(cls, title, inner): return f'<section class="ezc {cls}" data-reveal><h2>{title}</h2>{inner}</section>'
+ez_body = f"""<div class="wrap ez"><div class="ezcol">
+<section class="ezc me" data-reveal>
+  <img src="{IMG}?size=400" alt="{NAME}" width="140" height="140">
+  <h1>{NAME}</h1>
+  <p class="ez-role">Senior Software Engineer · Shopify Plus · AI engineering</p>
+  <p class="ez-yrs"><b>14</b> years of experience</p>
+  <p class="ez-loc">Bangladesh · works US and UK hours · remote</p>
+  <div class="ez-btns"><a class="btn primary" href="/{RESUME_PDF}" download>{ico("ui-file", 20)}Download r&eacute;sum&eacute;</a>
+  <a class="btn ghost" href="https://www.linkedin.com/in/mostofatanimanik" rel="me">{ico("si-linkedin", 20)}LinkedIn</a><a class="btn ghost" href="https://github.com/aniktanims" rel="me">{ico("github", 20)}GitHub</a><a class="btn ghost" href="https://www.fiverr.com/aniktanims" rel="me">{ico("si-fiverr", 20)}Fiverr</a></div>
+</section>
+{ezc("lang", "Languages", f'<p>{ico("ui-bd", 20)}Bengali, native</p><p>{ico("ui-en", 20)}English, fluent (C1)</p><p>{ico("ui-es", 20)}Spanish, conversational</p>')}
+{ezc("rec", "Recommended by", "".join(f'<blockquote>&ldquo;{qs[0].split(". ")[0].rstrip(".")}.&rdquo;<footer>{who}</footer></blockquote>' for _, who, _, qs in RECS))}
+</div><div class="ezcol">
+<section class="ezc nums" data-reveal><div><b>14</b><span>years in software</span></div><div><b>1,000+</b><span>projects on Upwork</span></div><div><b>5.0</b><span>Fiverr Pro rating</span></div><div><b>5 yrs</b><span>as a CTO</span></div></section>
+{ezc("exp", "Experience", '<ul>' + "".join(f'<li>{org(o)}<span><b>{t}</b><small>{o} · {d}</small></span></li>' for t, o, d, _ in EXP) + '</ul>')}
+{ezc("edu", "Education &amp; certificates", f'<ul><li>{org("North South")}<span><b>B.Sc. in Computer Science &amp; Engineering</b><small>North South University · 2019 – 2023 · 80%</small></span></li><li>{lgi("ui-cert")}<span><b>EF SET English, C1 Advanced</b><small>September 2025</small></span></li><li>{lgi("si-duolingo")}<span><b>Duolingo English Test, 130</b><small>January 2026</small></span></li><li>{lgi("si-linkedin")}<span><b>AI Foundations: Machine Learning</b><small>LinkedIn Learning · September 2025</small></span></li></ul>')}
+</div><div class="ezcol">
+{ezc("sk", "Core skills", '<div class="tags sm">' + "".join(chip(x) for x in EZ_SK) + f'</div><p class="ez-more"><a href="skills.html">All {SK_N} skills</a></p>')}
+{ezc("pr", "Selected projects", '<ul>' + "".join(f'<li><b>{t}</b><small>{_pm[t]["kind"]} · {_pm[t]["stack"]}</small></li>' for t in EZ_PR) + f'</ul><p class="ez-more"><a href="projects.html">All {len(ALLP)} projects</a></p>')}
+</div></div>"""
+page("recruiter.html", f"Recruiter mode — {NAME} at a glance", "One-screen summary of Mostofa Tanim Anik for recruiters: experience, core skills, projects, education and résumé download.", ez_body, noindex=True)
 
 # ---------------- ASK BOX DATA ----------------
 _ask = [{"q": q, "a": plain(a_)} for q, a_ in FAQ]

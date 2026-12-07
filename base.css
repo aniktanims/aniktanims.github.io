@@ -623,3 +623,56 @@ body::after{width:34vw;height:34vw;right:-10vw;top:46vh;background:rgba(216,64,4
 .ask form button{border:0;border-radius:999px;background:var(--green);color:#fff;font-weight:600;padding:0 1rem;cursor:pointer}
 @media (max-width:480px){.askb span{display:none}.askb{padding:.7rem}}
 @media print{.askb,.ask{display:none}}
+.ask-log .it{white-space:pre-line}
+
+/* phones: tighter gutters and gaps so cards use the screen */
+@media (max-width:560px){
+.wrap{padding:0 1rem}
+.top{width:calc(100% - 1.25rem);margin-top:.5rem;top:.5rem}
+.contact{padding:2rem 1.25rem;border-radius:1.4rem;gap:1.4rem;margin:2.5rem 0 2rem}
+.contact h2{font-size:1.7rem}
+.foot{padding-bottom:5rem}
+.rec{padding:1.25rem;border-radius:1.25rem}
+.rec p:first-of-type{font-size:1.12rem}
+.tl{padding-left:1.6rem}
+.tl li{grid-template-columns:1fr;gap:.3rem;padding:1.1rem 0}
+.tl li::before{left:-1.5rem;top:1.5rem}
+.ask{left:.6rem;bottom:4.2rem;width:calc(100vw - 1.2rem)}
+.askb{left:.6rem;bottom:.6rem}
+.hud{right:.6rem;bottom:.6rem}
+}
+
+/* ask box reads as AI: sparkle mark, moving gradient edge */
+.askb{background:var(--ink);padding:.7rem 1.1rem .7rem .9rem;isolation:isolate}
+.askb::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-2;background:conic-gradient(from var(--ga,0deg),#7CC4FF,#B78CFF,#F0B429,#7BD88F,#7CC4FF);animation:askspin 4s linear infinite}
+.askb::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:var(--ink);transition:background .2s}
+.askb:hover{background:var(--ink)}.askb:hover::after{background:#17302A}
+@property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes askspin{to{--ga:360deg}}
+.askb svg,.ask-av svg{width:1.35rem;height:1.35rem;fill:#F0B429;animation:asktw 2.2s ease-in-out infinite}
+.askb .s2,.ask-av .s2{fill:#7CC4FF}
+@keyframes asktw{50%{scale:.82;rotate:12deg}}
+.ask{border:0;box-shadow:0 0 0 1.5px rgba(124,196,255,.55),0 2rem 4rem -1.5rem rgba(16,32,27,.6)}
+.ask header{background:linear-gradient(120deg,#10201B 40%,#1E2A4A 75%,#3A2A5C)}
+.ask-av{position:relative;flex:none}
+.ask-av svg{position:absolute;right:-.45rem;bottom:-.3rem;width:1.1rem;height:1.1rem;filter:drop-shadow(0 0 2px #10201B)}
+.ask-log .it{border:1.5px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(120deg,rgba(124,196,255,.7),rgba(183,140,255,.7)) border-box}
+.ask form button{background:linear-gradient(120deg,#0F5C45,#2B4C9A)}
+@media (max-width:480px){.askb{padding:.75rem}}
+@media (prefers-reduced-motion:reduce){.askb::before,.askb svg,.ask-av svg{animation:none}}
+
+/* easy mode switch in the header */
+.nav a.easy{margin-left:.35rem;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:.4rem}
+.nav a.easy::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--red);animation:askdot 1.4s ease-in-out infinite}
+.nav a.easy:hover{background:var(--ink);color:#fff}
+.nav a.easy[aria-current]{background:var(--red);color:#fff;box-shadow:none}
+
+/* recruiter mode: a small switch */
+.nav a.rsw{display:inline-flex;align-items:center;gap:.45rem;margin-left:.3rem;padding:.35rem .5rem;font-size:.82rem;font-weight:600;color:var(--muted);background:none}
+.nav a.rsw:hover{color:var(--ink);background:none}
+.rsw i{position:relative;width:1.9rem;height:1.1rem;border-radius:999px;background:#C9D3CD;transition:background .25s}
+.rsw i::after{content:"";position:absolute;left:.15rem;top:.15rem;width:.8rem;height:.8rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:translate .25s var(--ease)}
+.rsw:hover i::after{translate:.2rem 0}
+.rsw[aria-checked=true]{color:var(--ink)}
+.rsw[aria-checked=true] i{background:var(--red)}
+.rsw[aria-checked=true] i::after{translate:.8rem 0}
