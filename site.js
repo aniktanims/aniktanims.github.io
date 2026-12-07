@@ -198,7 +198,7 @@
     ['a-skill', 'Skill searched', 'Search for a skill', 'skills.html'],
     ['a-filter', 'Projects filtered', 'Filter the projects', 'projects.html'],
     ['a-ask', 'Question asked', 'Ask the FAQ something', 'faq.html'],
-    ['a-play', 'Orbit spun', 'Give the skill orbit a spin', './#expertise'],
+    ['a-play', 'Orbit spun', 'Give the skill orbit a spin', './#orbits'],
     ['a-bugs', '10 bugs squashed', 'Squash 10 bugs', '']
   ];
   var KEY = 'mta-order', got = [];
