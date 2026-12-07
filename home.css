@@ -299,3 +299,17 @@ section.block{padding:5.5rem 0;border-top:1.5px solid var(--line)}
 .edu>span:last-child{color:var(--muted);font-weight:500}
 @media (max-width:480px){.yrs b{font-size:4.2rem}.hero .role{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.yrs b,.yrs-bar i,.caret{animation:none}}
+
+/* proof row under the hero buttons: years + degree */
+.proof{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.6rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1.5px solid var(--line)}
+.proof .yrs{margin:0}
+.proof .yrs b{font-size:4rem}
+.proof .edu{margin:0;padding-left:1.6rem;border-left:1.5px solid var(--line);flex-direction:column;align-items:flex-start;gap:.15rem}
+.on .intro .proof{animation:rise .7s .55s var(--ease) backwards}
+@media (max-width:560px){.proof .edu{padding-left:0;border-left:0}}
+.proof{flex-wrap:nowrap;gap:1.4rem}
+.proof .yrs{flex:none}
+.proof .yrs b{font-size:3.6rem}
+.proof .yrs strong{font-size:1.15rem}
+.proof .edu{min-width:0;padding-left:1.4rem;font-size:.95rem;line-height:1.3}
+@media (max-width:560px){.proof{flex-wrap:wrap}}
