@@ -377,3 +377,32 @@ section.block{padding:2.6rem 0}
 .on .intro .with{animation:rise .7s .6s var(--ease) backwards}
 @media (max-width:560px){.intro .role{font-size:.85rem;margin-bottom:.8rem}.trio{margin-top:1.1rem}.trio div{padding:0 .8rem}.trio dt{font-size:1.7rem}.trio dd{font-size:.68rem}.intro .actions{margin-top:1.2rem}.with{margin-top:1.2rem;gap:.5rem}.with .lg{width:2.2rem;height:2.2rem}}
 @media (prefers-reduced-motion:reduce){.role .live{animation:none}}
+
+/* phones: name first, then the photo, then the pitch */
+@media (max-width:920px){
+.hero{display:flex;flex-direction:column;gap:0}
+.intro{display:contents}
+.intro .role{order:1;align-self:flex-start}
+.intro h1{order:2}
+.portrait{order:3;margin:1.4rem auto 0;max-width:22rem;padding-bottom:7rem}
+.intro .lede{order:4}
+.trio{order:5}
+.intro .actions{order:6}
+.with{order:7}
+}
+@media (max-width:560px){
+.portrait{max-width:100%;padding-bottom:6.5rem}
+.photo{aspect-ratio:1/1;border-radius:1.25rem}
+.timer{display:none}
+.receipt{width:min(17rem,78%)}
+.numbers{display:none}
+.strip{margin-top:.6rem}
+.hero{padding-bottom:1.6rem}
+.case p{font-size:.95rem}
+.area{padding:1rem 0}
+}
+@media (max-width:560px){
+.receipt{display:none}
+.portrait{padding-bottom:0;margin-bottom:1.4rem}
+.photo{aspect-ratio:5/4;object-position:50% 20%}
+}

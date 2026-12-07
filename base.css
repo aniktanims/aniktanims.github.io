@@ -676,3 +676,23 @@ body::after{width:34vw;height:34vw;right:-10vw;top:46vh;background:rgba(216,64,4
 .rsw[aria-checked=true]{color:var(--ink)}
 .rsw[aria-checked=true] i{background:var(--red)}
 .rsw[aria-checked=true] i::after{translate:.8rem 0}
+@media (max-width:920px){
+.nav a.rsw{margin:1.2rem 0 0;padding:.5rem 0;font:700 1.15rem var(--display);color:#fff;gap:.8rem}
+.nav a.rsw::after{content:"mode";order:1;margin-left:-.5rem}
+.nav a.rsw i{order:2;width:2.8rem;height:1.6rem;background:#3A4B45}
+.nav a.rsw i::after{width:1.2rem;height:1.2rem;left:.2rem;top:.2rem}
+.nav a.rsw[aria-checked=true] i::after{translate:1.2rem 0}
+}
+
+/* phones: the two floating buttons are small, labelled, and get out of the way while reading */
+.hud,.askb{transition:translate .35s var(--ease),scale .3s var(--ease),opacity .3s,background .2s}
+@media (max-width:920px){
+.hud{padding:.3rem .7rem .3rem .3rem;gap:.4rem;font-size:.78rem}
+.hud svg{width:1.5rem;height:1.5rem}
+.hud b{font-size:.72rem}
+.askb{padding:.45rem .8rem .45rem .6rem;font-size:.78rem;gap:.4rem}
+.askb span{display:inline}
+.askb svg{width:1.05rem;height:1.05rem}
+.reading .hud:not([aria-expanded=true]),.reading .askb[aria-expanded=false]{translate:0 5rem;opacity:0;pointer-events:none}
+}
+@media (max-width:920px){.hud span{display:inline !important}}
