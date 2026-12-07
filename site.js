@@ -686,6 +686,29 @@
   })();
 })();
 
+/* ---------- for whoever opens developer tools: the résumé, as console tables ---------- */
+(function () {
+  'use strict';
+  if (/bot|crawl|spider|lighthouse/i.test(navigator.userAgent) || !window.console || !console.table) return;
+  var big = 'font:800 28px/1.2 system-ui;color:#0F5C45', tag = 'background:#10201B;color:#F0B429;padding:3px 10px;border-radius:99px;font:700 12px system-ui', h = 'font:700 14px system-ui;color:#D8402B;padding-top:8px', dim = 'color:#6b7a75;font:12px system-ui';
+  fetch('/cv.json').then(function (r) { return r.json(); }).then(function (cv) {
+    console.log('%cMostofa Tanim Anik', big);
+    console.log('%cSenior Software Engineer%c  %c14 yrs%c  %c' + cv.n[0] + ' skills%c  %c' + cv.n[2] + ' projects%c  %c5.0 Fiverr Pro', tag, '', tag, '', tag, '', tag, '', tag);
+    console.log('%cYou opened the console, so you are my kind of person. Here is the résumé without the animations.', dim);
+    console.log('%c— Experience', h); console.table(cv.experience);
+    console.log('%c— Skills: ' + cv.n[0] + ' in ' + cv.n[1] + ' areas', h); console.table(cv.skills);
+    console.log('%c— Selected projects', h); console.table(cv.projects);
+    console.log('%c— Say hello', h); console.table(cv.contact);
+    console.log('%cTry it:%c  mta.hire()   mta.resume()   mta.ask("does he know Shopify Functions?")', 'font:700 12px system-ui;color:#0F5C45', 'font:12px monospace');
+    window.mta = {
+      hire: function () { window.open(cv.contact[0].Link, '_blank'); return 'Opening WhatsApp. Good choice.'; },
+      resume: function () { window.open(cv.contact[4].Link, '_blank'); return 'One PDF, coming up.'; },
+      ask: function (q) { return fetch(window.MTA_ASK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: String(q) }) }).then(function (r) { return r.json(); }).then(function (x) { console.log('%cAI%c ' + (x.a || 'No answer this time.'), tag, 'font:13px system-ui'); }); }
+    };
+    if (window.mtaTrack) { var seenDev = false; window.addEventListener('resize', function () { if (!seenDev && window.outerWidth - window.innerWidth > 200) { seenDev = true; window.mtaTrack('devtools_open', {}); } }); }
+  }).catch(function () {});
+})();
+
 /* ---------- "Are you a recruiter?": asked once, under the header. Yes opens the one-glance page, No closes it, silence lets it fade. ---------- */
 (function () {
   'use strict';
@@ -693,12 +716,12 @@
   if (page === 'recruiter' || page === '404' || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
   try { if (localStorage.getItem(K)) return; } catch (e) { return; }
   var el = d.createElement('div'); el.className = 'rq'; el.setAttribute('role', 'status');
-  el.innerHTML = '<span>Are you a recruiter?</span><small>one-glance summary</small><button type="button">Yes</button><button type="button">No</button>';
+  el.innerHTML = '<i aria-hidden="true"></i><span>Are you a recruiter?</span><small>see everything in one glance</small><button type="button">Yes</button><button type="button">No</button>';
   var tm, T = function (n, p) { if (window.mtaTrack) window.mtaTrack(n, p); };
   function close(why) { clearTimeout(tm); el.classList.remove('in'); setTimeout(function () { el.remove(); }, 600); if (why !== 'timeout') try { localStorage.setItem(K, why); } catch (e) {} T('recruiter_prompt', { answer: why }); }
   setTimeout(function () {
     d.body.appendChild(el); void el.offsetWidth; el.classList.add('in'); T('recruiter_prompt', { answer: 'shown' });
-    tm = setTimeout(function () { close('timeout'); }, 10000);
+    tm = setTimeout(function () { close('timeout'); }, 25000);
   }, d.documentElement.classList.contains('intro') ? 5200 : 1800);
   var b = el.querySelectorAll('button');
   b[0].addEventListener('click', function () { close('yes'); setTimeout(function () { location.href = '/recruiter.html'; }, 150); });
@@ -713,7 +736,11 @@
   var w = window, d = document, page = (d.body && d.body.getAttribute('data-page')) || '', t0 = Date.now(), seen = {};
   w.dataLayer = w.dataLayer || [];
   function track(name, p) {
-    p = p || {}; p.page = page;
+    p = p || {}; p.page_name = page;
+    /* two fields every event carries, so reports read plainly: which family it belongs to and the one thing it was about */
+    p.event_group = /^contact|resume|repo_|outbound/.test(name) ? 'Contact and downloads' : /^ask_/.test(name) ? 'AI assistant' : /^recruiter/.test(name) ? 'Recruiter mode' : /^game|explore|bug_|orbit|peek|receipt|demo/.test(name) ? 'Play and explore' : /^project|section|recommendation|faq|skills/.test(name) ? 'Content viewed' : /search|filter/.test(name) ? 'Search and filter' : /scroll|engaged|page_|text_copy/.test(name) ? 'Reading' : /vitals|error|not_found/.test(name) ? 'Site health' : 'Navigation';
+    var dk = ['channel', 'project', 'section', 'card', 'question', 'suggestion', 'filter', 'item', 'answer', 'source', 'label', 'target', 'repo', 'host', 'box', 'to', 'percent', 'seconds', 'widget', 'viewport'];
+    for (var i = 0; i < dk.length; i++) if (p[dk[i]] !== undefined && p[dk[i]] !== '') { p.detail = String(p[dk[i]]); break; }
     try {
       w.dataLayer.push(Object.assign({ event: name }, p));
       if (typeof w.gtag === 'function') w.gtag('event', name, p);

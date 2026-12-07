@@ -6,7 +6,7 @@ IMG = "https://github.com/aniktanims.png"
 OG = SITE + "/images/og.png"  # 1200x630 share card, drawn during the build
 WA = "https://wa.me/13463062541"  # WhatsApp number he approved for the site on 2026-12-08
 WA_SHOW = "+1 346 306 2541"
-GA_ID = ""       # GA4 measurement ID (G-XXXXXXXXXX). Empty: events are only kept in window.dataLayer.
+GA_ID = "G-FB0S26QDHF"       # GA4 measurement ID (G-XXXXXXXXXX). Empty: events are only kept in window.dataLayer.
 CLARITY_ID = ""  # Microsoft Clarity project ID, optional
 NAME = "Mostofa Tanim Anik"
 
@@ -958,3 +958,10 @@ _ask += [{"q": "How many projects and websites has he built? portfolio list", "a
  {"q": "Can I hire him? available for work freelance", "a": "Yes. Send him a message on LinkedIn or through his Fiverr Pro profile, with the link and what is broken or missing."}]
 _ask += [{"q": f"Does he know {plain(i)}? experience", "a": f"Yes. {plain(i)} is part of his {plain(t)} skill set. The Skills page lists everything he works with."} for t, items in SK for i in items]
 open(os.path.join(OUT, "ask.json"), "w", encoding="utf-8").write(json.dumps(_ask, ensure_ascii=False))
+# The same résumé, as tables for the browser console (site.js prints it for anyone who opens developer tools).
+_cv = {"experience": [{"Role": plain(t), "Company": plain(o), "When": d} for t, o, d, _ in EXP],
+       "skills": [{"Area": plain(t), "Count": len(items), "Highlights": ", ".join(plain(i) for i in items[:6])} for t, items in SK],
+       "projects": [{"Project": plain(x["title"]), "Kind": plain(x["kind"]), "Stack": plain(x["stack"])[:70]} for x in ALLP[:14]],
+       "contact": [{"Where": "WhatsApp", "Link": WA}, {"Where": "LinkedIn", "Link": "https://www.linkedin.com/in/mostofatanimanik"}, {"Where": "GitHub", "Link": "https://github.com/aniktanims"}, {"Where": "Fiverr", "Link": "https://www.fiverr.com/aniktanims"}, {"Where": "Résumé PDF", "Link": SITE + "/" + RESUME_PDF}],
+       "n": [SK_N, len(SK), len(ALLP)]}
+open(os.path.join(OUT, "cv.json"), "w", encoding="utf-8").write(json.dumps(_cv, ensure_ascii=False))
