@@ -39,6 +39,9 @@ PERSON = {
     "knowsAbout": ["Shopify Plus", "Shopify Checkout Extensibility", "Shopify Functions", "Shopify Hydrogen", "Shopify app development", "Liquid", "Headless commerce", "E-commerce engineering", "Next.js", "React", "TypeScript", "JavaScript", "Node.js", "GraphQL", "REST API", "PostgreSQL", "MySQL", "MongoDB", "Python", "FastAPI", "PHP", "WordPress", "WooCommerce", "Flutter", "Dart", "OpenAI API", "Claude API", "Gemini API", "Computer vision", "YOLOv7", "Docker", "AWS", "Vercel", "SaaS development", "API integration", "AI integration"],
 }
 
+import hashlib
+CSSV = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8] for n in ('home.css','style.css')}
+
 def page(fname, title, desc, body, extra_ld=None, home=False):
     nav = "".join(f'<a href="{f}"{" class=\"on\"" if f == fname else ""}>{t}</a>' for f, t in PAGES)
     nav += '<a href="llms.txt">llms.txt</a>'
@@ -94,7 +97,7 @@ def page(fname, title, desc, body, extra_ld=None, home=False):
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{IMG}">
 {FONTS}
-<link rel="stylesheet" href="{"home.css" if home else "style.css"}">
+<link rel="stylesheet" href="{"home.css" if home else "style.css"}?v={CSSV["home.css" if home else "style.css"]}">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
