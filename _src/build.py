@@ -67,7 +67,12 @@ CSSV = {n: hashlib.md5(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:8] 
 
 # Runs before first paint: marks JS as available and decides whether the opening curtain plays (first page of a visit only).
 HEAD_JS = "<script>window.MTA_YRS=@@YRS@@;(function(){var r=document.documentElement,c='js';try{if(!sessionStorage.getItem('mta-in')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))c+=' intro'}catch(e){}r.className=c;setTimeout(function(){r.classList.add('on')},3500)})()</script>"
-CURTAIN = f'<div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-in"><b id="yr">2013</b><span>{NAME}, building for the web since 2013</span><i></i></div></div>'
+_CL = ["si-shopify", "si-claude", "react", "nextjs", "python", "nodejs"]
+CURTAIN = ('<div class="curtain" id="curtain" aria-hidden="true"><div class="cin"><div class="cface">'
+           '<svg class="cring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57"/></svg><b>MTA</b>'
+           '<img class="cme" src="https://github.com/aniktanims.png?size=240" alt="" width="120" height="120">'
+           '<div class="corb">' + "".join(f'<i style="--a:{k * 60}deg;--d:{k * 70}ms"><img src="images/tech/{n}.svg" alt="" width="22" height="22"></i>' for k, n in enumerate(_CL)) + '</div></div>'
+           f'<strong>{NAME}</strong><span>Senior Software Engineer</span></div></div>')
 CONTACT = f'''<div class="wrap" id="contact">
   <section data-reveal="clip" class="contact">
     <div>

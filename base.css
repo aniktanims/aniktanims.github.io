@@ -32,16 +32,29 @@ button,input{font:inherit;color:inherit}
 /* scroll progress */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:90;background:linear-gradient(90deg,var(--green) 92%,var(--red));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 
-/* opening curtain: runs by itself, no click */
+/* opening: portrait, ring and logos, then the page opens from the centre. No click. */
+@property --hole{syntax:"<length>";inherits:false;initial-value:0px}
 .curtain{display:none}
-.intro .curtain{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--paper);clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1);animation:curtainSafe 0s 5s forwards}
-.intro .curtain.up{clip-path:inset(0 0 100% 0)}
+.intro .curtain{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#17332B,var(--ink) 62%);color:var(--paper);-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--hole),#000 calc(var(--hole) + 1px));mask:radial-gradient(circle at 50% 46%,transparent var(--hole),#000 calc(var(--hole) + 1px));animation:curtainSafe 0s 5s forwards}
+.intro .curtain.up{animation:iris .75s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.intro .curtain.up .cin{transition:transform .45s var(--ease),opacity .3s;transform:scale(1.25);opacity:0}
+@keyframes iris{to{--hole:150vmax}}
 @keyframes curtainSafe{to{visibility:hidden}}
-.curtain-in{text-align:center}
-.curtain b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(5rem,22vw,15rem);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.curtain span{display:block;margin-top:0.875rem;color:#A9B8B0;font-family:var(--display);font-size:1.1rem}
-.curtain i{display:block;height:3px;margin:1.375rem auto 0;width:min(20rem,60vw);background:#2A3B35;border-radius:3px;overflow:hidden}
-.curtain i::after{content:"";display:block;height:100%;background:var(--red);transform-origin:0 50%;animation:load .95s var(--ease) both}
+.cin{display:grid;justify-items:center;text-align:center}
+.cface{position:relative;width:8.5rem;height:8.5rem;display:grid;place-items:center;margin-bottom:3.4rem}
+.cface b{position:absolute;inset:.55rem;display:grid;place-items:center;border-radius:50%;background:var(--green);font:800 1.7rem var(--display);letter-spacing:.04em;animation:cpop .5s var(--ease) both}
+.cme{position:absolute;inset:.55rem;width:calc(100% - 1.1rem);height:calc(100% - 1.1rem);border-radius:50%;object-fit:cover;animation:cpop .5s var(--ease) both}
+.cring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cring circle{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:359;stroke-dashoffset:359;animation:cdraw 1s .1s cubic-bezier(.6,0,.2,1) forwards}
+.corb{position:absolute;inset:0;animation:cspin 5s linear infinite}
+.corb i{position:absolute;left:50%;top:50%;width:2.3rem;height:2.3rem;margin:-1.15rem;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 .4rem 1rem -.4rem #000;transform:rotate(var(--a)) translate(6.4rem) rotate(calc(-1*var(--a)));animation:cchip .45s calc(.25s + var(--d)) var(--ease) backwards}
+.corb i img{width:1.3rem;height:1.3rem;animation:cspin 5s linear infinite reverse}
+.curtain strong{font:800 clamp(1.5rem,5.4vw,2.4rem) var(--display);letter-spacing:-.02em;animation:rise .6s .25s var(--ease) backwards}
+.curtain span{margin-top:.35rem;font:600 .82rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8FD8BF;animation:rise .6s .4s var(--ease) backwards}
+@keyframes cpop{from{transform:scale(.4);opacity:0}}
+@keyframes cdraw{to{stroke-dashoffset:0}}
+@keyframes cspin{to{transform:rotate(360deg)}}
+@keyframes cchip{from{opacity:0;transform:rotate(var(--a)) translate(2rem) rotate(calc(-1*var(--a))) scale(.3)}}
 @keyframes load{from{transform:scaleX(0)}}
 
 /* header */

@@ -50,19 +50,13 @@
   function go() { root.classList.add('on'); try { sessionStorage.setItem('mta-in', '1'); } catch (e) {} }
   var curtain = $('#curtain');
   if (curtain && root.classList.contains('intro')) {
-    var yr = $('#yr'), y0 = 2013, y1 = new Date().getFullYear(), t0 = null, lifted = false;
+    var lifted = false;
     var lift = function () {
       if (lifted) return; lifted = true;
-      yr.textContent = y1; curtain.classList.add('up'); go();
-      setTimeout(function () { curtain.remove(); root.classList.remove('intro'); }, 900);
+      curtain.classList.add('up'); go();
+      setTimeout(function () { curtain.remove(); root.classList.remove('intro'); }, 850);
     };
-    requestAnimationFrame(function tick(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / 900), e = p * p * (3 - 2 * p);
-      yr.textContent = Math.round(y0 + (y1 - y0) * e);
-      if (p < 1) requestAnimationFrame(tick); else setTimeout(lift, 180);
-    });
-    setTimeout(lift, 1800);
+    setTimeout(lift, 1350);
   } else { if (curtain) curtain.remove(); go(); }
 
   /* ---------- scroll reveals ---------- */
