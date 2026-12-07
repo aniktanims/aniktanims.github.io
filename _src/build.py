@@ -211,7 +211,7 @@ def shell(fname, body):
     return f'''{CURTAIN}
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="top" id="top">
-  <a class="brand" href="./">{MARK}{NAME}</a>
+  <a class="brand" href="./" aria-label="{NAME}, home">{MARK}<span class="bw" id="bw" aria-hidden="true" data-w="Mostofa Tanim Anik|MTA|Senior Software Engineer|AI Engineer|Shopify Plus Engineer|Full-stack Builder"><span class="on">{NAME}</span></span></a>
   <nav class="nav" id="nav" aria-label="Site">{nav}<a class="rsw" href="{"./" if fname == "recruiter.html" else "recruiter.html"}" role="switch" aria-checked="{"true" if fname == "recruiter.html" else "false"}" title="One-glance summary for recruiters">Recruiter<i></i></a></nav>
   <a class="btn small" href="#contact">Contact</a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>

@@ -697,6 +697,27 @@
   })();
 })();
 
+/* ---------- header name: cycles through the name, the initials and the job titles, letter by letter ---------- */
+(function () {
+  'use strict';
+  var bw = document.getElementById('bw'); if (!bw) return;
+  var words = bw.getAttribute('data-w').split('|'), els = [], cur = 0;
+  bw.textContent = '';
+  words.forEach(function (w, k) {
+    var s = document.createElement('span'); if (k) s.className = 'alt';
+    w.split('').forEach(function (ch, i) { var c = document.createElement('i'); c.textContent = ch; c.style.setProperty('--i', i); s.appendChild(c); });
+    bw.appendChild(s); els.push(s);
+  });
+  requestAnimationFrame(function () { els[0].classList.add('on'); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function () {
+    if (document.hidden) return;
+    var o = els[cur]; o.classList.remove('on'); o.classList.add('out');
+    setTimeout(function () { o.classList.remove('out'); }, 900);
+    cur = (cur + 1) % els.length; els[cur].classList.add('on');
+  }, 3200);
+})();
+
 /* ---------- for whoever opens developer tools: the resume, as console tables ---------- */
 (function () {
   'use strict';

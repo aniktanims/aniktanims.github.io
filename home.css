@@ -468,3 +468,9 @@ section.block{padding:2.6rem 0}
 .orbit-me .t dd{color:#D7E7DF}
 .orbit-me div:nth-child(2) dt{color:var(--red)}
 @media (max-width:920px){.orbit-me{grid-template-columns:1fr 1fr}.orbit-me .t{grid-column:1/-1}.orbit-me div{border-left:0;border-top:1.5px solid var(--line);padding:.8rem 1rem}.orbit-me div:nth-child(odd):not(.t){border-left:1.5px solid var(--line)}.orbit-me dt{font-size:1.35rem}}
+
+/* title sits under the name, as plain text */
+.intro .role{display:block;padding:0;border:0;background:none;font:700 clamp(1.15rem,1.7vw,1.6rem) var(--display);letter-spacing:-.01em;color:var(--green);margin:.7rem 0 .2rem}
+.intro .role::before{content:"";display:inline-block;width:1.6rem;height:3px;border-radius:2px;background:var(--red);vertical-align:.3em;margin-right:.6rem}
+@media (max-width:920px){.intro h1{order:1}.intro .role{order:2;align-self:auto;margin:.1rem 0 .7rem}}
+@media (max-width:560px){.intro .role{font-size:1.05rem}.hero .intro h1,.hero h1{margin-bottom:.2rem}}

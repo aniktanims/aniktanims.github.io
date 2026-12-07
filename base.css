@@ -754,3 +754,16 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 .brand:active .mark{rotate:360deg;scale:.9;transition:rotate .6s var(--ease),scale .2s}
 @keyframes markhop{0%,86%,100%{translate:0 0}90%{translate:0 -.22rem}94%{translate:0 0}97%{translate:0 -.1rem}}
 @media (prefers-reduced-motion:reduce){.mark,.mark::before{animation:none}}
+
+/* header name: capitals that change by themselves: the name, the initials, the job */
+.bw{display:inline-grid;font:800 .92rem/1 var(--display);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding:.25em 0}
+.bw>span{grid-area:1/1;display:flex;visibility:hidden}
+.bw>span.on,.bw>span.out{visibility:visible}
+.bw i{font-style:normal;display:inline-block;white-space:pre;opacity:0;translate:0 110%;rotate:8deg;transition:translate .5s var(--ease),opacity .35s,rotate .5s var(--ease);transition-delay:calc(var(--i)*22ms)}
+.bw>span.on i{opacity:1;translate:0 0;rotate:0deg}
+.bw>span.out i{opacity:0;translate:0 -110%;rotate:-8deg}
+.bw>span:not(:has(i)){visibility:visible}
+.bw>span.alt{color:var(--green)}
+@media (max-width:560px){.bw{font-size:.76rem;letter-spacing:.07em}}
+.burger{flex:none}.brand{min-width:0}
+@media (max-width:560px){.bw{font-size:.7rem;letter-spacing:.06em}}
