@@ -98,7 +98,7 @@ def ico(f, size=18, alt=""):
     folder = "ui" if f.startswith("ui-") else "tech"
     return f'<img class="ti" src="/images/{folder}/{f[3:] if folder == "ui" else f}.svg" alt="{alt}" width="{size}" height="{size}" loading="lazy">'
 ICONS = [(r"admin graphql|storefront api|files api|billing &|shopify|checkout|hydrogen|oxygen|liquid|dawn|online store|metafield|theme app|app home|b2b", "si-shopify"),
- (r"next\.js", "nextjs"), (r"react", "react"), (r"typescript", "typescript"), (r"javascript", "javascript"), (r"\bvite\b", "vitejs"),
+ (r"next\.js", "nextjs"), (r"three\.js", "si-threedotjs"), (r"katex", "ui-sigma"), (r"cesium|opensky|celestrak", "ui-globe"), (r"ad library", "ui-megaphone"), (r"^\s*electron", "ui-monitor"), (r"react", "react"), (r"typescript", "typescript"), (r"javascript", "javascript"), (r"\bvite\b", "vitejs"),
  (r"tailwind", "tailwindcss"), (r"shadcn", "si-shadcnui"), (r"framer", "si-framer"), (r"jquery", "jquery"), (r"scss", "sass"), (r"css", "css3"), (r"html", "html5"),
  (r"figma", "figma"), (r"node\.js", "nodejs"), (r"express", "express"), (r"remix", "si-remix"), (r"fastapi", "fastapi"), (r"python", "python"),
  (r"woocommerce", "woocommerce"), (r"wordpress", "wordpress"), (r"cpanel", "si-cpanel"), (r"\bphp\b", "php"), (r"graphql", "graphql"), (r"websocket", "socketio"),
@@ -203,9 +203,10 @@ FLOAT = [("Claude", "si-claude"), ("Shopify", "si-shopify"), ("Next.js", "nextjs
  ("WebSockets", "socketio"), ("Cursor", "si-cursor")]
 
 # Analytics: loads only when an ID is set above, never for visitors who send Do Not Track or Global Privacy Control.
+HOST = "mostofatanimanik.is-a.dev"  # visits are only counted here, never on localhost
 TRACK = ""
 if GA_ID:
-    TRACK += f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}(function(){{var n=navigator;if(n.doNotTrack=='1'||n.globalPrivacyControl)return;gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'}});gtag('js',new Date());gtag('config','{GA_ID}');var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s)}})()</script>"
+    TRACK += f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}(function(){{var n=navigator;if(n.doNotTrack=='1'||n.globalPrivacyControl||location.hostname!='{HOST}')return;gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'}});gtag('js',new Date());gtag('config','{GA_ID}',{{event_group:'Visit',detail:location.pathname}});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s)}})()</script>"
 if CLARITY_ID:
     TRACK += f"<script>(function(c,l,a,r,i,t,y){{if(navigator.doNotTrack=='1'||navigator.globalPrivacyControl)return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,'clarity','script','{CLARITY_ID}')</script>"
 
@@ -398,7 +399,68 @@ def v_flow(cap, a, b, c):
     return V("flow", cap, f"{first}{a}</span><b></b><span>{b}</span><b></b><span>{c}</span>")
 def v_tbl(cap, a, b, c): return V("tbl", cap, f"<div><span>{a}</span><span>{b}</span><span>{c}</span></div><i></i><i></i><i></i><i></i>")
 def v_chat(cap, q, a, icon): return V("chat", cap, f'<p class="q">{q}</p><p class="typing"><i></i><i></i><i></i></p><p class="a">{ico(icon, 22)}{a}</p>')
+def class_viz():
+    fin = lambda x, y: f'<path d="M{x} {y}h11v11h-11z" fill="none" stroke="#10201B" stroke-width="3"/><path d="M{x + 3.5} {y + 3.5}h4v4h-4z"/>'
+    dots = "".join(f'<path d="M{x * 4} {y * 4}h4v4h-4z"/>' for y in range(11) for x in range(11)
+                   if not ((x < 4 and y < 4) or (x > 6 and y < 4) or (x < 4 and y > 6)) and (x * 7 + y * 5 + x * y) % 3 != 1)
+    qr = f'<g class="qr"><rect x="50" y="34" width="60" height="60" rx="6"/><g transform="translate(58 42)">{fin(1.5, 1.5)}{fin(31.5, 1.5)}{fin(1.5, 31.5)}{dots}</g></g>'
+    tabs = "".join(f'<g class="tb t{i}"><rect x="{12 + i * 57}" y="10" width="53" height="15" rx="7.5"/><text x="{38.5 + i * 57}" y="21">{n}</text></g>' for i, n in enumerate(["Write", "Draw", "Point", "Share"]))
+    kids = "".join(f'<g class="kid k{i}"><path class="arm" d="M{x + 11} 128V101"/><circle cx="{x}" cy="112" r="8"/><path d="M{x - 15} 134a15 13 0 0 1 30 0z"/></g>' for i, x in enumerate((34, 78, 122)))
+    pen = '<path d="M0 0l3-8 16-16 5 5L8 -3z" fill="#D8402B"/><path d="M0 0l3-8 5 5z" fill="#10201B"/>'
+    return V("klass", "Write, draw, point, share", f'''<svg viewBox="0 0 340 132" preserveAspectRatio="xMidYMid meet">
+<defs><pattern id="kgrid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#D5DED7" stroke-width=".7"/></pattern></defs>
+<rect class="bd" x="6" y="5" width="238" height="108" rx="8"/><rect x="7" y="29" width="236" height="83" fill="url(#kgrid)"/>{tabs}
+<path class="ax" d="M150 70H238M190 32V108"/>
+<g class="run"><g class="eq"><text x="16" y="55">x² + y² = 9</text></g><text class="r3" x="16" y="78">radius = 3</text>
+<path class="rough" pathLength="100" d="M221 69C222 86 209 101 191 99C172 102 158 87 161 69C158 51 174 39 190 41C207 37 222 52 219 71"/>
+<circle class="neat" cx="190" cy="70" r="30"/><path class="rad" pathLength="100" d="M190 70H220"/>
+<g class="las"><circle cx="220" cy="70" r="8" opacity=".3"/><circle cx="220" cy="70" r="3.6"/></g>{qr}
+<g class="pen p1">{pen}</g><g class="pen p2">{pen}</g></g>
+{kids}<path class="beam" pathLength="100" d="M112 64C170 20 220 30 268 62"/>
+<rect class="ph" x="268" y="6" width="64" height="120" rx="10"/><rect class="sc" x="273" y="14" width="54" height="104" rx="5"/>
+<path class="cam" d="M283 50v-8h8M309 42h8v8M317 68v8h-8M291 76h-8v-8"/>
+<g class="note"><text x="300" y="38">x² + y² = 9</text><path d="M279 78H321M300 54V102"/><circle cx="300" cy="78" r="17"/></g></svg>''')
+def sv(kind, cap, inner): return V("vs " + kind, cap, f'<svg viewBox="0 0 340 132" preserveAspectRatio="xMidYMid meet">{inner}</svg>')
+def order_viz():
+    rows = "".join(f'<rect class="ln" x="150" y="{y}" width="{w}" height="6" rx="3"/>' for y, w in ((46, 46), (60, 38)))
+    return sv("ord", "Messenger chat to Shopify order", f'''<rect class="cd" x="6" y="8" width="118" height="116" rx="9"/><circle cx="20" cy="22" r="6" fill="#1877F2"/><rect class="ln" x="31" y="19" width="42" height="6" rx="3"/>
+<g class="a1"><rect x="14" y="38" width="92" height="30" rx="9" fill="#E4E9E5"/><text x="21" y="50">Tracks for my</text><text x="21" y="62">excavator?</text></g>
+<g class="a4"><rect x="24" y="84" width="92" height="30" rx="9" fill="#1877F2"/><text class="w" x="32" y="96">Here is your</text><text class="w u" x="32" y="108">checkout link</text></g>
+<rect class="cd" x="140" y="8" width="108" height="116" rx="9"/><rect x="140" y="8" width="108" height="20" rx="9" fill="#10201B"/><text class="w" x="150" y="22">Order+</text>
+<g class="a2">{rows}<rect class="ln" x="150" y="36" width="40" height="4" rx="2"/><path d="M215 41h14a8 8 0 0 1 0 16h-14a8 8 0 0 1 0-16z" fill="none" stroke="#10201B" stroke-width="4" stroke-dasharray="4 2"/><circle cx="215" cy="49" r="3.4" fill="#0F5C45"/><circle cx="229" cy="49" r="3.4" fill="#0F5C45"/></g>
+<g class="btn"><rect x="150" y="92" width="88" height="20" rx="10" fill="#D8402B"/><text class="w m" x="194" y="106">Create order</text></g>
+<path class="a3 wire" d="M248 66H270"/><g class="a3"><rect x="270" y="38" width="62" height="56" rx="9" fill="#0F5C45"/><text class="w m" x="301" y="58">Shopify</text><text class="w m" x="301" y="71">draft order</text><path d="M293 82l5 5 10-10" fill="none" stroke="#fff" stroke-width="2.6"/></g>''')
+def post_viz():
+    q = "".join(f'<g class="q q{i}"><rect class="cd" x="6" y="{10 + i * 39}" width="84" height="33" rx="7"/><rect x="12" y="{16 + i * 39}" width="21" height="21" rx="4" fill="{c}"/><rect class="ln" x="39" y="{19 + i * 39}" width="42" height="5" rx="2.5"/><rect class="ln" x="39" y="{29 + i * 39}" width="26" height="5" rx="2.5"/><g class="ok o{i}"><circle cx="84" cy="{14 + i * 39}" r="7.5" fill="#0F5C45"/><path d="M80.5 {14 + i * 39}l2.6 2.8 4.6-5" fill="none" stroke="#fff" stroke-width="1.8"/></g></g>' for i, c in enumerate(("#9CC7B5", "#D8402B", "#B8862B")))
+    f = "".join(f'<text x="118" y="{y + 7}">{t}</text><rect class="fd" x="164" y="{y}" width="92" height="9" rx="3"/><rect class="fb f{i}" x="167" y="{y + 2.5}" width="{w}" height="4" rx="2"/>' for i, (t, y, w) in enumerate((("Title", 34, 80), ("Price", 49, 34), ("Details", 64, 84), ("Location", 79, 56))))
+    ph = "".join(f'<rect class="pc p{i}" x="{118 + i * 24}" y="97" width="20" height="18" rx="4" fill="{c}"/>' for i, c in enumerate(("#9CC7B5", "#D8402B", "#B8862B")))
+    return sv("post", "Fills the form, then publishes", f'''{q}<path class="wire" d="M92 65H108"/><rect class="cd" x="108" y="8" width="224" height="116" rx="9"/><rect x="108" y="8" width="224" height="18" rx="9" fill="#1877F2"/><text class="w" x="118" y="21">New Marketplace listing</text>
+{f}{ph}<g class="pub"><rect x="268" y="94" width="56" height="22" rx="11" fill="#1877F2"/><text class="w m" x="296" y="109">Publish</text></g>''')
+def sky_viz():
+    bd = "88.4,26.6 89,26.3 89.8,26 89.85,25.3 90.5,25.15 91.5,25.15 92.4,25 92.2,24.4 91.7,24.1 91.3,24.1 91.2,23.6 91.4,23.1 91.8,23.7 92.3,23.7 92.6,22 92.3,20.8 91.9,21.6 91.8,22.3 91.2,22.7 90.6,22.2 90.2,21.8 89.4,21.75 89,22.2 88.9,23 88.6,23.6 88.7,24.1 88.1,24.6 88.4,25.2 88.9,25.3 88.5,25.6 88.1,25.9"
+    pts = " ".join(f"{170 + (float(a) - 90.3) * 13:.1f},{68 - (float(b) - 23.7) * 14:.1f}" for a, b in (q.split(",") for q in bd.split()))
+    plane = '<path d="M9 0L1-1.6-3-7h-2l1.6 5.4L-7-1.2-9-3.4h-1.4L-9 0l-1.4 3.4H-9L-7 1.2l3.6.4L-5 7h2l4-5.4z"/>'
+    stars = "".join(f'<circle cx="{(i * 73 + 11) % 340}" cy="{(i * 41 + 7) % 132}" r="{.6 + i % 3 * .3:.1f}"/>' for i in range(34))
+    return sv("sky", "Aircraft, satellites and the ISS, live", f'''<g fill="#fff" opacity=".5">{stars}</g><circle cx="170" cy="66" r="58" fill="#0B4534"/><path d="M112 66H228M170 8V124M122 36Q170 50 218 36M122 96Q170 82 218 96" fill="none" stroke="#fff" stroke-opacity=".13"/>
+<polygon points="{pts}" fill="#0F8A63" stroke="#7FE0B8" stroke-width="1.3"/><circle class="ping" cx="171" cy="66" r="5"/><circle cx="171" cy="66" r="2.4" fill="#D8402B"/><text class="w" x="177" y="64">Dhaka</text>
+<ellipse class="orb" cx="170" cy="66" rx="112" ry="30" transform="rotate(-16 170 66)"/><ellipse class="orb" cx="170" cy="66" rx="96" ry="46" transform="rotate(24 170 66)"/>
+<g transform="translate(170 66) rotate(-16)"><g class="iss"><path d="M-9-3h6v6h-6zM3-3h6v6H3z" fill="#FFD27A"/><path d="M-3-2h6v4h-6z" fill="#fff"/><text class="w" x="-9" y="-7">ISS</text></g></g>
+<g transform="translate(170 66) rotate(24)"><circle class="sat" r="3.2" fill="#7FB8FF"/></g>
+<g fill="#fff"><g class="pl l1">{plane}</g><g class="pl l2">{plane}</g></g>''')
+def ads_viz():
+    cards = "".join(f'<g class="ad{" win" if i == 2 else ""}"><rect class="cd" x="{8 + i * 66}" y="10" width="58" height="112" rx="8"/><rect x="{13 + i * 66}" y="15" width="48" height="46" rx="5" fill="{c}"/><path d="M{33 + i * 66} 30l12 8-12 8z" fill="#fff"/><rect class="ln" x="{13 + i * 66}" y="68" width="40" height="5" rx="2.5"/><rect class="ln" x="{13 + i * 66}" y="78" width="28" height="5" rx="2.5"/><rect class="fd" x="{13 + i * 66}" y="104" width="48" height="8" rx="4"/><rect class="sc s{i}" x="{13 + i * 66}" y="104" width="{w}" height="8" rx="4"/><text x="{13 + i * 66}" y="99">Score</text></g>' for i, (c, w) in enumerate((("#9CC7B5", 22), ("#B8862B", 31), ("#D8402B", 45), ("#3B5BA9", 15), ("#5E7A70", 27))))
+    return sv("ads", "Scans ads, scores, finds a winner", f'{cards}<rect class="scan" x="4" y="6" width="5" height="120" rx="2.5"/><g class="badge"><rect x="141" y="4" width="56" height="17" rx="8.5" fill="#0F5C45"/><text class="w m" x="169" y="16">Winner</text></g>')
+def recs_viz():
+    pr = lambda x, c, k: f'<g class="{k}"><rect class="cd" x="{x}" y="28" width="54" height="68" rx="8"/><rect x="{x + 5}" y="33" width="44" height="36" rx="5" fill="{c}"/><rect class="ln" x="{x + 5}" y="75" width="34" height="5" rx="2.5"/><rect class="ln" x="{x + 5}" y="85" width="20" height="5" rx="2.5"/></g>'
+    return sv("recm", "Picks and bundles per shopper", f'''<text x="8" y="19">Viewing</text>{pr(8, "#D8402B", "seen")}<path class="wire" d="M66 62H90"/><text x="96" y="19">Picked for you</text>{pr(96, "#9CC7B5", "a1")}{pr(158, "#B8862B", "a2")}{pr(220, "#3B5BA9", "a3")}
+<path class="a4 wire" d="M123 100v8H247v-8M185 100v8"/><g class="a4"><rect x="280" y="30" width="54" height="64" rx="8" fill="#0F5C45"/><text class="w m" x="307" y="52">Bundle</text><text class="w m" x="307" y="65">price on</text><path d="M299 77l6 6 11-12" fill="none" stroke="#fff" stroke-width="2.8"/></g><path class="cur" d="M0 0l3 14 3.6-5 6-.8z"/>''')
 VIZ = {
+ "Parts dealer SaaS platform": order_viz(),
+ "Marketplace auto-posting extension": post_viz(),
+ "Bangladesh sky tracker": sky_viz(),
+ "Winning product finder": ads_viz(),
+ "AI personalisation app: storefront blocks": recs_viz(),
+ "Digital maths classroom": class_viz(),
  "Checkout Studio": CS,
  "Gifting studio platform with AI curator": v_chat("AI gift curator on Shopify Oxygen", "A gift for a new mum?", "Curated box: candle, tea, a handwritten card", "si-googlegemini"),
  "Dsplace Engine+ marketing app": v_flow("Campaign starts a flow, the email goes out", "Campaign", "Flow", f'{ico("si-resend", 16)}Email sent'),
@@ -410,7 +472,6 @@ VIZ = {
  "Web3 gaming apparel storefront": V("stars", "Dark apparel storefront, starfield theme", "<i></i><i></i><b><u></u></b>"),
  "Custom Shopify themes": V("car", "Custom themes, incl. a 3D product carousel", "<div><i></i><i></i><i></i><i></i><i></i></div>"),
  "College management system": V("dash", "Four portals, one database", '<div class="tabs"><span>Public site</span><span>Office</span><span>Teachers</span><span>Students</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'),
- "Dealer catalogue SaaS and data collector": V("cat", "Search the catalogue, export to Excel", '<div class="bar"><span>Search models</span><b>Export Excel</b></div><div class="th"><span>Model</span><span>Item</span><span>Details</span></div><i></i><i></i><i></i><u>XLSX</u>'),
  "Vehicle re-registration form app": V("stp", "Multi-step form that ends in payment", f'<div><i></i><i></i><i></i><i></i></div><p><span>Step 1</span><span>Step 2</span><span>Step 3</span><span>Payment</span></p><b>{ico("woocommerce", 16)}Pay through WooCommerce</b>'),
  "AI video studio": V("vid", "Videos planned and rendered by agents", "<i></i><div><span></span><span></span><span></span><b></b></div>"),
  "MetaINFO Updater": V("meta", "Bulk-writes metadata into photos", "<i></i><div><span>EXIF</span><span>IPTC</span><span>XMP</span></div>"),
@@ -612,9 +673,10 @@ def proj(title, kind, text, stack, link=None):
     return {"title": title, "kind": kind, "text": text, "stack": stack, "link": link}
 
 # One small looping motion graphic per project. Illustrations of what the project does, not screenshots.
+PRIVATE = f'<div class="prv">{ico("ui-lock", 15)}Private project. Happy to walk you through it on a call.</div>'
 def card(pr, cat, feat=""):
     chips = "".join(chip(x) for x in pr["stack"].split(","))
-    repo = f'<a class="repo" href="{pr["link"]}">View on GitHub</a>' if pr["link"] else ""
+    repo = f'<a class="repo" href="{pr["link"]}">View on GitHub</a>' if pr["link"] else PRIVATE
     wide = " wide" if pr["title"] == "Checkout Studio" else ""
     text = f'<div class="pj-t"><p class="kind">{pr["kind"]}</p><h3>{pr["title"]}</h3><p>{pr["text"]}</p><div class="stack" aria-label="Stack">{chips}</div>{repo}</div>'
     vz = VIZ[pr["title"]]
@@ -636,6 +698,9 @@ SHOP = [
  proj("Dsplace Engine+ marketing app", "Private Shopify app · DSPLACE Inc",
   "Private Shopify app for a fashion brand with a dashboard, campaigns, automated flows and email templates, alongside ongoing theme engineering and a catalogue colour-swatch and tag automator that audits products and theme assets.",
   "Remix, Prisma, Resend, Vercel, Liquid, TypeScript"),
+ proj("AI personalisation app: storefront blocks", "Shopify app · part of a team",
+  "A Shopify app that shows each shopper their own recommendations, bundles and banners. Built with a team. Contribution: redesigned the storefront blocks (bundle, product recommendations, cart upsell, widget and smart content), gave merchants more styling control, and fixed the carousel and add to cart.",
+  "Liquid, theme app extension, CSS, JavaScript"),
  proj("Product personalisation app", "Shopify app · client work",
   "Shopify app for customer product personalisation built on the official Remix app template with Prisma and theme app extensions.",
   "Shopify Remix template, Prisma, theme app extensions, TypeScript"),
@@ -674,9 +739,21 @@ SAAS = [
  proj("College management system", "SaaS · client work",
   "One system that runs an entire degree college in Bangladesh, replacing register books and spreadsheets. A single Next.js application serves four role-separated surfaces: the public college website with notices, admissions and result lookup; an office console for the principal and staff; a teacher portal for routines, attendance and marks; and a student and guardian portal for results, dues and documents. Bangla is the default language with English as secondary.",
   "Next.js 16, React 19 Server Components, TypeScript, PostgreSQL 17, Drizzle ORM, Docker, GitHub Actions"),
- proj("Dealer catalogue SaaS and data collector", "SaaS · client work",
-  "Dashboard for an automotive dealer's catalogue with debounced search, sortable and paginated tables and client-side Excel export, plus a Chrome extension. A Python collector authenticates to the dealer portal, walks every model returned by a search, gathers item details and exports a consolidated Excel file per run.",
-  "Next.js 16, React 19, TypeScript, Tailwind, TanStack Table, Framer Motion, ExcelJS, Supabase, Python"),
+ proj("Digital maths classroom", "Web + Windows app · client work",
+  "The classroom a mathematics teacher runs lessons from: a website and a portable Windows app built from one codebase. The teacher writes and draws on a whiteboard that turns rough shapes into neat ones, uses a compass, protractor and set squares, points with a laser, and puts live graphs from the lesson on the board. Students scan a QR code to follow the note on their own phones, and can view 3D maths objects in AR. The Windows app updates itself and keeps working offline.",
+  "React 19, TypeScript, Vite, Three.js, KaTeX, Electron, Vercel"),
+ proj("Parts dealer SaaS platform", "SaaS · client work",
+  "One system for a dealer in rubber tracks and undercarriage parts. A Python collector brings in the supplier catalogue; the dashboard searches it by machine, edits products and exports Excel. From there staff build quotes and invoices, manage product photos and reviews, and send email and SMS. A Chrome extension called Order+ creates a Shopify draft order inside a Messenger chat and copies the checkout link, with the Shopify token kept on the server.",
+  "Next.js 16, React 19, TypeScript, Tailwind, Supabase, Shopify Admin API, Chrome extension, Python, Twilio, Resend"),
+ proj("Marketplace auto-posting extension", "Chrome extension · client work",
+  "Facebook Marketplace listings are normally typed in one by one. This extension does the whole job from the dealer's own catalogue: pick the products, and it fills the title, price, category, description, tags and location, uploads the photos, goes through Next and presses Publish. It works through a batch by itself, with pause, stop, posting limits and a history of what went out.",
+  "JavaScript, Chrome extension (Manifest V3), Next.js, Supabase"),
+ proj("Bangladesh sky tracker", "Own project",
+  "A live 3D globe centred on Bangladesh. It shows aircraft in the air now, satellites on their orbits and the next pass of the International Space Station, with layers for weather radar, earthquakes, fires, cyclones and air quality, and night-vision and thermal view modes.",
+  "TypeScript, Vite, CesiumJS, OpenSky API, CelesTrak"),
+ proj("Winning product finder", "Own project",
+  "Research tool for choosing what to sell online. It searches the Meta Ad Library in four European countries, scores each product by how long its ads have run, how many sellers advertise it and how well it fits the Bangladesh market, and plays the ads inside the app.",
+  "React, TypeScript, Vite, Node.js, Meta Ad Library API"),
  proj("Vehicle re-registration form app", "Web app · client work",
   "Config-driven multi-step forms with conditional fields, progress tracking and WooCommerce payment integration for vehicle re-registration services.",
   "Next.js, TypeScript, WooCommerce REST API"),
@@ -759,21 +836,21 @@ SITES = [("Fashion store and marketing app, DSPLACE", "Shopify theme + private a
  ("Gifting store, UK", "Shopify theme"), ("Online retail store, UK", "Shopify theme"), ("Automotive parts store", "Shopify theme"),
  ("Mechanic subscription service", "Shopify theme, subscription flow"), ("Puzzle retailer with design studio", "Shopify + Next.js canvas editor"),
  ("Sticker maker with design studio", "Shopify + canvas editor"), ("Beauty retailer pop-up kiosk", "Headless Shopify, Android"),
- ("Degree college website and management system", "Next.js, PostgreSQL"), ("Organic food company website (proposal)", "Next.js, bilingual"),
- ("Automotive dealer catalogue dashboard", "Next.js, Supabase"), ("Vehicle re-registration service", "Next.js + WooCommerce"),
+ ("Degree college website and management system", "Next.js, PostgreSQL"), ("Digital maths classroom", "React, Electron"), ("Organic food company website (proposal)", "Next.js, bilingual"),
+ ("Parts dealer SaaS platform", "Next.js, Supabase"), ("Vehicle re-registration service", "Next.js + WooCommerce"),
  ("Foundation website", "TypeScript"), ("Aquarium storefront (concept)", "HTML canvas"), ("Word-by-word Bangla Quran reader", "Next.js"),
  ("Cricket club management site", "PHP, MySQL"), ("House rental search site", "PHP, MySQL"), ("Online pizza shop, NSU course project", "PHP"),
  ("This portfolio", "Python generator, HTML, CSS, JavaScript")]
 sites_html = '<ul class="sites">' + "".join(f"<li data-reveal><b>{n}</b><span>{chip(t)[6:-7]}</span></li>" for n, t in SITES) + "</ul>"
 projects_body = phero("Projects", f"Selected work by {NAME}",
-    "Most of his production work lives in private client repositories, so client names are withheld. Open-source projects link to GitHub.",
+    "Most of my production work lives in private client repositories, so there are no public links or client names here. I can show you those projects live, on a screen share. Open-source projects link to GitHub.",
     len(ALLP), "projects",
     f'<div class="tool"><div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="shopify" aria-pressed="false">Shopify &amp; commerce</button><button type="button" data-f="saas" aria-pressed="false">SaaS &amp; web apps</button><button type="button" data-f="ai" aria-pressed="false">AI &amp; automation</button><button type="button" data-f="oss" aria-pressed="false">Open source</button></div><label class="sr" for="q-proj">Search projects</label><input id="q-proj" type="search" placeholder="Search: checkout, Next.js, kiosk" autocomplete="off"><span class="cnt" id="proj-count" aria-live="polite">{len(ALLP)} projects</span></div>') + f'''<div class="wrap">
 {group("Shopify &amp; commerce engineering", SHOP, "shopify", " feat")}
 {group("SaaS, web apps &amp; data", SAAS, "saas", " feat alt")}
 {group("AI, automation &amp; open source", AI, "ai", "")}
 <p class="empty" id="proj-empty" hidden>No project matches that. Try another word.</p>
-<p class="priv" data-reveal>{ico("ui-lock", 22)}<span><b>There is more than this.</b> Many other builds live in private repositories and client codebases, so they are not listed here. Ask, and he can walk you through them.</span></p>
+<p class="priv" data-reveal>{ico("ui-lock", 22)}<span><b>There is more than this.</b> Many other builds live in private repositories and client codebases, so they are not listed here. Ask me, and I will walk you through them.</span></p>
 <section class="sec" id="sites"><div class="side"><h2 data-words>Websites &amp; stores built</h2><span class="cnt">{len(SITES)} listed, client names private</span></div>{sites_html}</section>
 </div>'''
 _items = []
@@ -783,7 +860,7 @@ for _i, _p in enumerate(ALLP):
     _items.append({"@type": "ListItem", "position": _i + 1, "item": _it})
 PROJ_LD={"@type":"ItemList","@id":SITE+"/projects.html#projects","name":"Projects by "+NAME,"numberOfItems":len(_items),"itemListElement":_items}
 page("projects.html", f"{NAME} — {len(ALLP)} Projects: Shopify Apps, SaaS and AI Systems",
-     f"{len(ALLP)} projects by Mostofa Tanim Anik: Checkout Studio, an AI gift curator, a college management system, a dealer catalogue SaaS and a Shopify kiosk.",
+     f"{len(ALLP)} projects by Mostofa Tanim Anik: Checkout Studio, an AI gift curator, a college management system, a parts dealer SaaS and a Shopify kiosk.",
      projects_body, PROJ_LD)
 
 # ---------------- FAQ ----------------
@@ -903,16 +980,16 @@ def pk(n, label, href, vis, title, go, extra=""):
 _seen = []
 for _, _o, _ in JOURNEY:
     if _o not in _seen: _seen.append(_o)
-MORE = [("Dealer catalogue SaaS and data collector", "Dealer catalogue SaaS", "Next.js 16 dashboard, Chrome extension and a Python collector that exports Excel reports."),
+MORE = [("Parts dealer SaaS platform", "Parts dealer SaaS", "Catalogue, quotes, invoices, SMS, and Shopify orders made inside a Messenger chat."),
  ("Puzzle and sticker design studios", "Puzzle and sticker design studios", "In-browser canvas editors that add finished designs to the Shopify cart."),
  ("Dsplace Engine+ marketing app", "Dsplace Engine+", "Private Shopify marketing app with campaigns and flows, built as CTO of DSPLACE."),
  ("AI video studio", "AI video studio", "Remotion pipeline driven by Claude agent skills."),
- ("MetaINFO Updater", "MetaINFO Updater", "Bulk EXIF, IPTC and XMP editor on FastAPI and React."),
- ("Shopify Serverless Upload", "Shopify Serverless Upload", "Customer photo uploads straight to the Shopify Files API."),
+ ("Digital maths classroom", "Digital maths classroom", "Whiteboard, laser pointer and QR-shared notes, on the web and on Windows."),
+ ("Marketplace auto-posting extension", "Marketplace auto-posting", "Fills in Facebook Marketplace listings, adds the photos and publishes them."),
  ("AI customer-support chatbot", "AI support chatbot", "OpenAI-powered support assistant in TypeScript."),
  ("ABYSS aquarium storefront", "ABYSS aquarium store", "A whole shop drawn on HTML canvas, no images or 3D library.")]
 _pm0 = {x["title"]: x for x in ALLP}
-MORE_HTML = '<div class="mw">' + "".join(f'''<article data-reveal style="--d:{i % 4 * .07:.2f}s">{VIZ[k]}<h3>{t}</h3><p>{x}</p><div class="stack">{"".join(chip(c) for c in _pm0[k]["stack"].split(",")[:3])}</div>{f'<a href="{_pm0[k]["link"]}">View on GitHub</a>' if _pm0[k]["link"] else ""}</article>''' for i, (k, t, x) in enumerate(MORE)) + '</div>'
+MORE_HTML = '<div class="mw">' + "".join(f'''<article data-reveal style="--d:{i % 4 * .07:.2f}s">{VIZ[k]}<h3>{t}</h3><p>{x}</p><div class="stack">{"".join(chip(c) for c in _pm0[k]["stack"].split(",")[:3])}</div>{f'<a href="{_pm0[k]["link"]}">View on GitHub</a>' if _pm0[k]["link"] else PRIVATE}</article>''' for i, (k, t, x) in enumerate(MORE)) + '</div>'
 PEEK = '<div class="peek" id="peekrail" data-reveal tabindex="0" role="group" aria-label="Preview of every page">' + "".join([
  pk(1, "Biography", "about.html", '<div class="pk-chain">' + "".join(org(o) for o in _seen) + '</div><p class="pk-s">2013 · 2017 · 2019 · 2023 · 2024 · 2025</p>', "From first client in 2013 to AI engineering", "Read the story"),
  pk(2, "Experience", "experience.html", "".join(f'<p class="pk-r">{org(o)}<span>{t}<small>{d}</small></span></p>' for t, o, d, _ in EXP[:3]), f"{len(EXP)} roles, with dates", "See every role"),
@@ -930,7 +1007,7 @@ FULL.insert(0, FULL.pop())
 
 # ---------------- RESUME ----------------
 import subprocess
-R_PROJ = ["Checkout Studio", "College management system", "Dealer catalogue SaaS and data collector", "Pickup SMS notification system", "Gifting studio platform with AI curator",
+R_PROJ = ["Checkout Studio", "College management system", "Parts dealer SaaS platform", "Pickup SMS notification system", "Gifting studio platform with AI curator",
           "MetaINFO Updater", "Real-time weapon detection", "AI customer-support chatbot"]
 _pm = {x["title"]: x for x in ALLP}
 def rlogo(name):
@@ -1010,7 +1087,7 @@ li b{{display:block;font:800 50px/1 'Bricolage Grotesque',sans-serif;letter-spac
 
 # ---------------- RECRUITER MODE (one glance) ----------------
 EZ_SK = ["Shopify Plus", "Checkout UI Extensions", "Shopify Functions", "Next.js", "React", "TypeScript", "Node.js", "Python", "FastAPI", "PostgreSQL", "GraphQL", "Claude API", "OpenAI API", "AI agents", "Model Context Protocol (MCP)", "Docker", "AWS", "WordPress"]
-EZ_PR = ["Checkout Studio", "College management system", "Gifting studio platform with AI curator", "Dealer catalogue SaaS and data collector", "Headless Shopify self-service kiosk", "Real-time weapon detection"]
+EZ_PR = ["Checkout Studio", "College management system", "Gifting studio platform with AI curator", "Parts dealer SaaS platform", "Headless Shopify self-service kiosk", "Real-time weapon detection"]
 def ezc(cls, title, inner): return f'<section class="ezc {cls}" data-reveal><h2>{title}</h2>{inner}</section>'
 ez_body = f"""<div class="wrap ez"><div class="ezcol">
 <section class="ezc me" data-reveal>
@@ -1040,7 +1117,7 @@ _ask = [{"q": q, "a": plain(a_)} for q, a_ in FAQ + FAQ_AI]
 _ask += [{"q": f"What did he do at {plain(o)}? {plain(t)}", "a": f"{plain(t)} at {plain(o)}, {d}. {plain(x)}"} for t, o, d, x in EXP]
 _ask += [{"q": f"What are his {plain(t)} skills? " + " ".join(plain(i) for i in items), "a": f"{plain(t)}: " + ", ".join(plain(i) for i in items[:14]) + ("." if len(items) <= 14 else ", and more on the Skills page.")} for t, items in SK]
 _ask += [{"q": f"Tell me about the project {plain(x['title'])} {plain(x['stack'])} {plain(x['kind'])}", "a": f"{plain(x['title'])} ({plain(x['kind'])}): {plain(x['text'])} Stack: {plain(x['stack'])}."} for x in ALLP]
-_ask += [{"q": "How many projects and websites has he built? portfolio list", "a": f"The Projects page shows {len(ALLP)} projects and a list of {len(SITES)} websites and stores. On Upwork he delivered more than 1,000 projects and on Fiverr more than 100."},
+_ask += [{"q": "How many projects and websites has he built? portfolio list", "a": f"The Projects page shows {len(ALLP)} projects and a list of {len(SITES)} websites and stores. He has delivered more than 1,000 client projects."},
  {"q": "Resume CV download", "a": "You can download his resume as a PDF from the Resume button on the home page, or read it at /resume.html."},
  {"q": "What do clients say about him? recommendations reviews feedback testimonial", "a": "Two people who managed him directly recommend him on LinkedIn. The founder of IRON FOX calls him one of the strongest engineers she has worked with; the co-founder and CEO of DSPLACE calls him his favorite programmer in the world."},
  {"q": "How many years of experience does he have? since when", "a": "He has been building for the web since 2013, which makes @@YRS@@ years of experience counting 2013 through @@YEAR@@."},

@@ -838,3 +838,130 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 .ask header{padding-top:1.35rem}
 .ask header::before{content:"";position:absolute;left:50%;top:.45rem;translate:-50% 0;width:2.4rem;height:.25rem;border-radius:9px;background:rgba(255,255,255,.35)}
 }
+
+/* ---- maths classroom: one lesson in a 14 s loop. Resting styles are the finished board, for reduced motion ---- */
+.klass svg{display:block;width:100%;height:100%;font-family:var(--body,inherit)}
+.klass .bd{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.klass .tb rect{fill:var(--paper)}
+.klass .tb text{font-size:10px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.klass .ax{stroke:#8FA097;stroke-width:1;fill:none}
+.klass .eq text,.klass .note text{font:italic 600 19px "Times New Roman",Times,serif;fill:var(--ink)}
+.klass .r3{font:italic 600 14px "Times New Roman",Times,serif;fill:var(--red)}
+.klass .rough{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;opacity:0}
+.klass .neat{fill:rgba(15,92,69,.1);stroke:var(--green);stroke-width:2.6;transform-origin:190px 70px}
+.klass .rad{stroke:var(--red);stroke-width:2.2;stroke-dasharray:100}
+.klass .las{fill:var(--red);opacity:0;transform-origin:190px 70px}
+.klass .qr{opacity:0;transform-origin:80px 64px;fill:var(--ink)}
+.klass .qr>rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.klass .pen{opacity:0}
+.klass .p2{offset-path:path("M221 69C222 86 209 101 191 99C172 102 158 87 161 69C158 51 174 39 190 41C207 37 222 52 219 71");offset-rotate:0deg}
+.klass .kid{fill:var(--ink)}
+.klass .k1{fill:var(--green)}
+.klass .arm{stroke:currentColor;stroke-width:5;stroke-linecap:round;opacity:0}
+.klass .k1 .arm{stroke:var(--green)}
+.klass .beam{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:3 3;opacity:0}
+.klass .ph{fill:var(--ink)}
+.klass .sc{fill:#fff}
+.klass .cam{fill:none;stroke:var(--green);stroke-width:2.4;opacity:0}
+.klass .note text{font-size:9px;text-anchor:middle}
+.klass .note path{stroke:#8FA097;stroke-width:.8}
+.klass .note circle{fill:rgba(15,92,69,.1);stroke:var(--green);stroke-width:2}
+@media (prefers-reduced-motion:no-preference){
+.klass :where(.run,.eq,.r3,.rough,.neat,.rad,.las,.qr,.pen,.arm,.beam,.cam,.note,.tb rect,.tb text){animation:14s linear infinite both}
+.klass .run{animation-name:kRun}.klass .eq{animation-name:kEq}.klass .p1{animation-name:kP1}.klass .rough{animation-name:kRough}.klass .p2{animation-name:kP2}
+.klass .neat{animation-name:kNeat}.klass .rad{animation-name:kRad}.klass .r3{animation-name:kR3}.klass .las{animation-name:kLas}.klass .k1 .arm{animation-name:kArm}
+.klass .qr{animation-name:kQr}.klass .beam{animation-name:kBeam}.klass .cam{animation-name:kCam}.klass .note{animation-name:kNote}
+.klass .t0 rect{animation-name:kT0}.klass .t1 rect{animation-name:kT1}.klass .t2 rect{animation-name:kT2}.klass .t3 rect{animation-name:kT3}
+.klass .t0 text{animation-name:kX0}.klass .t1 text{animation-name:kX1}.klass .t2 text{animation-name:kX2}.klass .t3 text{animation-name:kX3}
+}
+@keyframes kRun{0%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes kEq{0%,3%{clip-path:inset(-10px 100% -10px 0)}19%,100%{clip-path:inset(-10px -5px -10px 0)}}
+@keyframes kP1{0%,2%{opacity:0;transform:translate(16px,55px)}3%{opacity:1;transform:translate(16px,55px)}5%{transform:translate(30px,44px)}7%{transform:translate(42px,56px)}9%{transform:translate(54px,46px)}11%{transform:translate(68px,57px)}13%{transform:translate(80px,45px)}16%{transform:translate(98px,52px)}19%{opacity:1;transform:translate(114px,54px)}21%,100%{opacity:0;transform:translate(130px,50px)}}
+@keyframes kRough{0%,23.9%{opacity:0;stroke-dashoffset:100}24%{opacity:1;stroke-dashoffset:100}38%,41%{opacity:1;stroke-dashoffset:0}43%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes kP2{0%,22%{opacity:0;offset-distance:0%}24%{opacity:1;offset-distance:0%}38%{opacity:1;offset-distance:100%}41%,100%{opacity:0;offset-distance:100%}}
+@keyframes kNeat{0%,41%{opacity:0;transform:scale(.9)}43%{opacity:1;transform:scale(1.1)}45%,100%{opacity:1;transform:none}}
+@keyframes kRad{0%,46%{opacity:0;stroke-dashoffset:100}46.1%{opacity:1;stroke-dashoffset:100}50%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes kR3{0%,49%{opacity:0}51%,100%{opacity:1}}
+@keyframes kLas{0%,45%{opacity:0;transform:rotate(0)}47%,49%{opacity:1;transform:rotate(0)}61%{opacity:1;transform:rotate(360deg)}63%,100%{opacity:0;transform:rotate(360deg)}}
+@keyframes kArm{0%,51%{opacity:0;transform:translateY(16px)}54%,61%{opacity:1;transform:none}64%,100%{opacity:0;transform:translateY(16px)}}
+@keyframes kQr{0%,63%{opacity:0;transform:scale(.5)}66%,76%{opacity:1;transform:none}79%,100%{opacity:0;transform:scale(.8)}}
+@keyframes kBeam{0%,67%{opacity:0;stroke-dashoffset:0}69%,75%{opacity:1}77%,100%{opacity:0;stroke-dashoffset:-30}}
+@keyframes kCam{0%{opacity:.35}64%{opacity:.35}68%{opacity:1}75%{opacity:1}77%,97%{opacity:0}100%{opacity:.35}}
+@keyframes kNote{0%,76%{opacity:0;transform:translateY(8px)}80%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+@keyframes kT0{0%,21%{fill:var(--green)}23%,97%{fill:var(--paper)}100%{fill:var(--green)}}
+@keyframes kT1{0%,21%{fill:var(--paper)}23%,44%{fill:var(--green)}46%,100%{fill:var(--paper)}}
+@keyframes kT2{0%,44%{fill:var(--paper)}46%,62%{fill:var(--red)}64%,100%{fill:var(--paper)}}
+@keyframes kT3{0%,62%{fill:var(--paper)}64%,96%{fill:var(--green)}99%,100%{fill:var(--paper)}}
+@keyframes kX0{0%,21%{fill:#fff}23%,97%{fill:var(--ink)}100%{fill:#fff}}
+@keyframes kX1{0%,21%{fill:var(--ink)}23%,44%{fill:#fff}46%,100%{fill:var(--ink)}}
+@keyframes kX2{0%,44%{fill:var(--ink)}46%,62%{fill:#fff}64%,100%{fill:var(--ink)}}
+@keyframes kX3{0%,62%{fill:var(--ink)}64%,96%{fill:#fff}99%,100%{fill:var(--ink)}}
+
+/* ---- private project note ---- */
+.prv{display:flex;align-items:center;gap:.4rem;margin-top:.875rem;font-size:.82rem;line-height:1.35;color:#4A5A53}
+.prv .ti{flex:none;margin:0;padding:0;width:.95rem;height:.95rem}
+.pj.feat .prv{color:inherit;opacity:.85}
+.pj.feat .prv .ti{background:#fff;border-radius:.25rem;padding:2px;width:1.15rem;height:1.15rem}
+.mw .prv{margin-top:0;padding:0 .25rem}
+/* ---- small drawn scenes. Resting styles are the finished picture, for reduced motion ---- */
+.vs svg{display:block;width:100%;height:100%}
+.vs text{font-size:10px;font-weight:600;fill:var(--ink)}
+.vs text.w{fill:#fff}.vs text.m{text-anchor:middle}.vs text.u{text-decoration:underline}
+.vs .cd{fill:#fff;stroke:var(--line);stroke-width:1.5}.vs .ln{fill:#D3DBD5}.vs .fd{fill:var(--paper)}
+.vs .wire{fill:none;stroke:var(--green);stroke-width:2;stroke-dasharray:4 3}
+.vs .fb,.vs .sc{fill:var(--green);transform-box:fill-box;transform-origin:0 50%}
+.vs .win .sc{fill:var(--red)}.vs .win .cd{stroke:var(--green);stroke-width:2.5}
+.vs .btn,.vs .pub,.vs .badge,.vs .ok,.vs .pc,.vs .ping{transform-box:fill-box;transform-origin:50% 50%}
+.vs .scan{fill:var(--red);opacity:0}.vs .cur{fill:var(--ink);stroke:#fff;stroke-width:1;transform:translate(40px,60px)}
+.viz.sky{background:#10201B}
+.sky .orb{fill:none;stroke:#fff;stroke-opacity:.28;stroke-dasharray:3 4}.sky .ping{fill:none;stroke:var(--red);stroke-width:1.5}
+.sky .iss{transform:translate(-106px,-10px)}.sky .sat{transform:translate(96px,0)}.sky .l1{transform:translate(120px,40px) rotate(20deg)}.sky .l2{transform:translate(214px,88px) rotate(200deg)}
+@media (prefers-reduced-motion:no-preference){
+.ord :is(.a1,.a2,.a3,.a4,.btn),.recm :is(.a1,.a2,.a3,.a4,.cur){animation:10s linear infinite both}
+.ord .a1{animation-name:vA4}.ord .a2{animation-name:vA22}.ord .btn{animation-name:vPress}.ord .a3{animation-name:vA52}.ord .a4{animation-name:vA68}
+.recm .a1{animation-name:vA22}.recm .a2{animation-name:vA30}.recm .a3{animation-name:vA38}.recm .a4{animation-name:vA60}.recm .cur{animation-name:vCur}
+.post :is(.fb,.pc,.pub){animation:4s linear infinite both}.post .ok,.post .q>.cd{animation:12s linear infinite both}
+.post .f0{animation-name:vG0}.post .f1{animation-name:vG1}.post .f2{animation-name:vG2}.post .f3{animation-name:vG3}
+.post .p0{animation-name:vP0}.post .p1{animation-name:vP1}.post .p2{animation-name:vP2}.post .pub{animation-name:vPub}
+.post .o0{animation-name:vO0}.post .o1{animation-name:vO1}.post .o2{animation-name:vO2}
+.post .q0>.cd{animation-name:vQ0}.post .q1>.cd{animation-name:vQ1}.post .q2>.cd{animation-name:vQ2}
+.ads :is(.sc,.scan,.badge){animation:9s linear infinite both}.ads .scan{animation-name:vScan}.ads .badge{animation-name:vA62}
+.ads .s0{animation-name:vS0}.ads .s1{animation-name:vS1}.ads .s2{animation-name:vS2}.ads .s3{animation-name:vS3}.ads .s4{animation-name:vS4}
+.sky .ping{animation:vPing 2.4s ease-out infinite}.sky .iss{animation:vIss 12s linear infinite}.sky .sat{animation:vSat 9s linear infinite}
+.sky .l1{animation:vL1 11s linear infinite}.sky .l2{animation:vL2 14s linear infinite}
+}
+@keyframes vA4{0%,4%{opacity:0;transform:translateY(8px)}8%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vA22{0%,22%{opacity:0;transform:translateY(8px)}26%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vA30{0%,30%{opacity:0;transform:translateY(8px)}34%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vA38{0%,38%{opacity:0;transform:translateY(8px)}42%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vA52{0%,52%{opacity:0;transform:translateY(8px)}56%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vA60{0%,60%{opacity:0;transform:translateY(8px)}64%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vA62{0%,62%{opacity:0;transform:translateY(8px)}66%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vA68{0%,68%{opacity:0;transform:translateY(8px)}72%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes vPress{0%,42%{transform:none}46%{transform:scale(.9)}50%,100%{transform:none}}
+@keyframes vCur{0%{transform:translate(80px,110px)}14%{transform:translate(40px,60px)}17%{transform:translate(40px,60px) scale(.8)}20%,100%{transform:translate(40px,60px)}}
+@keyframes vG0{0%,4%{transform:scaleX(0)}13%,93%{transform:none}96%,100%{transform:scaleX(0)}}
+@keyframes vG1{0%,14%{transform:scaleX(0)}23%,93%{transform:none}96%,100%{transform:scaleX(0)}}
+@keyframes vG2{0%,24%{transform:scaleX(0)}33%,93%{transform:none}96%,100%{transform:scaleX(0)}}
+@keyframes vG3{0%,34%{transform:scaleX(0)}43%,93%{transform:none}96%,100%{transform:scaleX(0)}}
+@keyframes vP0{0%,46%{opacity:0;transform:scale(.3)}50%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes vP1{0%,53%{opacity:0;transform:scale(.3)}57%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes vP2{0%,60%{opacity:0;transform:scale(.3)}64%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes vPub{0%,78%{transform:none;opacity:.45}80%{transform:none;opacity:1}84%{transform:scale(.86);opacity:1}88%,92%{transform:none;opacity:1}96%,100%{opacity:.45;transform:none}}
+@keyframes vO0{0%,28.3%{opacity:0;transform:scale(.2)}31.3%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes vQ0{0.0%,32.7%{stroke:var(--red)}33.3%,100%{stroke:var(--line)}}
+@keyframes vO1{0%,61.7%{opacity:0;transform:scale(.2)}64.7%,99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes vQ1{0%,32.8%{stroke:var(--line)}33.3%,66.1%{stroke:var(--red)}66.7%,100%{stroke:var(--line)}}
+@keyframes vO2{0%,95.0%{opacity:0;transform:scale(.2)}98.0%,99.7%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes vQ2{0%,66.2%{stroke:var(--line)}66.7%,99.4%{stroke:var(--red)}100.0%{stroke:var(--line)}}
+@keyframes vScan{0%,3%{opacity:0;transform:none}5%{opacity:1;transform:none}48%{opacity:1;transform:translateX(327px)}51%,100%{opacity:0;transform:translateX(327px)}}
+@keyframes vS0{0%,12%{transform:scaleX(0)}22%,95%{transform:none}98%,100%{transform:scaleX(0)}}
+@keyframes vS1{0%,20%{transform:scaleX(0)}30%,95%{transform:none}98%,100%{transform:scaleX(0)}}
+@keyframes vS2{0%,28%{transform:scaleX(0)}38%,95%{transform:none}98%,100%{transform:scaleX(0)}}
+@keyframes vS3{0%,36%{transform:scaleX(0)}46%,95%{transform:none}98%,100%{transform:scaleX(0)}}
+@keyframes vS4{0%,44%{transform:scaleX(0)}54%,95%{transform:none}98%,100%{transform:scaleX(0)}}
+@keyframes vIss{0%{transform:translate(-112.0px,0.0px)}5%{transform:translate(-106.5px,-9.3px)}10%{transform:translate(-90.6px,-17.6px)}15%{transform:translate(-65.8px,-24.3px)}20%{transform:translate(-34.6px,-28.5px)}25%{transform:translate(-0.0px,-30.0px)}30%{transform:translate(34.6px,-28.5px)}35%{transform:translate(65.8px,-24.3px)}40%{transform:translate(90.6px,-17.6px)}45%{transform:translate(106.5px,-9.3px)}50%{transform:translate(112.0px,-0.0px)}55%{transform:translate(106.5px,9.3px)}60%{transform:translate(90.6px,17.6px)}65%{transform:translate(65.8px,24.3px)}70%{transform:translate(34.6px,28.5px)}75%{transform:translate(0.0px,30.0px)}80%{transform:translate(-34.6px,28.5px)}85%{transform:translate(-65.8px,24.3px)}90%{transform:translate(-90.6px,17.6px)}95%{transform:translate(-106.5px,9.3px)}100%{transform:translate(-112.0px,0.0px)}}
+@keyframes vSat{0%{transform:translate(-96.0px,-0.0px)}5%{transform:translate(-91.3px,14.2px)}10%{transform:translate(-77.7px,27.0px)}15%{transform:translate(-56.4px,37.2px)}20%{transform:translate(-29.7px,43.7px)}25%{transform:translate(-0.0px,46.0px)}30%{transform:translate(29.7px,43.7px)}35%{transform:translate(56.4px,37.2px)}40%{transform:translate(77.7px,27.0px)}45%{transform:translate(91.3px,14.2px)}50%{transform:translate(96.0px,0.0px)}55%{transform:translate(91.3px,-14.2px)}60%{transform:translate(77.7px,-27.0px)}65%{transform:translate(56.4px,-37.2px)}70%{transform:translate(29.7px,-43.7px)}75%{transform:translate(0.0px,-46.0px)}80%{transform:translate(-29.7px,-43.7px)}85%{transform:translate(-56.4px,-37.2px)}90%{transform:translate(-77.7px,-27.0px)}95%{transform:translate(-91.3px,-14.2px)}100%{transform:translate(-96.0px,-0.0px)}}
+@keyframes vPing{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
+@keyframes vL1{from{transform:translate(-20px,12px) rotate(18deg)}to{transform:translate(360px,136px) rotate(18deg)}}
+@keyframes vL2{from{transform:translate(360px,112px) rotate(194deg)}to{transform:translate(-20px,18px) rotate(194deg)}}

@@ -667,8 +667,8 @@
       q = q.trim(); if (!q) return; box.classList.add('talk'); add('me', esc(q)); input.value = ''; T('ask_question', { question_length: q.length, words: q.split(/\s+/).length });
       var wait = add('it', '<span class="dots"><i></i><i></i><i></i></span>');
       var done = function (a) { setTimeout(function () { wait.innerHTML = rich(a); log.scrollTop = log.scrollHeight; }, 450); };
-      var viaLocal = function () { (data ? Promise.resolve() : fetch('/ask.json').then(function (r) { return r.json(); }).then(function (j) { data = j; })).then(function () { done(local(q)); T('ask_answer', { source: 'site' }); }).catch(function () { done('Something went wrong loading the answers. The FAQ page has the common ones.'); }); };
-      if (w.MTA_ASK) fetch(w.MTA_ASK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.a) { done(j.a); T('ask_answer', { source: 'ai' }); } else viaLocal(); }).catch(viaLocal);
+      var viaLocal = function () { (data ? Promise.resolve() : fetch('/ask.json').then(function (r) { return r.json(); }).then(function (j) { data = j; })).then(function () { done(local(q)); T('ask_answer', { answered_by: 'site' }); }).catch(function () { done('Something went wrong loading the answers. The FAQ page has the common ones.'); }); };
+      if (w.MTA_ASK) fetch(w.MTA_ASK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.a) { done(j.a); T('ask_answer', { answered_by: 'ai' }); } else viaLocal(); }).catch(viaLocal);
       else viaLocal();
     }
     function toggle(open) { T(open ? 'ask_open' : 'ask_close', {}); box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) setTimeout(function () { input.focus(); }, 200); }
@@ -767,8 +767,10 @@
     p = p || {}; p.page_name = page;
     /* two fields every event carries, so reports read plainly: which family it belongs to and the one thing it was about */
     p.event_group = /^contact|resume|repo_|outbound/.test(name) ? 'Contact and downloads' : /^ask_/.test(name) ? 'AI assistant' : /^recruiter/.test(name) ? 'Recruiter mode' : /^game|explore|bug_|orbit|peek|receipt|demo/.test(name) ? 'Play and explore' : /^project|section|recommendation|faq|skills/.test(name) ? 'Content viewed' : /search|filter/.test(name) ? 'Search and filter' : /scroll|engaged|page_|text_copy/.test(name) ? 'Reading' : /vitals|error|not_found/.test(name) ? 'Site health' : 'Navigation';
-    var dk = ['channel', 'project', 'section', 'card', 'question', 'suggestion', 'filter', 'item', 'answer', 'source', 'label', 'target', 'repo', 'host', 'box', 'to', 'percent', 'seconds', 'widget', 'viewport'];
+    var dk = ['channel', 'project', 'section', 'card', 'question', 'suggestion', 'filter', 'item', 'answer', 'answered_by', 'label', 'target', 'repo', 'host', 'box', 'to', 'percent', 'seconds', 'widget', 'viewport'];
     for (var i = 0; i < dk.length; i++) if (p[dk[i]] !== undefined && p[dk[i]] !== '') { p.detail = String(p[dk[i]]); break; }
+    if (!p.detail) p.detail = page || 'page'; /* never empty, or reports show (not set) */
+    /* GA4 reads source, medium, campaign, term and content as where the visitor came from: never use them as field names here */
     try {
       w.dataLayer.push(Object.assign({ event: name }, p));
       if (typeof w.gtag === 'function') w.gtag('event', name, p);
